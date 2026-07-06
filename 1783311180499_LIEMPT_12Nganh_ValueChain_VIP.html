@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chuỗi Giá Trị 12 Ngành Trọng Yếu TTCK Việt Nam | LIEMPT – CỐT LÕI ĐẦU TƯ</title>
+<style>
+:root{
+  --accent:#C63B52; --accent-bg:#FDF0F2;
+  --gold:#E8BA48; --gold-bg:#FEFBF0;
+  --bg:#FDFAF5; --surface:#FFFFFF; --border:#EDE8DF; --border-md:#DDD8CF;
+  --text:#1A1208; --text2:#4A3F2F; --text3:#8A7F6F;
+  --pro:#1B7F4A; --pro-bg:#F0FAF4;
+  --con:#C63B52; --con-bg:#FEF0F2;
+  --info:#0C5C74; --info-bg:#EBF6FA;
+  --warn:#B8730A; --warn-bg:#FEF8EC;
+  --navy:#0A3D5C;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text2);line-height:1.55;}
+h1,h2,h3,h4{color:var(--text);margin:0 0 .4rem;}
+a{color:var(--info);}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0A3D5C,#0C5C74,#0D7A82);border-bottom:4px solid var(--gold);padding:2.2rem 1.5rem 1.6rem;color:#fff;}
+.hero-inner{max-width:1180px;margin:0 auto;}
+.hero-tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(232,186,72,.9);margin-bottom:.6rem;}
+.hero h1{color:#fff;font-size:26px;font-weight:700;margin-bottom:.3rem;}
+.hero .sub{color:rgba(255,255,255,.82);font-size:14px;max-width:780px;}
+.thesis-banner{background:rgba(0,0,0,.22);border:1px solid rgba(232,186,72,.45);border-left:3px solid var(--gold);border-radius:8px;padding:.9rem 1.2rem;margin-top:1rem;}
+.thesis-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--gold);margin-bottom:4px;}
+.thesis-text{font-size:14px;font-weight:600;color:#fff;line-height:1.6;}
+
+/* MACRO RIBBON */
+.macro-ribbon{display:grid;grid-template-columns:repeat(6,1fr);gap:.7rem;margin-top:1.2rem;}
+.macro-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:.6rem .7rem;display:block;text-decoration:none;transition:.15s;}
+.macro-chip:hover{background:rgba(255,255,255,.16);border-color:var(--gold);}
+.macro-chip .mc-label{font-size:10px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.macro-chip .mc-val{font-size:19px;font-weight:700;color:#fff;}
+.macro-chip .mc-val.pos{color:#6FDCA0;}
+.macro-chip .mc-val.neg{color:#FF9B9B;}
+@media (max-width:900px){.macro-ribbon{grid-template-columns:repeat(3,1fr);}}
+@media (max-width:560px){.macro-ribbon{grid-template-columns:repeat(2,1fr);}}
+
+/* NAV */
+.nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:50;padding:.6rem 1rem;overflow-x:auto;white-space:nowrap;box-shadow:0 1px 6px rgba(0,0,0,.04);}
+.nav-inner{max-width:1180px;margin:0 auto;display:flex;gap:.4rem;}
+.nav button{border:1px solid var(--border-md);background:#fff;border-radius:20px;padding:7px 15px;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;transition:.15s;white-space:nowrap;}
+.nav button:hover{background:var(--accent-bg);border-color:var(--accent);}
+.nav button.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+/* SECTION LAYOUT */
+.section{display:none;max-width:1180px;margin:0 auto;padding:1.8rem 1.2rem 3rem;}
+.section.active{display:block;animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.tab-head{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin-bottom:1rem;}
+.tab-head .ic{font-size:34px;}
+.tab-head h2{font-size:22px;margin:0;}
+.tab-head .pos-tag{font-size:12.5px;color:var(--text3);}
+.pe-badge{margin-left:auto;background:var(--gold-bg);border:1px solid #F0DDA0;color:#8A6200;border-radius:8px;padding:.35rem .7rem;font-size:12px;font-weight:600;white-space:nowrap;}
+
+.ticker-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem;}
+.ticker-pill{background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.4px;padding:4px 10px;border-radius:6px;}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;margin-bottom:1.2rem;}
+.card-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:.9rem;display:flex;align-items:center;gap:6px;}
+
+/* VALUE CHAIN */
+.chain-scroll{overflow-x:auto;padding-bottom:6px;}
+.chain-flow{display:flex;align-items:stretch;min-width:680px;gap:0;}
+.chain-stage{flex:1 1 0;min-width:190px;display:flex;flex-direction:column;}
+.chain-stage-hd{border-radius:10px 10px 0 0;padding:.5rem .7rem;font-size:12.5px;font-weight:700;color:#fff;text-align:center;letter-spacing:.3px;}
+.stg-in .chain-stage-hd{background:linear-gradient(135deg,#1B7F4A,#2FA968);}
+.stg-mid .chain-stage-hd{background:linear-gradient(135deg,#C9931E,#E8BA48);}
+.stg-out .chain-stage-hd{background:linear-gradient(135deg,#C63B52,#E0637A);}
+.chain-nodes{background:#FBF9F4;border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;padding:.6rem;display:flex;flex-direction:column;gap:.45rem;flex:1;}
+.chain-node{background:#fff;border:1px solid var(--border-md);border-radius:8px;padding:.45rem .55rem;font-size:12px;color:var(--text2);display:flex;gap:6px;align-items:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+.chain-node .em{font-size:15px;line-height:1;}
+.flow-arrow-wrap{width:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.flow-arrow-wrap svg{width:32px;height:20px;}
+.flow-dash{stroke-dasharray:5 5;animation:flowmove 1s linear infinite;}
+@keyframes flowmove{to{stroke-dashoffset:-20;}}
+
+/* BEFORE / AFTER */
+.ba-wrap{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
+.ba-box{flex:1;min-width:150px;border-radius:10px;padding:.8rem 1rem;text-align:center;}
+.ba-before{background:var(--con-bg);border:1px solid #F4C6CE;}
+.ba-after{background:var(--pro-bg);border:1px solid #BFE7CF;}
+.ba-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.ba-val{font-size:22px;font-weight:800;}
+.ba-before .ba-val{color:var(--con);}
+.ba-after .ba-val{color:var(--pro);}
+.ba-arrow{font-size:22px;color:var(--gold);flex-shrink:0;}
+.ba-note{font-size:12px;color:var(--text3);margin-top:.5rem;width:100%;}
+
+/* MACRO CARDS */
+.macro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:.85rem 1rem;position:relative;}
+.stat-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.stat-label{font-size:11.5px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.4px;max-width:80%;}
+.stat-value{font-size:24px;font-weight:800;color:var(--navy);margin:.15rem 0 .3rem;opacity:0;transform:scale(.85);transition:opacity .4s, transform .4s;}
+.stat-value.show{opacity:1;transform:scale(1);}
+.stat-desc{font-size:12px;color:var(--text2);}
+.cite-btn{background:none;border:none;font-size:12px;color:var(--info);cursor:help;padding:0;}
+.cite-wrap{position:relative;display:inline-flex;}
+.cite-tooltip{position:absolute;bottom:calc(100% + 6px);right:0;background:#1A1208;color:#fff;border-radius:6px;padding:8px 11px;font-size:11.5px;line-height:1.5;width:230px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:200;}
+.cite-wrap:hover .cite-tooltip{opacity:1;}
+.cite-tooltip a{color:#E8BA48;}
+
+/* TIMELINE */
+.timeline{display:flex;overflow-x:auto;gap:0;padding:.4rem 0;}
+.tl-item{min-width:160px;flex:1;position:relative;padding:0 .8rem 0 0;}
+.tl-dot{width:11px;height:11px;border-radius:50%;background:var(--accent);margin-bottom:6px;position:relative;}
+.tl-item:not(:last-child)::after{content:'';position:absolute;top:5px;left:11px;right:-8px;height:2px;background:var(--border-md);}
+.tl-date{font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:2px;}
+.tl-text{font-size:12.5px;color:var(--text2);}
+
+/* RISK MATRIX */
+.risk-table{width:100%;border-collapse:collapse;font-size:12px;}
+.risk-table th,.risk-table td{border:1px solid var(--border);padding:.5rem;vertical-align:top;}
+.risk-table th{background:#F7F3EA;font-size:11px;color:var(--text3);text-transform:uppercase;}
+.risk-chip{display:block;background:#fff;border-left:3px solid var(--text3);border-radius:5px;padding:.35rem .5rem;margin-bottom:.35rem;font-size:11.5px;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+.risk-chip b{display:block;font-size:11.5px;color:var(--text);}
+.risk-high{background:#FDECEC;}
+.risk-mid{background:#FEF6E4;}
+.risk-low{background:#EFFAF2;}
+.risk-cat{font-size:9px;text-transform:uppercase;color:var(--text3);}
+
+/* SCENARIO */
+.scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;}
+@media (max-width:760px){.scen-grid{grid-template-columns:1fr;}}
+.scen-card{border-radius:10px;padding:1rem;border:1px solid var(--border);}
+.scen-bull{background:var(--pro-bg);border-color:#BFE7CF;}
+.scen-base{background:var(--gold-bg);border-color:#F0DDA0;}
+.scen-bear{background:var(--con-bg);border-color:#F4C6CE;}
+.scen-title{font-size:13px;font-weight:800;margin-bottom:.4rem;}
+.scen-bull .scen-title{color:var(--pro);}
+.scen-base .scen-title{color:#8A6200;}
+.scen-bear .scen-title{color:var(--con);}
+.scen-card ul{margin:.3rem 0 0;padding-left:1.1rem;font-size:12.5px;}
+.scen-card li{margin-bottom:.25rem;}
+
+/* WATCHLIST */
+.watch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;}
+.watch-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:.7rem .8rem;}
+.watch-tk{font-weight:800;color:var(--navy);font-size:14px;}
+.watch-pe{font-size:11px;color:var(--text3);}
+
+/* WEEKLY / SOURCES */
+.weekly-list,.src-list{margin:0;padding-left:1.2rem;font-size:12.8px;}
+.weekly-list li,.src-list li{margin-bottom:.5rem;}
+.src-list a{text-decoration:none;border-bottom:1px dashed var(--info);}
+.weekly-link{color:var(--info);text-decoration:none;border-bottom:1px dashed var(--info);font-weight:600;}
+.weekly-link:hover{color:var(--accent);border-color:var(--accent);}
+.weekly-domain{font-size:11px;color:var(--text3);margin-left:5px;white-space:nowrap;}
+.weekly-go{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--info-bg);color:var(--info);font-size:10px;margin-right:5px;flex-shrink:0;}
+
+.gloss{border-bottom:1px dashed var(--info);cursor:help;color:var(--info);position:relative;}
+.gloss-tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#0A3D5C;color:#fff;border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.5;width:220px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:300;}
+.gloss:hover .gloss-tip{opacity:1;}
+
+.print-btn{position:fixed;bottom:1.4rem;right:1.4rem;background:var(--accent);color:#fff;border:none;border-radius:20px;padding:9px 17px;font-size:12.5px;cursor:pointer;z-index:100;box-shadow:0 3px 10px rgba(198,59,82,.35);}
+.footer-brand{text-align:center;padding:1.6rem 1rem 2.4rem;font-size:12px;color:var(--text3);}
+.footer-brand b{color:var(--text2);}
+
+/* NETWORK MAP */
+.network-wrap{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.network-svg-wrap{flex:1 1 440px;min-width:300px;}
+.network-svg{width:100%;height:auto;}
+.net-node{cursor:pointer;}
+.net-node-circle{fill:#fff;stroke:var(--accent);stroke-width:2;transition:.15s;}
+.net-node:hover .net-node-circle{fill:var(--accent-bg);stroke-width:3;}
+.net-node-label{font-size:10.5px;font-weight:700;fill:var(--text);pointer-events:none;}
+.net-link{opacity:.75;stroke-dasharray:6 5;animation:flowmove2 1.4s linear infinite;}
+@keyframes flowmove2{to{stroke-dashoffset:-22;}}
+.legend-wrap{flex:1 1 340px;min-width:260px;max-height:560px;overflow-y:auto;padding-right:4px;}
+.legend-cat{font-size:12.5px;font-weight:800;margin:.9rem 0 .4rem;}
+.legend-cat:first-child{margin-top:0;}
+.legend-item{font-size:12px;color:var(--text2);margin-bottom:.4rem;padding:.25rem 0 .25rem .55rem;border-left:3px solid;}
+.legend-item b{color:var(--text);}
+
+/* RELATED PILLS */
+.related-grid{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.related-col{flex:1;min-width:220px;}
+.related-col h4{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin:0 0 .5rem;}
+.pill-link{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--border-md);border-radius:16px;padding:5px 11px;font-size:12px;cursor:pointer;margin:0 5px 6px 0;transition:.15s;}
+.pill-link:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.related-empty{font-size:12px;color:var(--text3);}
+.jump-link{font-size:12.5px;color:var(--info);cursor:pointer;text-decoration:none;border-bottom:1px dashed var(--info);}
+
+@media print{
+  .nav,.print-btn{display:none !important;}
+  .section{display:block !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Bài giảng &amp; Báo cáo VIP · LIEMPT – CỐT LÕI ĐẦU TƯ</div>
+    <h1>Chuỗi Giá Trị 12 Ngành Trọng Yếu — TTCK Việt Nam</h1>
+    <div class="sub">Ngân hàng · Bán lẻ · Thép · Phân bón · Dầu khí · Cao su · Nhựa · Chăn nuôi · Cảng biển · Bất động sản · Cho thuê KCN · Hàng không — góc nhìn MACRO → SECTOR → COMPANY, cập nhật 07/2026.</div>
+    <div class="thesis-banner">
+      <div class="thesis-label">📌 LUẬN ĐIỂM CỐT LÕI</div>
+      <div class="thesis-text" id="heroThesis">GDP 6T/2026 tăng 8.18% — cao nhất nhiều năm — nhưng CPI cũng tăng 4.38%, buộc NHNN thận trọng nới lỏng thêm. Xung đột Trung Đông đẩy giá dầu/urê/cao su lên vùng đỉnh chu kỳ nhiều năm, tạo phân hóa rõ: ngành thượng nguồn hàng hóa hưởng lợi biên LN, ngành nhập khẩu nguyên liệu (nhựa, chăn nuôi, hàng không) chịu áp lực chi phí. FTSE Russell xác nhận nâng hạng thị trường mới nổi từ 9/2026 — dòng vốn ngoại 2-4 tỷ USD sẽ tìm đến nhóm ngân hàng, BDS, bán lẻ vốn hóa lớn trước tiên.</div>
+    </div>
+    <div class="macro-ribbon" id="macroRibbon"></div>
+  </div>
+</div>
+
+<div class="nav"><div class="nav-inner" id="navInner"></div></div>
+
+<div id="tabsRoot"></div>
+
+<button class="print-btn" onclick="window.print()">🖨️ Xuất PDF</button>
+
+<div class="footer-brand">
+  <b>LIEMPT – CỐT LÕI ĐẦU TƯ</b> · Chuyên viên Tư vấn Đầu tư – SSI Nguyễn Huệ<br>
+  Nguồn tổng hợp: NSO (Tổng cục Thống kê), NHNN, SSI/VCSC/MBS Research, Cục Hàng hải VN, Investing.com, CafeF, VnEconomy, Vietstock và các nguồn trích dẫn trong từng ngành. Số liệu mang tính tham khảo, không phải khuyến nghị đầu tư trực tiếp — luôn đối chiếu BCTC chính thức trước khi ra quyết định.
+</div>
+
+<script>
+window.requestAnimationFrame = window.requestAnimationFrame || function(cb){ return setTimeout(cb, 16); };
+/* ====== MACRO RIBBON DATA ====== */
+const MACRO = [
+  {label:'GDP 6T/2026', val:8.18, suf:'%', cite:'NSO · Thông cáo KTXH Q2 &amp; 6T/2026', url:'https://www.nso.gov.vn/tin-tuc-thong-ke/2026/07/thong-cao-bao-chi-ve-tinh-hinh-kinh-te-xa-hoi-quy-ii-va-sau-thang-dau-nam-2026/', cls:'pos'},
+  {label:'CPI 6T/2026 YoY', val:4.38, suf:'%', cite:'NSO · Chỉ số giá tiêu dùng 6T/2026', url:'https://www.nso.gov.vn/tin-tuc-thong-ke/2026/07/chi-so-gia-tieu-dung-chi-so-gia-vang-va-chi-so-gia-do-la-my-thang-sau-quy-ii-va-6-thang-dau-nam-2026/', cls:'neg'},
+  {label:'Tín dụng YTD (26/6)', val:7.41, suf:'%', cite:'NHNN qua Vietnambiz, mục tiêu cả năm ~15%', url:'https://vietnambiz.vn/pho-thong-doc-nhnn-tang-truong-tin-dung-den-266-dat-741-20267294215674.htm', cls:'pos'},
+  {label:'Brent (kịch bản 2026)', val:'84–100+', suf:'', cite:'Reuters consensus 84.5 vs Morgan Stanley &gt;100 USD/thùng', url:'https://www.vietnamplus.vn/ngan-hang-morgan-stanley-giu-nguyen-du-bao-ve-gia-dau-post1104674.vnp', cls:'', text:true},
+  {label:'FTSE nâng hạng', val:'09/2026', suf:'', cite:'FTSE Russell xác nhận lộ trình — VnEconomy', url:'https://vneconomy.vn/ftse-russell-xac-nhan-viet-nam-vuot-qua-ky-review-chinh-thuc-nang-hang-vao-thang-92026', cls:'pos', text:true},
+  {label:'Fed funds cuối 2026 (kỳ vọng)', val:3.8, suf:'%', cite:'CNBC, Fed giữ nguyên lãi suất T6/2026', url:'https://www.cnbc.com/2026/06/17/fed-interest-rate-decision-june-2026.html', cls:'neg'}
+];
+
+/* ====== LIÊN KẾT LIÊN NGÀNH (đầu ra ngành này = đầu vào ngành khác) ====== */
+/* type: nvl = nguyên liệu/hàng hóa | von = vốn & tài chính | hatang = hạ tầng & mặt bằng | tieudung = tiêu dùng & phân phối */
+const LINKS = [
+  {from:'daukhi', to:'nhua', type:'nvl', label:'Naphtha/Propylene/Ethylene — nguyên liệu hạt nhựa PE/PP/PVC'},
+  {from:'daukhi', to:'hangkhong', type:'nvl', label:'Nhiên liệu Jet A1 — chiếm 30–40% chi phí hãng bay'},
+  {from:'daukhi', to:'cangbien', type:'nvl', label:'Dầu bunker — chi phí vận hành đội tàu biển'},
+  {from:'daukhi', to:'phanbon', type:'nvl', label:'Khí tự nhiên — nguyên liệu chính sản xuất urê (DPM, DCM)'},
+  {from:'cangbien', to:'daukhi', type:'nvl', label:'Cửa ngõ nhập khẩu dầu thô/khí — đầu vào trung nguồn lọc dầu'},
+  {from:'cangbien', to:'channuoi', type:'nvl', label:'Nhập khẩu ngô, đậu tương — nguyên liệu TĂCN'},
+  {from:'cangbien', to:'nhua', type:'nvl', label:'Nhập khẩu 70–80% hạt nhựa nguyên sinh'},
+  {from:'cangbien', to:'thep', type:'nvl', label:'Nhập khẩu quặng sắt, than cốc'},
+  {from:'cangbien', to:'banle', type:'nvl', label:'Hàng hóa nhập khẩu (ICT, tiêu dùng) qua cảng'},
+  {from:'thep', to:'batdongsan', type:'nvl', label:'Thép xây dựng — nguyên liệu chính công trình nhà ở'},
+  {from:'thep', to:'kcn', type:'nvl', label:'Thép kết cấu — xây nhà xưởng, hạ tầng KCN'},
+  {from:'caosu', to:'kcn', type:'hatang', label:'Quỹ đất cao su chuyển đổi — nguồn cung đất KCN mới (GVR)'},
+  {from:'phanbon', to:'caosu', type:'nvl', label:'Phân NPK — đầu vào chăm sóc vườn cao su'},
+  {from:'kcn', to:'thep', type:'hatang', label:'Mặt bằng nhà xưởng cho DN thép/cơ khí thuê'},
+  {from:'kcn', to:'channuoi', type:'hatang', label:'Quỹ đất xây nhà máy chế biến TĂCN, giết mổ'},
+  {from:'kcn', to:'nhua', type:'hatang', label:'Mặt bằng nhà máy sản xuất nhựa'},
+  {from:'nganhang', to:'batdongsan', type:'von', label:'Tín dụng BĐS — ~24–25% tổng dư nợ hệ thống'},
+  {from:'nganhang', to:'kcn', type:'von', label:'Vốn vay đầu tư hạ tầng khu công nghiệp'},
+  {from:'nganhang', to:'channuoi', type:'von', label:'Vốn vay mở rộng trang trại chăn nuôi khép kín'},
+  {from:'nganhang', to:'banle', type:'von', label:'Vốn vay lưu động mở rộng chuỗi cửa hàng'},
+  {from:'nganhang', to:'thep', type:'von', label:'Vốn vay đầu tư dự án thép lớn (Dung Quất 2)'},
+  {from:'nganhang', to:'cangbien', type:'von', label:'Vốn vay đầu tư mở rộng cảng nước sâu'},
+  {from:'batdongsan', to:'nganhang', type:'von', label:'Tài sản đảm bảo phổ biến nhất cho khoản vay'},
+  {from:'batdongsan', to:'banle', type:'hatang', label:'Mặt bằng TTTM, shophouse cho thuê bán lẻ'},
+  {from:'channuoi', to:'banle', type:'tieudung', label:'Thịt, trứng thành phẩm — hàng hóa chuỗi bán lẻ/siêu thị'},
+  {from:'nhua', to:'channuoi', type:'nvl', label:'Bao bì nhựa — đóng gói thức ăn chăn nuôi, thành phẩm'},
+  {from:'nhua', to:'banle', type:'nvl', label:'Bao bì nhựa — đóng gói sản phẩm bán lẻ'},
+  {from:'hangkhong', to:'banle', type:'tieudung', label:'Du khách quốc tế +19.4% — kích cầu tiêu dùng, lưu trú'},
+  {from:'hangkhong', to:'batdongsan', type:'tieudung', label:'Nhu cầu BĐS nghỉ dưỡng, khách sạn theo đà phục hồi du lịch'}
+];
+
+/* ====== INDUSTRY DATA (12 ngành) ====== */
+const IND = [
+{
+  id:'nganhang', icon:'🏦', name:'Ngân hàng',
+  pos:'Trung gian tài chính — biến động theo NIM &amp; tăng trưởng tín dụng', pe:'8–12x (đáy 5–7x / đỉnh 14–18x)',
+  tickers:['MBB','ACB','VPB','TCB','VCB','BID','CTG','STB','TPB'],
+  thesis:'Tín dụng toàn hệ thống +7.41% YTD (đến 26/6/2026), mục tiêu cả năm ~15% — nhưng CPI 4.38% khiến NHNN khó nới lỏng thêm, NIM chịu áp lực 2 chiều. FTSE nâng hạng T9/2026 là catalyst dòng tiền ngoại lớn nhất cho nhóm bank vốn hóa lớn.',
+  chain:[
+    {cls:'in', title:'ĐẦU VÀO (Nguồn vốn)', nodes:['💰 Tiền gửi KH &amp; kho bạc NN','🏛️ Vay liên ngân hàng','📜 Phát hành giấy tờ có giá','🏢 Vốn góp chủ sở hữu (VCSH)']},
+    {cls:'mid', title:'HOẠT ĐỘNG KINH DOANH', nodes:['💳 Cho vay KH &amp; liên NH','🧾 Dịch vụ (bảo hiểm, thanh toán)','📈 Đầu tư (CP, TP, cty con)','💱 Kinh doanh ngoại hối']},
+    {cls:'out', title:'ĐẦU RA', nodes:['📊 Thu nhập lãi thuần (NIM)','💵 Thu nhập ngoài lãi (NOII)']}
+  ],
+  ba:{beforeLabel:'Tăng trưởng tín dụng 2025', beforeVal:'~14.6%', afterLabel:'Tín dụng YTD 26/6/2026', afterVal:'+7.41%', note:'Tốc độ giải ngân 6T đầu 2026 tương đương ~18.1% so cùng kỳ 2025 — room tín dụng cả năm 15% vẫn còn dư địa nửa cuối năm.'},
+  macro:[
+    {icon:'📈', label:'Tăng trưởng tín dụng YTD', val:7.41, suf:'%', desc:'Đến 26/6/2026, dư nợ toàn hệ thống ~19.97 triệu tỷ đồng.', cite:'NHNN qua Vietnambiz', url:'https://vietnambiz.vn/pho-thong-doc-nhnn-tang-truong-tin-dung-den-266-dat-741-20267294215674.htm'},
+    {icon:'🎯', label:'Mục tiêu tín dụng cả năm', val:15, suf:'%', desc:'NHNN Chỉ thị 01, điều chỉnh linh hoạt theo diễn biến.', cite:'Thư viện Pháp luật', url:'https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/tai-chinh/103999/chi-thi-01-ct-nhnn-tang-truong-tin-dung-nam-2026-khoang-15-du-kien'},
+    {icon:'💹', label:'NIM toàn ngành', val:'Phục hồi từ Q3/2025', suf:'', isText:true, desc:'Áp lực 2026 nhưng đà cải thiện tiếp diễn nhờ cầu tín dụng mạnh.', cite:'DNSE Senses', url:'https://www.dnse.com.vn/senses/tin-tuc/nim-cai-thien-loi-nhuan-ngan-hang-du-bao-tang-20-trong-nam-2026-35181450'},
+    {icon:'🌡️', label:'CPI 6T/2026 (áp lực lãi suất)', val:4.38, suf:'%', desc:'Lạm phát cao hơn mục tiêu — giới hạn dư địa nới lỏng lãi suất.', cite:'NSO', url:'https://www.nso.gov.vn/tin-tuc-thong-ke/2026/07/thong-cao-bao-chi-ve-tinh-hinh-kinh-te-xa-hoi-quy-ii-va-sau-thang-dau-nam-2026/'}
+  ],
+  timeline:[
+    {t:'T1/2026', d:'NHNN giữ nguyên lãi suất điều hành, ưu tiên hỗ trợ tăng trưởng.'},
+    {t:'Q1/2026', d:'Tín dụng tăng tốc theo mùa vụ đầu năm, NIM bắt đầu cải thiện.'},
+    {t:'T4/2026', d:'FTSE Russell xác nhận lộ trình nâng hạng — kỳ vọng dòng vốn ngoại vào bank lớn.'},
+    {t:'26/6/2026', d:'Tín dụng toàn hệ thống đạt +7.41% YTD, +18.1% YoY.'},
+    {t:'09/2026', d:'FTSE chính thức phân bổ cổ phiếu VN vào rổ chỉ số Emerging Market.'}
+  ],
+  risks:[
+    {name:'NIM thu hẹp', cat:'🏭 Ngành', prob:2, impact:2, note:'Lãi suất huy động tăng cạnh tranh vốn với TPDN/BĐS.'},
+    {name:'Nợ xấu (NPL) tăng theo tín dụng nóng', cat:'🏢 DN', prob:2, impact:3, note:'Tín dụng tăng nhanh 15% có thể ủ rủi ro chất lượng tài sản.'},
+    {name:'NHNN siết room tín dụng đột ngột', cat:'🏛️ Chính sách', prob:1, impact:2, note:'Kịch bản CPI vượt xa mục tiêu buộc thắt chặt sớm.'},
+    {name:'Tỷ giá mất giá mạnh', cat:'🌍 Vĩ mô', prob:2, impact:2, note:'Tăng chi phí vốn ngoại tệ, áp lực dự phòng.'}
+  ],
+  scenarios:{
+    bull:{text:'Tín dụng đạt/vượt 15%, NIM phục hồi rõ nét, FTSE hút vốn ngoại mạnh vào Q4/2026.', drivers:['CASA cải thiện nhờ số hóa','NPL kiểm soát dưới 2%','Fee income tăng 2 chữ số']},
+    base:{text:'Tín dụng ~13-14%, NIM đi ngang, dòng vốn ngoại nhỏ giọt trước T9/2026.', drivers:['Tăng trưởng LNST 15-20%','ROE duy trì 16-18%','CASA ổn định']},
+    bear:{text:'CPI vượt 5%, NHNN thắt chặt, NIM co hẹp mạnh, NPL vượt 2.5%.', drivers:['Chi phí vốn tăng nhanh','Trích lập dự phòng tăng','Room tín dụng bị siết']}
+  },
+  weekly:[
+    {t:'Lãi suất huy động 12 tháng nhóm Big4 &amp; tư nhân', u:'https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn'},
+    {t:'Tăng trưởng tín dụng công bố định kỳ (NHNN)', u:'https://sbv.gov.vn/'},
+    {t:'NPL nhóm ngân hàng niêm yết (BCTC quý)', u:'https://finance.vietstock.vn/'},
+    {t:'Diễn biến dòng vốn ngoại trước kỳ FTSE review 9/2026', u:'https://www.ftserussell.com/products/indices/country-classification'}
+  ],
+  sources:[
+    {t:'Phó Thống đốc NHNN: Tăng trưởng tín dụng đến 26/6 đạt 7,41%', u:'https://vietnambiz.vn/pho-thong-doc-nhnn-tang-truong-tin-dung-den-266-dat-741-20267294215674.htm'},
+    {t:'NIM cải thiện, lợi nhuận ngân hàng dự báo tăng 20% trong 2026', u:'https://www.dnse.com.vn/senses/tin-tuc/nim-cai-thien-loi-nhuan-ngan-hang-du-bao-tang-20-trong-nam-2026-35181450'},
+    {t:'NSO — Thông cáo báo chí KTXH Quý II &amp; 6T/2026', u:'https://www.nso.gov.vn/tin-tuc-thong-ke/2026/07/thong-cao-bao-chi-ve-tinh-hinh-kinh-te-xa-hoi-quy-ii-va-sau-thang-dau-nam-2026/'},
+    {t:'FTSE Russell xác nhận nâng hạng TTCK Việt Nam 9/2026', u:'https://vneconomy.vn/ftse-russell-xac-nhan-viet-nam-vuot-qua-ky-review-chinh-thuc-nang-hang-vao-thang-92026'}
+  ]
+},
+{
+  id:'banle', icon:'🛒', name:'Bán lẻ',
+  pos:'Hạ nguồn tiêu dùng — hưởng lợi trực tiếp từ phục hồi sức mua nội địa', pe:'15–25x (ước tính LIEMPT — chưa có trong bảng chuẩn ngành)',
+  tickers:['MWG','PNJ','FRT','DGW','MSN'],
+  thesis:'Tổng mức bán lẻ 6T/2026 đạt 3,889.5 nghìn tỷ đồng (+12.9% YoY) — Q2 riêng lẻ tăng 13.9%. Lợi nhuận nhóm bán lẻ niêm yết tăng 28-60% YoY quý II, cho thấy chu kỳ phục hồi tiêu dùng đang rõ nét sau giai đoạn thắt lưng buộc bụng 2023-2024.',
+  chain:[
+    {cls:'in', title:'NHÀ CUNG CẤP', nodes:['🏭 FMCG &amp; hàng tiêu dùng','📱 Điện tử, ICT (Apple, Samsung...)','💍 Trang sức, nguyên liệu vàng','🚚 Logistics &amp; kho vận']},
+    {cls:'mid', title:'CHUỖI BÁN LẺ', nodes:['🏬 Cửa hàng offline (TGDĐ, ĐMX, Long Châu)','💻 Kênh online / O2O','🎯 Chương trình khách hàng thân thiết']},
+    {cls:'out', title:'NGƯỜI TIÊU DÙNG', nodes:['🛍️ Tiêu dùng thiết yếu','📲 Tiêu dùng không thiết yếu (ICT, trang sức)']}
+  ],
+  ba:{beforeLabel:'Tăng trưởng bán lẻ 2 tháng đầu 2026', beforeVal:'+7.9%', afterLabel:'Tăng trưởng bán lẻ Q2/2026', afterVal:'+13.9%', note:'Đà tăng tốc rõ rệt qua từng quý — dấu hiệu chu kỳ tiêu dùng phục hồi bền vững hơn là hiệu ứng ngắn hạn.'},
+  macro:[
+    {icon:'🛒', label:'Tổng mức bán lẻ 6T/2026', val:12.9, suf:'%', desc:'Đạt 3,889.5 nghìn tỷ đồng, tăng so với cùng kỳ 2025.', cite:'NSO', url:'https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/07/thong-cao-bao-chi-ve-tinh-hinh-kinh-te-xa-hoi-quy-ii-va-sau-thang-dau-nam-2026/'},
+    {icon:'📈', label:'LNST MWG Q2/2026', val:34, suf:'%', desc:'Đạt ~2,205 tỷ đồng, kế hoạch cả năm 9,200 tỷ (+30%).', cite:'CafeF', url:'https://cafef.vn/nganh-ban-le-vao-song-moi-loat-dai-gia-mwg-pnj-dat-muc-tieu-loi-nhuan-ky-luc-frt-msn-dgw-huong-toi-tang-truong-vuot-troi-188260410220606449.chn'},
+    {icon:'💍', label:'LNST PNJ Q2/2026', val:28, suf:'%', desc:'Đạt ~550 tỷ đồng; doanh thu tăng ~79% YoY.', cite:'Elibook.vn', url:'https://elibook.vn/2026/06/29/buc-tranh-loi-nhuan-quy-2-nganh-ban-le-mwg-frt-su-but-pha-manh-me-cua-nhom-hang-khong-thiet-yeu-va-suc-chong-chiu-cua-mang-thiet-yeu.html/'},
+    {icon:'💊', label:'LNST FRT Q2/2026 (Long Châu)', val:60, suf:'%', desc:'Đạt ~190 tỷ đồng — chuỗi dược tăng trưởng mạnh nhất.', cite:'Elibook.vn', url:'https://elibook.vn/2026/06/29/buc-tranh-loi-nhuan-quy-2-nganh-ban-le-mwg-frt-su-but-pha-manh-me-cua-nhom-hang-khong-thiet-yeu-va-suc-chong-chiu-cua-mang-thiet-yeu.html/'}
+  ],
+  timeline:[
+    {t:'T1-2/2026', d:'Bán lẻ tăng 7.9%, khởi động chậm sau Tết.'},
+    {t:'Q1/2026', d:'Tổng mức bán lẻ +10.9%, lợi nhuận nhóm bán lẻ tăng 2-3 chữ số.'},
+    {t:'Q2/2026', d:'Tăng tốc lên +13.9% YoY — MWG, PNJ, FRT đồng loạt vượt kế hoạch.'},
+    {t:'6T/2026', d:'Tổng mức bán lẻ đạt 3,889.5 nghìn tỷ đồng (+12.9%).'}
+  ],
+  risks:[
+    {name:'CPI cao ăn mòn chi tiêu thực', cat:'🌍 Vĩ mô', prob:2, impact:2, note:'Tăng trưởng danh nghĩa cao nhưng thực chi có thể thấp hơn khi loại trừ giá.'},
+    {name:'Cạnh tranh TMĐT (Shopee, TikTok Shop)', cat:'🏭 Ngành', prob:3, impact:2, note:'Áp lực biên LN kênh offline truyền thống.'},
+    {name:'Chi phí mặt bằng &amp; nhân sự tăng', cat:'🏢 DN', prob:2, impact:1, note:'Mở rộng chuỗi nhanh có thể ăn mòn LN ngắn hạn.'},
+    {name:'Sức mua phục hồi không đều theo phân khúc', cat:'🌍 Vĩ mô', prob:2, impact:2, note:'Hàng thiết yếu ổn định hơn hàng xa xỉ/ICT.'}
+  ],
+  scenarios:{
+    bull:{text:'Tiêu dùng tăng tốc theo đà GDP 8%+, các chuỗi mở rộng nhanh, SSSG dương mạnh.', drivers:['MWG vượt kế hoạch LNST 9,200 tỷ','Long Châu/An Khang có lãi rõ nét','PNJ giữ đà tăng doanh thu 2 chữ số']},
+    base:{text:'Bán lẻ tăng trưởng ổn định 10-13%, lợi nhuận nhóm ngành tăng 20-30%.', drivers:['SSSG dương nhẹ','Biên LN cải thiện dần','Cạnh tranh TMĐT trong tầm kiểm soát']},
+    bear:{text:'CPI vượt 5%, người tiêu dùng thắt chi tiêu không thiết yếu, cạnh tranh giá khốc liệt.', drivers:['SSSG âm mảng ICT/trang sức','Biên LN bị bào mòn do khuyến mãi','Chi phí vận hành tăng nhanh hơn doanh thu']}
+  },
+  weekly:[
+    {t:'Tổng mức bán lẻ hàng tháng (NSO)', u:'https://www.nso.gov.vn/'},
+    {t:'Same-store sales growth (SSSG) công bố quý (MWG IR)', u:'https://mwg.vn/quan-he-co-dong'},
+    {t:'Chỉ số niềm tin tiêu dùng &amp; vĩ mô tiêu dùng (CafeF)', u:'https://cafef.vn/vi-mo-dau-tu.chn'},
+    {t:'Kế hoạch mở mới cửa hàng MWG (dữ liệu tài chính)', u:'https://cafef.vn/du-lieu/hose/mwg-cong-ty-co-phan-dau-tu-the-gioi-di-dong.chn'}
+  ],
+  sources:[
+    {t:'Tổng mức bán lẻ hàng hóa và DVTD tăng 12,9% (6T/2026)', u:'https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/07/thong-cao-bao-chi-ve-tinh-hinh-kinh-te-xa-hoi-quy-ii-va-sau-thang-dau-nam-2026/'},
+    {t:'Ngành bán lẻ vào "sóng" mới: MWG, PNJ đặt mục tiêu LN kỷ lục', u:'https://cafef.vn/nganh-ban-le-vao-song-moi-loat-dai-gia-mwg-pnj-dat-muc-tieu-loi-nhuan-ky-luc-frt-msn-dgw-huong-toi-tang-truong-vuot-troi-188260410220606449.chn'},
+    {t:'Bức tranh lợi nhuận Q2 ngành bán lẻ (MWG, FRT)', u:'https://elibook.vn/2026/06/29/buc-tranh-loi-nhuan-quy-2-nganh-ban-le-mwg-frt-su-but-pha-manh-me-cua-nhom-hang-khong-thiet-yeu-va-suc-chong-chiu-cua-mang-thiet-yeu.html/'}
+  ]
+},
+{
+  id:'thep', icon:'🏗️', name:'Thép',
+  pos:'Trung nguồn sản xuất, chuỗi khép kín (HPG) — nhạy cảm chu kỳ hàng hóa', pe:'6–10x (đáy 3–5x / đỉnh 12–18x)',
+  tickers:['HPG','NKG','POM','HSG'],
+  thesis:'Giá thép thanh Thượng Hải bứt phá lên 3,250 CNY/tấn — cao nhất từ T8/2025 — nhờ tồn kho TQ giảm 7 tuần liên tiếp. VSA dự báo Việt Nam sản xuất ~27 triệu tấn thép thô 2026 (+10% YoY), nhưng chi phí quặng sắt/than cốc neo cao vẫn là ẩn số biên LN.',
+  chain:[
+    {cls:'in', title:'SẢN XUẤT GANG', nodes:['⛏️ Quặng sắt + Than cốc + Đá vôi (BOF)','♻️ Thép phế liệu + Điện (EAF)']},
+    {cls:'mid', title:'SẢN XUẤT PHÔI', nodes:['🔥 Đúc phôi (HPG khép kín)','📐 Phôi thanh / vuông / dẹt']},
+    {cls:'out', title:'THÀNH PHẨM', nodes:['🏢 Thép xây dựng','📦 HRC → CRC → Ống thép, Tôn mạ (NKG, POM)']}
+  ],
+  ba:{beforeLabel:'Giá thép thanh Thượng Hải (đáy T8/2025)', beforeVal:'~thấp điểm', afterLabel:'Giá thép thanh hiện tại', afterVal:'3,250 CNY/tấn', note:'Mức cao nhất kể từ T8/2025, phản ánh tồn kho giảm 7 tuần liên tiếp và PMI Trung Quốc mở rộng.'},
+  macro:[
+    {icon:'🏭', label:'Sản lượng thép thô VN 2026 (dự báo)', val:10, suf:'% YoY', desc:'VSA dự báo đạt ~27 triệu tấn.', cite:'Elibook.vn', url:'https://elibook.vn/2026/05/09/thep-thanh-trung-quoc-tang-gia-lieu-hpg-sap-tang-gia-ban-hrc-van-cuoc-cua-dong-von-ngoai-vao-tuong-lai-hoa-phat.html/'},
+    {icon:'📈', label:'Giá thép thanh Thượng Hải', val:'3,250 CNY/tấn', suf:'', isText:true, desc:'Cao nhất từ T8/2025, tồn kho TQ giảm 7 tuần liên tiếp.', cite:'Elibook.vn', url:'https://elibook.vn/2026/05/09/thep-thanh-trung-quoc-tang-gia-lieu-hpg-sap-tang-gia-ban-hrc-van-cuoc-cua-dong-von-ngoai-vao-tuong-lai-hoa-phat.html/'},
+    {icon:'⚙️', label:'Áp lực chi phí quặng sắt/than cốc', val:'Neo cao', suf:'', isText:true, desc:'Ăn mòn biên LN nếu giá bán chưa tăng kịp.', cite:'Simplize', url:'https://simplize.vn/hang-hoa/gia-thep-hrc'}
+  ],
+  timeline:[
+    {t:'2025', d:'Thị trường thép trầm lắng, tồn kho TQ ở mức cao.'},
+    {t:'T3-4/2026', d:'Tồn kho TQ bắt đầu giảm liên tục, tín hiệu PMI mở rộng.'},
+    {t:'T5/2026', d:'Giá thép thanh Thượng Hải vượt 3,250 CNY/tấn.'},
+    {t:'2026 (cả năm)', d:'VSA dự báo sản lượng thép thô VN +10% YoY, ~27 triệu tấn.'}
+  ],
+  risks:[
+    {name:'Thép Trung Quốc phá giá', cat:'🌐 Địa chính trị', prob:2, impact:3, note:'Rủi ro thường trực khi cầu nội địa TQ yếu.'},
+    {name:'BĐS chưa phục hồi hoàn toàn', cat:'🏭 Ngành', prob:2, impact:2, note:'Ảnh hưởng trực tiếp cầu thép xây dựng nội địa.'},
+    {name:'Chi phí NVL tăng nhanh hơn giá bán', cat:'🏢 DN', prob:2, impact:2, note:'Biên LN gộp co hẹp trong ngắn hạn.'},
+    {name:'Thuế chống bán phá giá thay đổi', cat:'🏛️ Chính sách', prob:1, impact:2, note:'Ảnh hưởng 2 chiều tùy quyết định bảo hộ.'}
+  ],
+  scenarios:{
+    bull:{text:'Đầu tư công tăng tốc (cao tốc, sân bay Long Thành), giá thép thế giới duy trì đà tăng.', drivers:['HPG tăng giá bán theo đà quốc tế','Dung Quất 2 tăng công suất HRC','Biên LN gộp mở rộng >20%']},
+    base:{text:'Giá thép đi ngang vùng cao, sản lượng tăng theo đầu tư công vừa phải.', drivers:['Sản lượng +10% theo VSA','Biên LN ổn định 15-18%','Cầu xây dựng dân dụng phục hồi chậm']},
+    bear:{text:'Thép Trung Quốc phá giá mạnh trở lại, BĐS đóng băng kéo dài.', drivers:['Giá bán nội địa giảm','Tồn kho hệ thống tăng','Biên LN co hẹp dưới 10%']}
+  },
+  weekly:[
+    {t:'Giá thép xây dựng nội địa (Hòa Phát niêm yết)', u:'https://thep.hoaphat.com.vn/tin-cong-nghe/gia-thep-hoa-phat.html'},
+    {t:'Giá HRC Trung Quốc (Investing.com)', u:'https://www.investing.com/commodities/lme-steel-hrc-fob-china-futures'},
+    {t:'Tồn kho thép hệ thống Trung Quốc (Mysteel)', u:'https://www.mysteel.net/'},
+    {t:'Giá quặng sắt 62% Fe tại Đại Liên (Investing.com)', u:'https://www.investing.com/commodities/iron-ore-62-cfr-futures'}
+  ],
+  sources:[
+    {t:'Thép thanh Trung Quốc tăng giá, HPG sắp tăng giá bán HRC?', u:'https://elibook.vn/2026/05/09/thep-thanh-trung-quoc-tang-gia-lieu-hpg-sap-tang-gia-ban-hrc-van-cuoc-cua-dong-von-ngoai-vao-tuong-lai-hoa-phat.html/'},
+    {t:'Giá Thép HRC Hôm Nay Trực Tuyến — Simplize', u:'https://simplize.vn/hang-hoa/gia-thep-hrc'},
+    {t:'STEEL HRC FOB CHINA Futures — Investing.com', u:'https://www.investing.com/commodities/lme-steel-hrc-fob-china-futures'}
+  ]
+},
+{
+  id:'phanbon', icon:'🌾', name:'Phân bón',
+  pos:'Trung nguồn hóa dầu/khoáng sản — nhạy cảm giá khí, giá urê thế giới', pe:'7–12x (đáy 4–7x / đỉnh 15–20x)',
+  tickers:['DPM','DCM','DHB','BFC','DDV'],
+  thesis:'Giá urê thế giới tăng vọt lên ~647.5 USD/tấn (+65% từ đầu năm) do xung đột Trung Đông làm gián đoạn 1/3 nguồn cung phân bón qua eo biển Hormuz và Qatar tuyên bố force majeure. Spread urê-khí của DPM/DCM đang ở vùng thuận lợi nhất nhiều năm.',
+  chain:[
+    {cls:'in', title:'NGUYÊN VẬT LIỆU', nodes:['⚫ Than (Vinacomin) → urê than','🔥 Khí tự nhiên (PVN) → urê khí (DPM, DCM)','⛰️ Apatit (Vinachem) → phân lân','🌍 Lưu huỳnh, Kali (NK Nga/Belarus/Trung Đông)']},
+    {cls:'mid', title:'SẢN PHẨM', nodes:['🧪 Urê (đạm): DPM, DCM, DHB','🧬 DAP, MAP, NPK phối trộn']},
+    {cls:'out', title:'PHÂN PHỐI', nodes:['🇻🇳 Nội địa: DHB, BFC, DPM, DCM','🚢 Xuất khẩu: DCM, BFC, QBS']}
+  ],
+  ba:{beforeLabel:'Giá urê đầu 2026', beforeVal:'~390 USD/tấn', afterLabel:'Giá urê 11/3/2026', afterVal:'647.5 USD/tấn', note:'Tăng hơn 65% chỉ trong hơn 2 tháng do xung đột Trung Đông — MBS dự báo neo 400-450 USD/tấn nếu không còn sốc cung-cầu mới; Morningstar cảnh báo kịch bản giá gấp đôi nếu xung đột kéo dài.'},
+  macro:[
+    {icon:'💥', label:'Giá urê thế giới (11/3/2026)', val:'647.5 USD/tấn', suf:'', isText:true, desc:'+65% từ đầu năm, do xung đột Trung Đông.', cite:'Fili.vn', url:'https://fili.vn/2026/03/gia-ure-tang-vot-vi-thien-nga-den-doanh-nghiep-phan-bon-chiu-tac-dong-ra-sao-118-1410927.htm'},
+    {icon:'🎯', label:'Dự báo giá urê neo (MBS)', val:'400–450 USD/tấn', suf:'', isText:true, desc:'Kịch bản không có sốc cung-cầu mới trong 2026.', cite:'Fili.vn', url:'https://fili.vn/2026/03/gia-ure-tang-vot-vi-thien-nga-den-doanh-nghiep-phan-bon-chiu-tac-dong-ra-sao-118-1410927.htm'},
+    {icon:'🛢️', label:'Iran chiếm thị phần urê thế giới', val:10, suf:'%+', desc:'Bị cô lập khỏi thị trường do xung đột, siết nguồn cung.', cite:'Fili.vn', url:'https://fili.vn/2026/03/gia-ure-tang-vot-vi-thien-nga-den-doanh-nghiep-phan-bon-chiu-tac-dong-ra-sao-118-1410927.htm'}
+  ],
+  timeline:[
+    {t:'T1/2026', d:'Giá urê ổn định quanh vùng thấp đầu năm.'},
+    {t:'T3/2026', d:'Xung đột Trung Đông leo thang, Qatar Ras Laffan force majeure.'},
+    {t:'11/3/2026', d:'Giá urê đạt 647.5 USD/tấn (+65% từ đầu năm).'},
+    {t:'Q2-Q3/2026', d:'MBS dự báo giá neo 400-450 USD/tấn nếu tình hình hạ nhiệt.'}
+  ],
+  risks:[
+    {name:'Giá khí đầu vào tăng theo giá dầu', cat:'🌍 Vĩ mô', prob:2, impact:2, note:'Ảnh hưởng trực tiếp chi phí sản xuất DPM/DCM.'},
+    {name:'Xung đột Trung Đông hạ nhiệt đột ngột', cat:'🌐 Địa chính trị', prob:2, impact:3, note:'Giá urê có thể đảo chiều giảm nhanh nếu Hormuz thông suốt.'},
+    {name:'Phụ thuộc nhập khẩu Apatit/Kali', cat:'🏭 Ngành', prob:2, impact:2, note:'Rủi ro chuỗi cung ứng khi nguồn NK gián đoạn.'},
+    {name:'Thay đổi chính sách VAT phân bón', cat:'🏛️ Chính sách', prob:1, impact:2, note:'VAT 5% giúp DN khấu trừ đầu vào — thay đổi có thể tác động biên LN.'}
+  ],
+  scenarios:{
+    bull:{text:'Xung đột Trung Đông kéo dài, giá urê duy trì hoặc tăng thêm, spread urê-khí mở rộng kỷ lục.', drivers:['DPM/DCM LNST tăng đột biến','Giá bán nội địa neo theo giá thế giới','Xuất khẩu urê tăng giá trị']},
+    base:{text:'Giá urê hạ nhiệt về 400-450 USD/tấn theo dự báo MBS, biên LN vẫn tốt hơn trung bình lịch sử.', drivers:['Spread urê-khí thuận lợi','Nhu cầu vụ mùa ổn định','LNST tăng trưởng 2 chữ số']},
+    bear:{text:'Đàm phán Mỹ-Iran thành công, Hormuz thông suốt hoàn toàn, giá urê giảm mạnh về vùng 300 USD/tấn.', drivers:['Biên LN co hẹp nhanh','Áp lực cạnh tranh giá nội địa','Tồn kho phân bón tăng']}
+  },
+  weekly:[
+    {t:'Giá urê Trung Đông/Biển Đen (Investing.com)', u:'https://www.investing.com/commodities/urea-granular-fob-middle-east-futures'},
+    {t:'Giá khí đầu vào PVN cho DPM/DCM', u:'https://www.pvn.vn/'},
+    {t:'Tồn kho phân bón hệ thống (Vinachem)', u:'https://www.vinachem.com.vn/'},
+    {t:'Diễn biến đàm phán Mỹ-Iran tại Doha (Reuters)', u:'https://www.reuters.com/world/middle-east/'}
+  ],
+  sources:[
+    {t:'Giá urê tăng vọt vì "thiên nga đen" — Fili.vn', u:'https://fili.vn/2026/03/gia-ure-tang-vot-vi-thien-nga-den-doanh-nghiep-phan-bon-chiu-tac-dong-ra-sao-118-1410927.htm'},
+    {t:'Dự báo giá urê Trung Đông tăng 6% — Vinachem', u:'https://www.vinachem.com.vn/nd/tin-thi-truong-sp-vnc/du-bao-gia-ure-trung-dong-tang-6-loat-quoc-gia-tieu-thu-lon-chuan-bi-dau-thau-mua-hang.html'},
+    {t:'Urea Granular FOB Middle East Futures — Investing.com', u:'https://www.investing.com/commodities/urea-granular-fob-middle-east-futures'}
+  ]
+},
+{
+  id:'daukhi', icon:'⛽', name:'Dầu khí',
+  pos:'Thượng-Trung-Hạ nguồn tích hợp — biến động cực mạnh theo địa chính trị', pe:'8–14x (đáy 5–8x / đỉnh 18–25x)',
+  tickers:['PVD','PVS','GAS','PLX','BSR'],
+  thesis:'Giá Brent phân hóa mạnh: Reuters consensus 84.5 USD/thùng cho cả năm, trong khi Morgan Stanley giữ kịch bản &gt;100 USD/thùng do rủi ro Hormuz. Đàm phán Mỹ-Iran tại Doha đang là biến số quyết định — mỗi tin tức đàm phán khiến giá dầu dao động biên độ lớn trong ngày.',
+  chain:[
+    {cls:'in', title:'THƯỢNG NGUỒN', nodes:['🛢️ Khai thác dầu khí (PVD khoan, PVS dịch vụ)','🚢 Nhập khẩu khí/dầu thô']},
+    {cls:'mid', title:'TRUNG NGUỒN', nodes:['🏭 Lọc dầu BSR → Xăng, Diesel, Mazut','💨 Phân ly khí → Khí khô, LPG']},
+    {cls:'out', title:'HẠ NGUỒN', nodes:['⚡ Điện khí: POW, NT2','🧪 Đạm khí: DPM, DCM','⛽ Bán lẻ: PLX, OIL, PSH']}
+  ],
+  ba:{beforeLabel:'Đỉnh giá dầu (đầu T4/2026)', beforeVal:'&gt;200 USD/thùng (Jet A1)', afterLabel:'Giá hiện tại (T7/2026)', afterVal:'120–130 USD/thùng', note:'Giảm ~40% từ đỉnh sau tín hiệu tích cực từ đàm phán Mỹ-Iran, nhưng vẫn cao hơn nhiều so với vùng giá trước xung đột.'},
+  macro:[
+    {icon:'🛢️', label:'Brent — Reuters consensus 2026', val:'84.5 USD/thùng', suf:'', isText:true, desc:'Khảo sát 31 chuyên gia, đã hạ từ 90.44 USD tháng trước.', cite:'LiteFinance/Reuters', url:'https://litefinancevi.org/blog/analysts-opinions/du-bao-gia-dau/'},
+    {icon:'⚠️', label:'Brent — kịch bản Morgan Stanley', val:'&gt;100 USD/thùng', suf:'', isText:true, desc:'Do gián đoạn nguồn cung từ xung đột Trung Đông/Hormuz.', cite:'VietnamPlus', url:'https://www.vietnamplus.vn/ngan-hang-morgan-stanley-giu-nguyen-du-bao-ve-gia-dau-post1104674.vnp'},
+    {icon:'💬', label:'Đàm phán Mỹ-Iran (Doha)', val:'Tiến triển tích cực', suf:'', isText:true, desc:'Giá dầu giảm ~1% khi đàm phán có tín hiệu tốt.', cite:'VietnamPlus', url:'https://www.vietnamplus.vn/gia-dau-tho-keo-dai-da-giam-truoc-tien-trien-dam-phan-my-iran-post1121846.vnp'}
+  ],
+  timeline:[
+    {t:'T2/2026', d:'Căng thẳng Trung Đông leo thang, giá dầu bắt đầu tăng mạnh.'},
+    {t:'Đầu T4/2026', d:'Giá Jet A1/dầu đạt đỉnh &gt;200 USD/thùng.'},
+    {t:'T6/2026', d:'Đàm phán Mỹ-Iran tại Doha khởi động, giá dầu hạ nhiệt dần.'},
+    {t:'T7/2026', d:'Giá dao động 120-130 USD/thùng (Jet A1), Brent quanh 84.5-100+ USD tùy kịch bản.'}
+  ],
+  risks:[
+    {name:'Biến động giá dầu 2 chiều cực mạnh', cat:'🌐 Địa chính trị', prob:3, impact:3, note:'Diễn biến đàm phán Mỹ-Iran có thể đảo chiều bất kỳ lúc nào.'},
+    {name:'Sản lượng khai thác nội địa suy giảm tự nhiên', cat:'🏭 Ngành', prob:2, impact:2, note:'Các mỏ khai thác lâu năm suy giảm sản lượng theo thời gian.'},
+    {name:'Rủi ro dư cung nếu Hormuz thông suốt', cat:'🌍 Vĩ mô', prob:2, impact:2, note:'Kịch bản đàm phán thành công có thể khiến giá giảm nhanh.'},
+    {name:'Cạnh tranh năng lượng tái tạo dài hạn', cat:'🏛️ Chính sách', prob:1, impact:1, note:'Xu hướng chuyển dịch năng lượng toàn cầu.'}
+  ],
+  scenarios:{
+    bull:{text:'Xung đột Trung Đông kéo dài, Brent duy trì trên 100 USD/thùng theo kịch bản Morgan Stanley.', drivers:['PVD/PVS hưởng lợi giá dịch vụ khoan cao','GAS biên LN mở rộng','PLX cải thiện biên bán lẻ khi giá ổn định ở mức cao']},
+    base:{text:'Brent dao động 84-95 USD/thùng, cân bằng cung cầu dần thiết lập.', drivers:['Hoạt động thượng nguồn ổn định','Crack spread lọc dầu duy trì hợp lý','Nhu cầu năng lượng tăng theo GDP']},
+    bear:{text:'Đàm phán Mỹ-Iran thành công, Hormuz thông suốt, Brent giảm mạnh về dưới 80 USD/thùng.', drivers:['PVD/PVS giảm hiệu suất khai thác','Doanh thu thượng nguồn co hẹp','Áp lực margin call phái sinh dầu']}
+  },
+  weekly:[
+    {t:'Giá Brent/WTI hàng ngày (Investing.com)', u:'https://www.investing.com/commodities/brent-oil'},
+    {t:'Tồn kho dầu Mỹ (EIA Weekly Petroleum Status Report)', u:'https://www.eia.gov/petroleum/supply/weekly/'},
+    {t:'Diễn biến đàm phán Mỹ-Iran tại Doha (Reuters)', u:'https://www.reuters.com/world/middle-east/'},
+    {t:'Giá LNG châu Á — JKM (Investing.com)', u:'https://www.investing.com/commodities/lng-japan-korea-marker-platts-futures'}
+  ],
+  sources:[
+    {t:'Morgan Stanley giữ nguyên dự báo giá dầu', u:'https://www.vietnamplus.vn/ngan-hang-morgan-stanley-giu-nguyen-du-bao-ve-gia-dau-post1104674.vnp'},
+    {t:'Giá dầu thô giảm trước tiến triển đàm phán Mỹ-Iran', u:'https://www.vietnamplus.vn/gia-dau-tho-keo-dai-da-giam-truoc-tien-trien-dam-phan-my-iran-post1121846.vnp'},
+    {t:'Dự báo giá dầu WTI 2026-2030 — LiteFinance', u:'https://litefinancevi.org/blog/analysts-opinions/du-bao-gia-dau/'}
+  ]
+},
+{
+  id:'caosu', icon:'🌳', name:'Cao su',
+  pos:'Thượng-Trung-Hạ nguồn — tương quan thuận với giá dầu, quỹ đất chuyển đổi lớn', pe:'8–14x (đáy 5–8x / đỉnh 18–22x)',
+  tickers:['GVR','PHR','DPR','TRC','DRC','CSM'],
+  thesis:'Giá cao su TOCOM tiệm cận 230 JPY/kg — cao nhất kể từ T1/2017 — nhờ nguồn cung thắt chặt (mưa lớn Thái Lan, mùa khô sớm Indonesia) cộng hưởng giá dầu cao. Nghịch lý: giá đỉnh chu kỳ 9 năm nhưng cầu xuất khẩu (lốp xe) tăng trưởng chậm lại.',
+  chain:[
+    {cls:'in', title:'THƯỢNG NGUỒN', nodes:['🌳 Vườn cao su đại điền','🏡 Vườn cao su tiểu điền']},
+    {cls:'mid', title:'TRUNG NGUỒN (Sơ chế)', nodes:['🏭 Sơ chế: GVR, PHR, DPR, TRC','🧴 Mủ khô / Mủ nước (latex) / Mủ ly tâm']},
+    {cls:'out', title:'HẠ NGUỒN', nodes:['🛞 Lốp xe: DRC, CSM','🏥 Sản phẩm y tế (găng tay)','🚢 Xuất khẩu công nghiệp']}
+  ],
+  ba:{beforeLabel:'Giá TOCOM 23/3/2026 (đáy 3 tháng)', beforeVal:'189.3 JPY/kg', afterLabel:'Giá TOCOM 3/6/2026 (đỉnh)', afterVal:'234.5 JPY/kg', note:'Tăng ~24% trong hơn 2 tháng — mức cao nhất kể từ tháng 1/2017, do nguồn cung thắt chặt và giá dầu neo cao.'},
+  macro:[
+    {icon:'📈', label:'Giá cao su TOCOM (T6/2026)', val:'~230 JPY/kg', suf:'', isText:true, desc:'Cao nhất kể từ tháng 1/2017.', cite:'Nongnghiepmoitruong.vn', url:'https://nongnghiepmoitruong.vn/gia-cao-su-hom-nay-16-6-2026-xu-huong-tang-d816550.html'},
+    {icon:'🌧️', label:'Nguồn cung bị thắt chặt', val:'Mưa lớn Thái Lan + khô sớm Indonesia', suf:'', isText:true, desc:'2 nước sản xuất cao su lớn nhất thế giới đều gặp bất lợi thời tiết.', cite:'Doanhnghiephoinhap.vn', url:'https://doanhnghiephoinhap.vn/nganh-cao-su-2026-nghich-ly-gia-dinh-va-bai-toan-kho-ve-cau-xuat-khau-139887.html'},
+    {icon:'🔗', label:'Tương quan với giá dầu', val:'Thuận chiều', suf:'', isText:true, desc:'Giá dầu cao do xung đột Trung Đông cộng hưởng đẩy giá cao su.', cite:'Doanhnghiephoinhap.vn', url:'https://doanhnghiephoinhap.vn/nganh-cao-su-2026-nghich-ly-gia-dinh-va-bai-toan-kho-ve-cau-xuat-khau-139887.html'}
+  ],
+  timeline:[
+    {t:'23/3/2026', d:'Giá TOCOM chạm đáy 3 tháng ở 189.3 JPY/kg.'},
+    {t:'T5/2026', d:'Thời tiết bất lợi tại Thái Lan/Indonesia siết nguồn cung.'},
+    {t:'3/6/2026', d:'Giá TOCOM đạt đỉnh 234.5 JPY/kg — cao nhất từ 2017.'},
+    {t:'T6/2026', d:'Giá duy trì vùng cao ~230 JPY/kg giữa lo ngại cầu xuất khẩu chậm.'}
+  ],
+  risks:[
+    {name:'Nhu cầu lốp xe toàn cầu chậm lại', cat:'🏭 Ngành', prob:2, impact:2, note:'Trung Quốc, châu Âu tăng trưởng công nghiệp ô tô yếu.'},
+    {name:'Giá dầu đảo chiều giảm', cat:'🌍 Vĩ mô', prob:2, impact:2, note:'Nếu đàm phán Mỹ-Iran thành công, giá cao su có thể giảm theo.'},
+    {name:'Thời tiết cực đoan kéo dài', cat:'🏭 Ngành', prob:2, impact:1, note:'Ảnh hưởng cả 2 chiều — có thể đẩy giá tăng thêm hoặc gây thiệt hại vườn cây.'},
+    {name:'Chuyển đổi đất cao su sang KCN chậm pháp lý', cat:'🏛️ Chính sách', prob:1, impact:2, note:'GVR sở hữu quỹ đất lớn — giá trị phi cao su phụ thuộc tiến độ pháp lý.'}
+  ],
+  scenarios:{
+    bull:{text:'Nguồn cung tiếp tục thắt chặt, giá dầu neo cao, giá cao su duy trì đỉnh 9 năm.', drivers:['Biên LN mủ cao su cải thiện mạnh','GVR hưởng lợi kép: giá cao su + chuyển đổi đất KCN','DRC/CSM có thể tăng giá bán lốp']},
+    base:{text:'Giá cao su đi ngang vùng cao, cầu xuất khẩu phục hồi nhẹ.', drivers:['Biên LN ổn định trên trung bình lịch sử','Sản lượng khai thác theo mùa vụ bình thường','Xuất khẩu lốp xe tăng trưởng chậm']},
+    bear:{text:'Giá dầu giảm mạnh, thời tiết thuận lợi trở lại, nguồn cung dư thừa.', drivers:['Giá cao su điều chỉnh giảm nhanh','Biên LN co hẹp về mức trung bình','Cầu lốp xe toàn cầu tiếp tục yếu']}
+  },
+  weekly:[
+    {t:'Giá TOCOM RSS3 (Investing.com)', u:'https://www.investing.com/commodities/tocom-rubber-futures'},
+    {t:'Giá dầu Brent (chỉ báo tương quan)', u:'https://www.investing.com/commodities/brent-oil'},
+    {t:'Sản lượng khai thác theo mùa vụ (Bộ Nông nghiệp &amp; Môi trường)', u:'https://www.mard.gov.vn/'},
+    {t:'Bản tin thị trường cao su (Hiệp hội Cao su VN — VRA)', u:'https://vra.com.vn/'}
+  ],
+  sources:[
+    {t:'Ngành cao su 2026: Nghịch lý giá đỉnh và bài toán khó cầu xuất khẩu', u:'https://doanhnghiephoinhap.vn/nganh-cao-su-2026-nghich-ly-gia-dinh-va-bai-toan-kho-ve-cau-xuat-khau-139887.html'},
+    {t:'Giá cao su hôm nay 16/6/2026: Xu hướng tăng', u:'https://nongnghiepmoitruong.vn/gia-cao-su-hom-nay-16-6-2026-xu-huong-tang-d816550.html'},
+    {t:'TOCOM Rubber Futures — Investing.com', u:'https://www.investing.com/commodities/tocom-rubber-futures'}
+  ]
+},
+{
+  id:'nhua', icon:'🧴', name:'Nhựa',
+  pos:'Hạ nguồn hóa dầu — phụ thuộc 70-80% nguyên liệu nhập khẩu', pe:'8–13x (đáy 5–8x / đỉnh 15–20x)',
+  tickers:['BMP','NTP','AAA','DNP','DAG'],
+  thesis:'Brent tăng 10-15% đầu T3/2026 lên &gt;90 USD/thùng kéo giá PE/PP châu Á tăng 10-18% chỉ trong 1 tuần. Việt Nam nhập khẩu 70-80% hạt nhựa nguyên sinh nên biên LN ngành cực nhạy với giá dầu và tỷ giá USD/VND — ngược chiều hoàn toàn với nhóm hàng hóa thượng nguồn.',
+  chain:[
+    {cls:'in', title:'THƯỢNG NGUỒN', nodes:['🛢️ Dầu mỏ (BSR lọc hóa dầu ~20%)','🌍 Nhập khẩu hạt nhựa (~80%): Hàn Quốc, Singapore, Malaysia']},
+    {cls:'mid', title:'TRUNG NGUỒN', nodes:['🧪 Hạt nhựa nguyên sinh PE/PP/PVC','♻️ Nhựa tái chế']},
+    {cls:'out', title:'HẠ NGUỒN', nodes:['🏗️ Nhựa xây dựng: BMP, NTP, DNP','📦 Nhựa bao bì: AAA','🧰 Nhựa kỹ thuật &amp; dân dụng: DAG']}
+  ],
+  ba:{beforeLabel:'Giá PP/PE châu Á trước T3/2026', beforeVal:'Ổn định', afterLabel:'Sau cú sốc Brent &gt;90 USD/thùng', afterVal:'+10-18% trong 1 tuần', note:'Brent tăng 10-15% đầu tháng 3/2026 truyền dẫn ngay lập tức vào chi phí Naphtha/Propylene/Ethylene — nguyên liệu đầu vào chính của hạt nhựa.'},
+  macro:[
+    {icon:'🛢️', label:'Brent đầu T3/2026', val:'&gt;90 USD/thùng', suf:'', isText:true, desc:'Tăng 10-15% do căng thẳng địa chính trị.', cite:'Kanetora.vn', url:'https://kanetora.vn/vi/gia-hat-nhua-nguyen-sinh-bien-dong-2026/'},
+    {icon:'📈', label:'Giá PE/PP châu Á tăng', val:'10–18%', suf:'/tuần', desc:'Truyền dẫn trực tiếp từ chi phí Naphtha/Propylene.', cite:'Kanetora.vn', url:'https://kanetora.vn/vi/gia-hat-nhua-nguyen-sinh-bien-dong-2026/'},
+    {icon:'🇻🇳', label:'Giá PP nội địa hiện tại', val:'30,000–32,000 VND/kg', suf:'', isText:true, desc:'Biến động theo giá dầu, tỷ giá, và nhập khẩu.', cite:'Nhietphatloc.vn', url:'https://nhietphatloc.vn/gia-nhua-pp-hom-nay-10835.html'}
+  ],
+  timeline:[
+    {t:'T2/2026', d:'Giá dầu bắt đầu tăng do căng thẳng Trung Đông.'},
+    {t:'Đầu T3/2026', d:'Brent vượt 90 USD/thùng, giá PE/PP châu Á tăng sốc 10-18%/tuần.'},
+    {t:'T3/2026', d:'Giá PVC phá đáy 3 năm ở một số phân khúc — cổ phiếu ngành nhựa bứt tốc.'},
+    {t:'T7/2026', d:'Giá nguyên liệu vẫn nhạy với diễn biến đàm phán Mỹ-Iran.'}
+  ],
+  risks:[
+    {name:'Tỷ giá USD/VND mất giá', cat:'🌍 Vĩ mô', prob:2, impact:2, note:'Tăng chi phí nhập khẩu 70-80% nguyên liệu.'},
+    {name:'Giá dầu biến động mạnh theo địa chính trị', cat:'🌐 Địa chính trị', prob:3, impact:3, note:'Biên LN ngành nhựa là biến số bị động hoàn toàn theo giá dầu.'},
+    {name:'Cạnh tranh hàng nhựa Trung Quốc giá rẻ', cat:'🏭 Ngành', prob:2, impact:2, note:'Áp lực giá bán thành phẩm nội địa.'},
+    {name:'Nhu cầu xây dựng phục hồi chậm', cat:'🏭 Ngành', prob:1, impact:1, note:'Ảnh hưởng nhóm nhựa xây dựng (ống nước BMP/NTP).'}
+  ],
+  scenarios:{
+    bull:{text:'Giá dầu hạ nhiệt sau đàm phán Mỹ-Iran, BĐS/xây dựng phục hồi tăng cầu nhựa xây dựng.', drivers:['Biên LN BMP/NTP mở rộng do chi phí giảm','Nhu cầu ống nước tăng theo dự án BĐS mới','Tỷ giá ổn định hỗ trợ nhập khẩu']},
+    base:{text:'Giá dầu dao động biên độ rộng, DN chuyển một phần chi phí qua giá bán.', drivers:['Biên LN gộp đi ngang','Sản lượng tiêu thụ ổn định','Cạnh tranh giá kiểm soát được']},
+    bear:{text:'Giá dầu tiếp tục leo thang, tỷ giá mất giá mạnh, chi phí NVL vượt khả năng pass-through.', drivers:['Biên LN co hẹp nhanh','Tồn kho giá cao chịu lỗ chênh lệch','Cạnh tranh nhựa nhập khẩu giá rẻ tăng']}
+  },
+  weekly:[
+    {t:'Giá Brent (chỉ báo dẫn dắt chi phí)', u:'https://www.investing.com/commodities/brent-oil'},
+    {t:'Giá hạt nhựa PP/PVC/PE châu Á (ChemOrbis)', u:'https://www.chemorbis.com/en/resin-prices'},
+    {t:'Tỷ giá USD/VND (SBV)', u:'https://www.sbv.gov.vn/webcenter/portal/vi/menu/rm/tygiatt'},
+    {t:'Sản lượng xây dựng dân dụng (NSO)', u:'https://www.nso.gov.vn/'}
+  ],
+  sources:[
+    {t:'Giá Hạt Nhựa Nguyên Sinh Biến Động Mạnh Do Xung Đột Trung Đông 2026', u:'https://kanetora.vn/vi/gia-hat-nhua-nguyen-sinh-bien-dong-2026/'},
+    {t:'Giá hạt nhựa PVC phá đáy 3 năm, cổ phiếu ngành nhựa bứt tốc', u:'https://vpas.vn/thong-tin/tin-tuc/gia-hat-nhua-pvc-pha-day-3-nam-co-phieu-nganh-nhua-dong-loat-but-toc.html'},
+    {t:'ChemOrbis — Resin Prices', u:'https://www.chemorbis.com/en/resin-prices'}
+  ]
+},
+{
+  id:'channuoi', icon:'🐖', name:'Chăn nuôi',
+  pos:'Chuỗi khép kín (3F) — biên LN nhạy với giá heo hơi &amp; dịch bệnh', pe:'10–16x (đáy 6–10x / đỉnh 20–28x)',
+  tickers:['DBC','BAF','MML','HAL'],
+  thesis:'Giá heo hơi lùi về 63,000 VND/kg — thấp nhất từ đầu năm — trong khi dịch tả heo châu Phi (ASF) tái bùng phát chủng mới tái tổ hợp tại Đồng Nai. Nghịch lý ngắn hạn: dịch bệnh có thể đẩy giá tăng trở lại do nguồn cung giảm, nhưng cũng đe dọa trực tiếp đàn nuôi của DN chăn nuôi lớn.',
+  chain:[
+    {cls:'in', title:'ĐẦU VÀO', nodes:['🐷 Con giống','🌽 Thức ăn chăn nuôi (60-70% chi phí)','💉 Thuốc thú y']},
+    {cls:'mid', title:'CHẾ BIẾN', nodes:['🏭 Giết mổ tại nhà máy','📦 Đóng gói thành phẩm']},
+    {cls:'out', title:'ĐẦU RA', nodes:['🏪 Chợ, siêu thị','🏬 Chuỗi bán lẻ có thương hiệu (CP, Winmart)','🚢 Xuất khẩu']}
+  ],
+  ba:{beforeLabel:'Giá heo hơi tăng phi mã (đầu 2026)', beforeVal:'+24% trong 1 tháng', afterLabel:'Giá heo hơi đầu T7/2026', afterVal:'63,000 VND/kg', note:'Giá đảo chiều giảm về vùng thấp nhất từ đầu năm khi bước vào mùa thấp điểm tiêu thụ, trong khi dịch ASF chủng mới lại đe dọa nguồn cung tại một số địa phương.'},
+  macro:[
+    {icon:'🐷', label:'Giá heo hơi bình quân (T7/2026)', val:'63,000 VND/kg', suf:'', isText:true, desc:'Thấp nhất từ đầu năm, dự báo cả năm quanh 62,000 VND/kg.', cite:'Vietnambiz', url:'https://vietnambiz.vn/chu-tich-nong-nghiep-hoa-phat-gia-heo-2026-co-the-quanh-muc-62000-dongkg-vi-ap-luc-chi-phi-cao-202642118414993.htm'},
+    {icon:'🦠', label:'Dịch ASF chủng mới', val:'Tái tổ hợp tuýp 1 &amp; 2', suf:'', isText:true, desc:'Bùng phát tại Đồng Nai, tiêu hủy khẩn cấp ~2,000 con.', cite:'MotTheGioi', url:'https://motthegioi.vn/gia-heo-hoi-mien-bac-asf/'},
+    {icon:'📉', label:'Xu hướng giá 1/7/2026', val:'Lao dốc', suf:'', isText:true, desc:'Bước vào thấp điểm tiêu thụ, cạnh tranh nguồn thực phẩm khác.', cite:'Thanhnien.vn', url:'https://thanhnien.vn/gia-heo-hoi-hom-nay-172026-lao-doc-185260701081354533.htm'}
+  ],
+  timeline:[
+    {t:'Đầu 2026', d:'Giá heo hơi tăng phi mã 24% trong 1 tháng.'},
+    {t:'T4/2026', d:'Giá tăng nhẹ nhưng dịch tả heo tái xuất tại một số vùng.'},
+    {t:'T6/2026', d:'Dịch ASF chủng mới tái tổ hợp xuất hiện tại Đồng Nai.'},
+    {t:'Đầu T7/2026', d:'Giá heo hơi lao dốc về 63,000 VND/kg, thấp nhất từ đầu năm.'}
+  ],
+  risks:[
+    {name:'ASF lan rộng gây thiệt hại đàn nuôi', cat:'🏭 Ngành', prob:2, impact:3, note:'Rủi ro trực tiếp lên sản lượng của DN chăn nuôi quy mô lớn.'},
+    {name:'Giá ngô/đậu tương thế giới biến động', cat:'🌍 Vĩ mô', prob:2, impact:2, note:'Chiếm 60-70% chi phí thức ăn chăn nuôi.'},
+    {name:'Giá heo hơi giảm sâu theo mùa vụ', cat:'🏭 Ngành', prob:2, impact:2, note:'Thấp điểm tiêu thụ, cạnh tranh nguồn thực phẩm khác giá rẻ hơn.'},
+    {name:'Cạnh tranh thịt nhập khẩu giá rẻ', cat:'🌐 Địa chính trị', prob:1, impact:1, note:'Áp lực giá bán nội địa khi nhập khẩu tăng.'}
+  ],
+  scenarios:{
+    bull:{text:'ASF loại bỏ hộ chăn nuôi nhỏ lẻ, DN chăn nuôi khép kín lớn (DBC, BAF, MML) giành thêm thị phần.', drivers:['Giá heo hơi phục hồi về vùng 65-70k khi nguồn cung giảm','FCR cải thiện nhờ quy mô lớn','Thương hiệu có truy xuất nguồn gốc được ưa chuộng hơn']},
+    base:{text:'Giá heo hơi dao động 60-65k, chi phí TĂCN ổn định, biên LN duy trì.', drivers:['Sản lượng tiêu thụ ổn định','Chi phí ngô/đậu tương trong tầm kiểm soát','Dịch bệnh cục bộ, không lan rộng']},
+    bear:{text:'ASF bùng phát diện rộng đe dọa đàn nuôi DN lớn, giá ngô/đậu tương tăng mạnh.', drivers:['Chi phí TĂCN tăng ăn mòn biên LN','Thiệt hại đàn nuôi trực tiếp','Tâm lý người tiêu dùng e ngại thịt heo']}
+  },
+  weekly:[
+    {t:'Giá heo hơi 3 miền (hàng ngày)', u:'https://vietnambiz.vn/gia-heo-hoi.html'},
+    {t:'Giá ngô/đậu tương CBOT (Investing.com)', u:'https://www.investing.com/commodities/us-corn'},
+    {t:'Diễn biến dịch ASF (Cục Thú y — VAHIS)', u:'https://cucthuy.gov.vn/'},
+    {t:'Tỷ giá USD/VND (nhập khẩu nguyên liệu TĂCN)', u:'https://www.sbv.gov.vn/webcenter/portal/vi/menu/rm/tygiatt'}
+  ],
+  sources:[
+    {t:'Chủ tịch Nông nghiệp Hòa Phát: Giá heo 2026 quanh 62.000 đồng/kg', u:'https://vietnambiz.vn/chu-tich-nong-nghiep-hoa-phat-gia-heo-2026-co-the-quanh-muc-62000-dongkg-vi-ap-luc-chi-phi-cao-202642118414993.htm'},
+    {t:'Giá heo hơi 25/6/2026: Miền Bắc neo đỉnh, báo động đỏ dịch ASF', u:'https://motthegioi.vn/gia-heo-hoi-mien-bac-asf/'},
+    {t:'Giá heo hơi hôm nay 1/7/2026: Lao dốc', u:'https://thanhnien.vn/gia-heo-hoi-hom-nay-172026-lao-doc-185260701081354533.htm'}
+  ]
+},
+{
+  id:'cangbien', icon:'🚢', name:'Cảng biển',
+  pos:'Trung nguồn logistics — hưởng lợi trực tiếp từ cước vận tải &amp; sản lượng XNK', pe:'5–10x (nhóm vận tải biển/logistics, đáy 3–5x / đỉnh 12–20x)',
+  tickers:['GMD','VSC','PHP','DVP','HAH'],
+  thesis:'Cước container quốc tế (SCFI) tiến gần mức cao nhất gần 2 năm — nhiều hãng tàu đồng loạt tăng giá cước từ giữa T6/2026. Sản lượng container qua cảng Việt Nam 2025 đạt ~34.36 triệu TEU (+11%); Hải Phòng đặt mục tiêu 238 triệu tấn hàng hóa 2026 (+19%) — cho thấy đà tăng trưởng hạ tầng logistics vẫn mạnh.',
+  chain:[
+    {cls:'in', title:'HÃNG TÀU QUỐC TẾ', nodes:['🚢 Vận tải container xuyên đại dương','⚓ Cập cảng nước sâu (Cái Mép, Lạch Huyện)']},
+    {cls:'mid', title:'CẢNG BIỂN', nodes:['📦 Xếp dỡ container (GMD, VSC, PHP, DVP)','🏗️ Depot, ICD, thông quan hàng hóa']},
+    {cls:'out', title:'GIAO NHẬN NỘI ĐỊA', nodes:['🚛 Vận tải đường bộ (last-mile)','🏭 Giao hàng đến khu công nghiệp/nhà máy']}
+  ],
+  ba:{beforeLabel:'Cước container quốc tế (đầu 2026)', beforeVal:'Bình ổn', afterLabel:'Cước container (T7/2026)', afterVal:'Gần cao nhất 2 năm', note:'Nhiều hãng tàu đồng loạt tăng giá cước từ giữa T6/2026 — doanh nghiệp thủy sản lo ngại trễ đơn hàng vì thiếu chỗ và giá cước leo thang.'},
+  macro:[
+    {icon:'📦', label:'Sản lượng container qua cảng VN 2025', val:34.36, suf:' triệu TEU', desc:'Tăng 11% so với năm trước.', cite:'Vinamarine/Logistics.gov.vn', url:'https://logistics.gov.vn/nghien-cuudao-tao/thi-truong-logistics-va-quan-ly-chuoi-cung-ung-viet-nam-va-the-gioi-quy-i-nam-2026-va-du-bao'},
+    {icon:'🎯', label:'Mục tiêu sản lượng cảng Hải Phòng 2026', val:19, suf:'% YoY', desc:'Mục tiêu 238 triệu tấn hàng hóa thông qua.', cite:'Vinamarine.gov.vn', url:'https://www.vinamarine.gov.vn/vi/thong-ke'},
+    {icon:'📈', label:'Cước container quốc tế (SCFI)', val:'Gần cao nhất 2 năm', suf:'', isText:true, desc:'Nhiều hãng tàu tăng giá cước đồng loạt từ giữa T6/2026.', cite:'Dân trí', url:'https://dantri.com.vn/kinh-doanh/cuoc-van-tai-bien-cao-nhat-2-nam-doanh-nghiep-thuy-san-lo-tre-don-hang-20260702235828384.htm'}
+  ],
+  timeline:[
+    {t:'2025', d:'Sản lượng container qua cảng VN đạt 34.36 triệu TEU (+11%).'},
+    {t:'Q1/2026', d:'Thị trường logistics khởi sắc theo đà xuất nhập khẩu.'},
+    {t:'Giữa T6/2026', d:'Các hãng tàu đồng loạt tăng giá cước quốc tế.'},
+    {t:'Đầu T7/2026', d:'Cước container cao nhất gần 2 năm — DN thủy sản lo trễ đơn hàng.'}
+  ],
+  risks:[
+    {name:'Cước vận tải biến động mạnh theo Biển Đỏ/Trung Đông', cat:'🌐 Địa chính trị', prob:3, impact:2, note:'Tuyến hàng hải quốc tế nhạy cảm với an ninh hàng hải.'},
+    {name:'Chi phí nhiên liệu bunker tăng', cat:'🌍 Vĩ mô', prob:2, impact:2, note:'Theo diễn biến giá dầu thế giới.'},
+    {name:'Quá tải hạ tầng cảng nước sâu', cat:'🏭 Ngành', prob:2, impact:2, note:'Cái Mép, Lạch Huyện đối mặt áp lực công suất khi sản lượng tăng nhanh.'},
+    {name:'Cạnh tranh cảng khu vực (Singapore, Malaysia)', cat:'🏭 Ngành', prob:1, impact:1, note:'Áp lực thu hút tuyến tàu mẹ quốc tế.'}
+  ],
+  scenarios:{
+    bull:{text:'XNK phục hồi mạnh, cước container duy trì cao, mở rộng công suất cảng nước sâu kịp thời.', drivers:['Sản lượng TEU tăng &gt;15%','Giá dịch vụ xếp dỡ tăng theo cước','Đầu tư mở rộng Lạch Huyện/Cái Mép Hạ']},
+    base:{text:'Sản lượng tăng trưởng ổn định theo đà XNK, cước vận tải đi ngang vùng cao.', drivers:['TEU tăng 10-11% như 2025','Biên LN dịch vụ cảng ổn định','Đầu tư công logistics tiếp diễn']},
+    bear:{text:'Căng thẳng Biển Đỏ hạ nhiệt, cước vận tải giảm mạnh, cầu XNK chậm lại.', drivers:['Doanh thu dịch vụ cảng giảm','Cạnh tranh giá gay gắt giữa các cảng','Tăng trưởng TEU chậm lại dưới 5%']}
+  },
+  weekly:[
+    {t:'Chỉ số SCFI hàng tuần (Shanghai Shipping Exchange)', u:'https://en.sse.net.cn/indices/scfinew.jsp'},
+    {t:'Sản lượng TEU qua cảng (Cục Hàng hải VN)', u:'https://www.vinamarine.gov.vn/vi/thong-ke'},
+    {t:'Giá dầu bunker (Ship &amp; Bunker)', u:'https://shipandbunker.com/'},
+    {t:'Kim ngạch xuất nhập khẩu hàng tháng (Tổng cục Hải quan)', u:'https://www.customs.gov.vn/'}
+  ],
+  sources:[
+    {t:'Cước vận tải biển cao nhất 2 năm, DN thủy sản lo trễ đơn hàng', u:'https://dantri.com.vn/kinh-doanh/cuoc-van-tai-bien-cao-nhat-2-nam-doanh-nghiep-thuy-san-lo-tre-don-hang-20260702235828384.htm'},
+    {t:'Thống kê — Cục Hàng hải và Đường thủy Việt Nam', u:'https://www.vinamarine.gov.vn/vi/thong-ke'},
+    {t:'Thị trường logistics VN &amp; thế giới Q1/2026 và dự báo', u:'https://logistics.gov.vn/nghien-cuudao-tao/thi-truong-logistics-va-quan-ly-chuoi-cung-ung-viet-nam-va-the-gioi-quy-i-nam-2026-va-du-bao'}
+  ]
+},
+{
+  id:'batdongsan', icon:'🏙️', name:'Bất động sản',
+  pos:'Phát triển dự án nhà ở — nhạy cảm với lãi suất &amp; pháp lý', pe:'12–18x (đáy 6–10x / đỉnh 25–35x)',
+  tickers:['VHM','NVL','PDR','DIG','DXG','KDH','NLG'],
+  thesis:'Lãi suất vay mua nhà tiệm cận 14%/năm — cao nhất nhiều năm — khiến 61% người được hỏi lùi kế hoạch mua nhà 6-12 tháng. Tín dụng BĐS 2026 bị giới hạn tăng ~13% YoY. Tồn kho ~26,000 sản phẩm (hơn 50% là căn hộ chung cư), nhưng nguồn cung mới HN+HCM đã tăng 22% nhờ pháp lý thông thoáng hơn.',
+  chain:[
+    {cls:'in', title:'ĐẦU VÀO', nodes:['🗺️ Quỹ đất (Nhà nước, đối tác, nhà thầu)','🧱 Vật liệu xây dựng','👷 Năng lực xây dựng']},
+    {cls:'mid', title:'PHÁT TRIỂN DỰ ÁN', nodes:['🏗️ Hoàn thiện hạ tầng, xây thô/hoàn thiện','📋 Pháp lý dự án']},
+    {cls:'out', title:'ĐẦU RA', nodes:['🏠 BĐS để ở (bán): VHM, NVL, PDR, DIG, DXG','🏢 Môi giới: CRE, DXS, KHG']}
+  ],
+  ba:{beforeLabel:'Lãi suất vay mua nhà cuối 2025', beforeVal:'~10-11%/năm', afterLabel:'Lãi suất vay mua nhà đầu 2026', afterVal:'~14%/năm', note:'Tăng thêm 3-4% chỉ trong vài tháng — 61% người khảo sát đã lùi kế hoạch mua nhà 6-12 tháng vì áp lực tài chính.'},
+  macro:[
+    {icon:'💰', label:'Lãi suất vay mua nhà (đầu 2026)', val:14, suf:'%/năm', desc:'Cao nhất nhiều năm trở lại đây.', cite:'DNSE Senses', url:'https://www.dnse.com.vn/senses/tin-tuc/au-2026-lai-suat-vay-au-tu-bat-ong-san-len-14-nguoi-mua-nha-chun-tay-35191142'},
+    {icon:'📊', label:'Giới hạn tăng trưởng tín dụng BĐS 2026', val:13, suf:'% YoY', desc:'Duy trì tỷ trọng dư nợ BĐS quanh 24-25% tổng dư nợ.', cite:'VnEconomy', url:'https://vneconomy.vn/bat-dong-san-tang-toc-phuc-hoi-nha-o-vua-tui-tien-van-khat-nguon-cung.htm'},
+    {icon:'📦', label:'Tồn kho BĐS (9T/2025)', val:'~26,000 sản phẩm', suf:'', isText:true, desc:'Hơn 50% là căn hộ chung cư.', cite:'Thời báo Tài chính VN', url:'https://thoibaotaichinhvietnam.vn/thi-truong-bat-dong-san-2026-mo-cua-chu-ky-moi-nhung-sang-loc-manh-193248.html'},
+    {icon:'🙋', label:'Người mua lùi kế hoạch mua nhà', val:61, suf:'%', desc:'Do lo ngại áp lực tài chính từ lãi suất cao.', cite:'DNSE Senses', url:'https://www.dnse.com.vn/senses/tin-tuc/au-2026-lai-suat-vay-au-tu-bat-ong-san-len-14-nguoi-mua-nha-chun-tay-35191142'}
+  ],
+  timeline:[
+    {t:'2025', d:'Nguồn cung mới HN+HCM tăng 22% nhờ pháp lý thông thoáng hơn.'},
+    {t:'Cuối 2025', d:'Ngân hàng bắt đầu điều chỉnh tăng lãi suất cho vay BĐS.'},
+    {t:'Đầu 2026', d:'Lãi suất vay mua nhà tiệm cận 14%/năm — người mua chùn tay.'},
+    {t:'2026', d:'NHNN giới hạn tăng trưởng tín dụng BĐS ~13% YoY.'}
+  ],
+  risks:[
+    {name:'Lãi suất cao ăn mòn khả năng chi trả', cat:'🌍 Vĩ mô', prob:3, impact:3, note:'Trực tiếp làm chậm tốc độ hấp thụ sản phẩm mới.'},
+    {name:'Pháp lý dự án vẫn ách tắc cục bộ', cat:'🏛️ Chính sách', prob:2, impact:2, note:'Dù đã cải thiện nhưng chưa đồng bộ toàn thị trường.'},
+    {name:'Tồn kho cao tại phân khúc chung cư', cat:'🏢 DN', prob:2, impact:2, note:'Áp lực giảm giá/chiết khấu để đẩy hàng tồn.'},
+    {name:'Siết tín dụng BĐS sâu hơn', cat:'🏛️ Chính sách', prob:1, impact:2, note:'Kịch bản NHNN thắt chặt thêm nếu lạm phát vượt kiểm soát.'}
+  ],
+  scenarios:{
+    bull:{text:'Lãi suất hạ nhiệt cuối 2026, pháp lý dự án lớn được tháo gỡ đồng loạt, FTSE hút vốn ngoại vào large-cap BĐS.', drivers:['VHM/NVL/DXG ghi nhận doanh thu bàn giao mạnh','Giá bán ổn định, không cần chiết khấu sâu','Tồn kho giảm về mức lành mạnh']},
+    base:{text:'Giá nhà đi ngang, doanh số hấp thụ chậm nhưng ổn định, lãi suất neo cao nửa đầu năm.', drivers:['Doanh thu ghi nhận theo tiến độ bàn giao','Tồn kho giảm dần','Pháp lý cải thiện từng phần']},
+    bear:{text:'Lãi suất tiếp tục tăng, người mua tiếp tục lùi kế hoạch, tồn kho phình to.', drivers:['Doanh số bán hàng sụt giảm mạnh','Áp lực chiết khấu sâu để đẩy hàng tồn','Dòng tiền DN BĐS căng thẳng']}
+  },
+  weekly:[
+    {t:'Lãi suất cho vay mua nhà nhóm Big4 &amp; tư nhân', u:'https://cafef.vn/du-lieu/lai-suat-ngan-hang.chn'},
+    {t:'Giá trị hợp đồng đặt cọc/mở bán mới (Batdongsan.com.vn)', u:'https://batdongsan.com.vn/'},
+    {t:'Tồn kho theo phân khúc (Savills Việt Nam)', u:'https://www.savills.com.vn/'},
+    {t:'Tăng trưởng tín dụng BĐS (NHNN)', u:'https://sbv.gov.vn/'}
+  ],
+  sources:[
+    {t:'Đầu 2026, lãi suất vay đầu tư BĐS lên 14%, người mua nhà chùn tay', u:'https://www.dnse.com.vn/senses/tin-tuc/au-2026-lai-suat-vay-au-tu-bat-ong-san-len-14-nguoi-mua-nha-chun-tay-35191142'},
+    {t:'Bất động sản 2026: Khát nguồn cung nhà ở vừa túi tiền — VnEconomy', u:'https://vneconomy.vn/bat-dong-san-tang-toc-phuc-hoi-nha-o-vua-tui-tien-van-khat-nguon-cung.htm'},
+    {t:'Thị trường BĐS 2026: Mở cửa chu kỳ mới nhưng sàng lọc mạnh', u:'https://thoibaotaichinhvietnam.vn/thi-truong-bat-dong-san-2026-mo-cua-chu-ky-moi-nhung-sang-loc-manh-193248.html'}
+  ]
+},
+{
+  id:'kcn', icon:'🏭', name:'Cho thuê Khu công nghiệp',
+  pos:'BĐS công nghiệp — dòng tiền ổn định, đòn bẩy trực tiếp vào làn sóng FDI', pe:'15–25x (đáy 10–15x / đỉnh 30–40x)',
+  tickers:['GVR','BCM','KBC','IDC','SZC','NTC'],
+  thesis:'FDI đăng ký 2 tháng đầu 2026 đạt ~6 tỷ USD (70% vào sản xuất) từ Hàn Quốc, Singapore, Trung Quốc, Nhật Bản, châu Âu — tập trung công nghệ cao (điện tử, bán dẫn, ô tô). Giá thuê đất KCN miền Nam 180-250 USD/m²/chu kỳ, dự báo tăng 3-8%/năm 2025-2026, đặc biệt tại khu vực gần cảng biển/sân bay/cao tốc.',
+  chain:[
+    {cls:'in', title:'QUỸ ĐẤT KCN', nodes:['🗺️ Đền bù, quy hoạch quỹ đất','📜 Pháp lý &amp; giấy phép đầu tư hạ tầng']},
+    {cls:'mid', title:'ĐẦU TƯ HẠ TẦNG', nodes:['⚡ Điện, nước, xử lý nước thải','🛣️ Đường nội khu, kết nối giao thông']},
+    {cls:'out', title:'CHO THUÊ', nodes:['🏭 Đất KCN &amp; nhà xưởng xây sẵn','🌏 Khách thuê FDI (điện tử, bán dẫn, ô tô)']}
+  ],
+  ba:{beforeLabel:'Giá thuê đất KCN miền Nam trước 2025', beforeVal:'Thấp hơn', afterLabel:'Giá thuê đất KCN miền Nam 2026', afterVal:'180–250 USD/m²/chu kỳ', note:'Xu hướng tăng 3-8%/năm giai đoạn 2025-2026, mạnh nhất ở khu vực gần cảng biển, sân bay, cao tốc.'},
+  macro:[
+    {icon:'💵', label:'FDI đăng ký 2T/2026', val:6, suf:' tỷ USD', desc:'70% vào lĩnh vực sản xuất, chủ yếu công nghệ cao.', cite:'Toàn cảnh BĐS', url:'https://toancanhbatdongsan.com.vn/6-ty-usd-fdi-do-vao-viet-nam-dau-nam-2026-bat-dong-san-cong-nghiep-tang-toc-a4036'},
+    {icon:'📈', label:'Giá thuê đất KCN miền Nam', val:'180–250 USD/m²/chu kỳ', suf:'', isText:true, desc:'Bình Dương, Đồng Nai, TP.HCM — dự báo tăng 3-8%/năm.', cite:'Kimthanhip.com', url:'https://kimthanhip.com/gia-thue-dat-khu-cong-nghiep/'},
+    {icon:'🏬', label:'Giá thuê kho xưởng xây sẵn', val:'3–6 USD/m²/tháng', suf:'', isText:true, desc:'Cao hơn tại đô thị lớn, gần cảng biển/logistics.', cite:'KCN Tây Bắc Hóa', url:'https://kcntaybachoxa.com.vn/gia-thue-dat-khu-cong-nghiep-tai-viet-nam/'}
+  ],
+  timeline:[
+    {t:'2025', d:'Làn sóng FDI công nghệ cao tiếp tục đổ vào miền Bắc &amp; miền Nam.'},
+    {t:'T1-2/2026', d:'FDI đăng ký đạt ~6 tỷ USD, sản xuất chiếm 70%.'},
+    {t:'2026', d:'Giá thuê đất/kho xưởng dự báo tăng 3-8%/năm.'},
+    {t:'2026-2027', d:'Thuế tối thiểu toàn cầu (Pillar 2) bắt đầu tác động đến chính sách ưu đãi thuế FDI.'}
+  ],
+  risks:[
+    {name:'Thuế tối thiểu toàn cầu (Pillar 2, 15%)', cat:'🏛️ Chính sách', prob:2, impact:2, note:'Giảm sức hấp dẫn ưu đãi thuế truyền thống thu hút FDI.'},
+    {name:'Cạnh tranh khu vực (Indonesia, Ấn Độ)', cat:'🌐 Địa chính trị', prob:2, impact:2, note:'Các nước láng giềng cũng đẩy mạnh thu hút FDI sản xuất.'},
+    {name:'Tắc nghẽn hạ tầng giao thông kết nối', cat:'🏭 Ngành', prob:2, impact:1, note:'Ảnh hưởng tốc độ giải ngân và vận hành của khách thuê.'},
+    {name:'Chậm giải phóng mặt bằng dự án mới', cat:'🏢 DN', prob:2, impact:2, note:'Ảnh hưởng tiến độ ghi nhận doanh thu cho thuê mới.'}
+  ],
+  scenarios:{
+    bull:{text:'Làn sóng "Trung Quốc+1" tăng tốc, đầu tư công hạ tầng hoàn thiện đúng tiến độ (Long Thành, cao tốc).', drivers:['Tỷ lệ lấp đầy tăng nhanh','Giá thuê tăng 8%+/năm tại khu vực trọng điểm','GVR/BCM/KBC ghi nhận doanh thu chuyển đổi đất lớn']},
+    base:{text:'FDI tăng trưởng ổn định theo xu hướng hiện tại, giá thuê tăng 3-5%/năm.', drivers:['Tỷ lệ lấp đầy duy trì cao ở KCN hiện hữu','Giải ngân FDI đều đặn','Quỹ đất mới triển khai đúng kế hoạch']},
+    bear:{text:'Thuế tối thiểu toàn cầu làm giảm sức hút FDI, cạnh tranh khu vực gay gắt hơn.', drivers:['Tỷ lệ lấp đầy chậm lại','Áp lực giảm giá thuê để cạnh tranh','Tiến độ chuyển đổi đất chậm vì pháp lý']}
+  },
+  weekly:[
+    {t:'Vốn FDI đăng ký/giải ngân hàng tháng (Cục Đầu tư nước ngoài)', u:'http://fia.mpi.gov.vn/Home'},
+    {t:'Giá thuê đất/tỷ lệ lấp đầy theo vùng (JLL Việt Nam)', u:'https://www.jll.com/en/trends-and-insights/research'},
+    {t:'Tiến độ chính sách thuế tối thiểu toàn cầu (OECD BEPS Pillar Two)', u:'https://www.oecd.org/tax/beps/'},
+    {t:'Tiến độ hạ tầng kết nối (cao tốc, sân bay Long Thành)', u:'https://xaydung.gov.vn/'}
+  ],
+  sources:[
+    {t:'6 tỷ USD FDI đổ vào Việt Nam đầu năm 2026, BĐS công nghiệp tăng tốc', u:'https://toancanhbatdongsan.com.vn/6-ty-usd-fdi-do-vao-viet-nam-dau-nam-2026-bat-dong-san-cong-nghiep-tang-toc-a4036'},
+    {t:'Giá thuê đất khu công nghiệp tại Việt Nam chi tiết 2026', u:'https://kcntaybachoxa.com.vn/gia-thue-dat-khu-cong-nghiep-tai-viet-nam/'},
+    {t:'Bảng giá thuê đất khu công nghiệp 2026 &amp; xu hướng tăng', u:'https://kimthanhip.com/gia-thue-dat-khu-cong-nghiep/'}
+  ]
+},
+{
+  id:'hangkhong', icon:'✈️', name:'Hàng không',
+  pos:'Chuỗi vận tải hành khách/hàng hóa — biên LN nhạy cảm giá nhiên liệu', pe:'10–18x (đáy 5–8x / đỉnh 25–35x)',
+  tickers:['HVN','VJC','ACV','SCS','SGN'],
+  thesis:'Q1/2026 toàn thị trường vận chuyển 24.19 triệu khách (+16.4% YoY) — quốc tế tăng mạnh nhất (+19.4%). Giá Jet A1 đã giảm ~40% từ đỉnh &gt;200 USD/thùng đầu T4/2026 xuống còn 120-130 USD/thùng, giúp giá vé hè 2026 giảm tới 50% trên một số đường bay — cú hích lớn cho mùa du lịch cao điểm.',
+  chain:[
+    {cls:'in', title:'TRƯỚC &amp; SAU BAY', nodes:['✈️ Máy bay: Boeing, Airbus (nhập khẩu)','⛽ Nhiên liệu Jet A1: Skypec','🛬 Cảng hàng không: ACV','📦 Ga hàng hóa: SCS, TCS, NCT']},
+    {cls:'mid', title:'BAY', nodes:['🛫 Vận tải hàng không: HVN, VJC','🍱 Suất ăn dịch vụ hàng không: NCS, MAS']},
+    {cls:'out', title:'NGOÀI SÂN BAY', nodes:['🧳 Đại lý du lịch','📮 Giao nhận hàng hóa: DHL, VF, TECS']}
+  ],
+  ba:{beforeLabel:'Giá Jet A1 đỉnh (đầu T4/2026)', beforeVal:'&gt;200 USD/thùng', afterLabel:'Giá Jet A1 hiện tại (T7/2026)', afterVal:'120–130 USD/thùng', note:'Giảm ~40% từ đỉnh — giúp một số đường bay nội địa giảm giá vé khứ hồi tới 50%, kích cầu du lịch hè mạnh mẽ.'},
+  macro:[
+    {icon:'🧳', label:'Lượng khách Q1/2026', val:16.4, suf:'% YoY', desc:'Toàn thị trường đạt 24.19 triệu khách; quốc tế +19.4%.', cite:'Spirit Vietnam Airlines', url:'https://spirit.vietnamairlines.com/bay-cao-khat-vong-5-sao/ana-holdings-vietnam-airlines-dang-vao-chu-ky-tang-truong.html'},
+    {icon:'⛽', label:'Giá Jet A1 hiện tại', val:'120–130 USD/thùng', suf:'', isText:true, desc:'Giảm ~40% từ đỉnh &gt;200 USD/thùng đầu T4/2026.', cite:'Tuổi Trẻ', url:'https://tuoitre.vn/gia-nhien-lieu-bay-jet-a1-tang-phu-thu-nhien-lieu-tro-thanh-van-dieu-tiet-20260402152504404.htm'},
+    {icon:'🎯', label:'Mục tiêu khách VNA 2026', val:8.1, suf:'%', desc:'27.73 triệu lượt khách, tăng so với 2025.', cite:'Tạp chí Kinh tế Tài chính', url:'https://tapchikinhtetaichinh.vn/gia-nhien-lieu-bien-dong-vietnam-airlines-van-dat-muc-tieu-doanh-thu-139000-ty-dong-160263.html'}
+  ],
+  timeline:[
+    {t:'T1/2026', d:'Đề xuất phụ thu nhiên liệu khiến giá vé nội địa có thể tăng.'},
+    {t:'Đầu T4/2026', d:'Giá Jet A1 đạt đỉnh &gt;200 USD/thùng theo căng thẳng Trung Đông.'},
+    {t:'Q1/2026', d:'Lượng khách toàn thị trường +16.4% YoY, quốc tế +19.4%.'},
+    {t:'T7/2026', d:'Giá Jet A1 hạ về 120-130 USD/thùng, giá vé hè giảm tới 50%.'}
+  ],
+  risks:[
+    {name:'Biến động giá nhiên liệu cực mạnh', cat:'🌐 Địa chính trị', prob:3, impact:3, note:'Chiếm 30-40% chi phí hãng bay, theo sát diễn biến Trung Đông.'},
+    {name:'Tỷ giá USD/VND ảnh hưởng chi phí thuê/bảo dưỡng', cat:'🌍 Vĩ mô', prob:2, impact:2, note:'Máy bay và phụ tùng phần lớn định giá USD.'},
+    {name:'Cạnh tranh giá vé giữa các hãng', cat:'🏭 Ngành', prob:2, impact:1, note:'Áp lực biên LN khi giá nhiên liệu giảm nhưng cạnh tranh giá vé tăng.'},
+    {name:'Chậm tiến độ sân bay Long Thành', cat:'🏛️ Chính sách', prob:1, impact:2, note:'Ảnh hưởng năng lực khai thác tăng thêm dự kiến cuối 2026.'}
+  ],
+  scenarios:{
+    bull:{text:'Giá nhiên liệu duy trì thấp, du lịch quốc tế tiếp tục bùng nổ, Long Thành vận hành đúng tiến độ.', drivers:['Load factor tăng cao','Biên LN cải thiện mạnh nhờ chi phí nhiên liệu giảm','Mở thêm đường bay quốc tế mới']},
+    base:{text:'Giá nhiên liệu dao động quanh 120-140 USD/thùng, tăng trưởng khách ổn định 10-15%.', drivers:['Doanh thu tăng theo mục tiêu kế hoạch','Phụ thu nhiên liệu điều tiết rủi ro chi phí','Cạnh tranh giá vé trong tầm kiểm soát']},
+    bear:{text:'Căng thẳng Trung Đông leo thang trở lại, giá Jet A1 vọt lên trên 200 USD/thùng.', drivers:['Biên LN co hẹp nhanh','Giá vé buộc phải tăng, ảnh hưởng cầu du lịch','Áp lực dòng tiền với hãng bay có nợ vay cao']}
+  },
+  weekly:[
+    {t:'Giá Jet A1 (IATA Jet Fuel Price Monitor)', u:'https://www.iata.org/en/publications/economics/fuel-monitor/'},
+    {t:'Load factor các hãng bay niêm yết (Cục Hàng không VN)', u:'https://caa.gov.vn/'},
+    {t:'Tỷ giá USD/VND (SBV)', u:'https://www.sbv.gov.vn/webcenter/portal/vi/menu/rm/tygiatt'},
+    {t:'Tiến độ thi công sân bay Long Thành (ACV)', u:'https://acv.vn/'}
+  ],
+  sources:[
+    {t:'Giá nhiên liệu biến động, VNA vẫn đặt mục tiêu doanh thu 139.000 tỷ đồng', u:'https://tapchikinhtetaichinh.vn/gia-nhien-lieu-bien-dong-vietnam-airlines-van-dat-muc-tieu-doanh-thu-139000-ty-dong-160263.html'},
+    {t:'Giá nhiên liệu bay Jet A1 tăng: Phụ thu nhiên liệu là "van điều tiết"', u:'https://tuoitre.vn/gia-nhien-lieu-bay-jet-a1-tang-phu-thu-nhien-lieu-tro-thanh-van-dieu-tiet-20260402152504404.htm'},
+    {t:'Vé máy bay giảm mạnh tới 50%, khách rầm rộ chốt tour du lịch hè', u:'https://dantri.com.vn/kinh-doanh/ve-may-bay-giam-manh-toi-50-khach-ram-ro-chot-tour-du-lich-he-20260702180703472.htm'}
+  ]
+},
+/*BATCH3_END*/
+];
+
+/* ====== RENDER ENGINE ====== */
+function fmtCite(url,text){ return url? `<span class="cite-wrap"><button class="cite-btn">ⓘ</button><span class="cite-tooltip">${text} <br><a href="${url}" target="_blank" rel="noopener">Xem nguồn ↗</a></span></span>` : ''; }
+
+function domainOf(url){ try{ return new URL(url).hostname.replace('www.',''); }catch(e){ return ''; } }
+
+function renderMacroRibbon(){
+  const root = document.getElementById('macroRibbon');
+  root.innerHTML = MACRO.map((m,i)=>`
+    <a class="macro-chip" href="${m.url}" target="_blank" rel="noopener" title="Nguồn: ${m.cite.replace(/<[^>]+>/g,'')} — bấm để mở ${domainOf(m.url)}">
+      <div class="mc-label">${m.label} <span style="opacity:.6">↗ ${domainOf(m.url)}</span></div>
+      <div class="mc-val ${m.cls}" ${m.text? '' : `data-target="${m.val}" data-suffix="${m.suf}"`} id="mc-${i}">${m.text? (m.val+m.suf) : '0'+m.suf}</div>
+    </a>`).join('');
+}
+
+function animateMacroCounters(){
+  MACRO.forEach((m,i)=>{
+    if(m.text) return;
+    const el = document.getElementById('mc-'+i);
+    const target = parseFloat(m.val);
+    const start = performance.now(), dur=900;
+    function tick(now){
+      const t = Math.min((now-start)/dur,1);
+      const eased = 1-Math.pow(1-t,3);
+      el.textContent = (target*eased).toFixed(2) + m.suf;
+      if(t<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+function chainHTML(chain){
+  let out = '<div class="chain-scroll"><div class="chain-flow">';
+  chain.forEach((stage,i)=>{
+    out += `<div class="chain-stage stg-${stage.cls}"><div class="chain-stage-hd">${stage.title}</div><div class="chain-nodes">`;
+    stage.nodes.forEach(n=> out += `<div class="chain-node"><span class="em">${n.split(' ')[0]}</span><span>${n.split(' ').slice(1).join(' ')}</span></div>`);
+    out += `</div></div>`;
+    if(i < chain.length-1){
+      out += `<div class="flow-arrow-wrap"><svg viewBox="0 0 32 20"><line class="flow-dash" x1="2" y1="10" x2="26" y2="10" stroke="#C63B52" stroke-width="2.5"/><polygon points="24,5 32,10 24,15" fill="#C63B52"/></svg></div>`;
+    }
+  });
+  out += '</div></div>';
+  return out;
+}
+
+function baHTML(ba){
+  if(!ba) return '';
+  return `<div class="card"><div class="card-title">⚡ Before / After — Cú sốc gần nhất</div>
+    <div class="ba-wrap">
+      <div class="ba-box ba-before"><div class="ba-label">${ba.beforeLabel}</div><div class="ba-val">${ba.beforeVal}</div></div>
+      <div class="ba-arrow">➜</div>
+      <div class="ba-box ba-after"><div class="ba-label">${ba.afterLabel}</div><div class="ba-val">${ba.afterVal}</div></div>
+      <div class="ba-note">${ba.note}</div>
+    </div></div>`;
+}
+
+function macroCardsHTML(stats){
+  return `<div class="card"><div class="card-title">📊 Chỉ số vĩ mô &amp; ngành cần theo dõi</div><div class="macro-grid">` +
+    stats.map((s,i)=>`
+    <div class="stat-card">
+      <div class="stat-top"><div class="stat-label">${s.icon} ${s.label}</div>${fmtCite(s.url,s.cite)}</div>
+      <div class="stat-value" data-target="${s.isText? '' : s.val}" data-suffix="${s.suf||''}" data-text="${s.isText? s.val : ''}">${s.isText? s.val : '0'}</div>
+      <div class="stat-desc">${s.desc}</div>
+    </div>`).join('') + `</div></div>`;
+}
+
+function timelineHTML(tl){
+  return `<div class="card"><div class="card-title">🕒 Timeline sự kiện chính</div><div class="timeline">` +
+    tl.map(t=>`<div class="tl-item"><div class="tl-dot"></div><div class="tl-date">${t.t}</div><div class="tl-text">${t.d}</div></div>`).join('') +
+    `</div></div>`;
+}
+
+function riskHTML(risks){
+  const grid = {};
+  risks.forEach(r=>{ const k=r.prob+'-'+r.impact; (grid[k] = grid[k]||[]).push(r); });
+  function cell(p,im){
+    const score=p*im; const cls= score>=6?'risk-high':score>=3?'risk-mid':'risk-low';
+    const items = grid[p+'-'+im]||[];
+    return `<td class="${cls}">` + items.map(r=>`<span class="risk-chip"><span class="risk-cat">${r.cat}</span><b>${r.name}</b>${r.note}</span>`).join('') + `</td>`;
+  }
+  return `<div class="card"><div class="card-title">⚠️ Risk Matrix 3×3 — Xác suất × Tác động</div>
+  <table class="risk-table"><tr><th></th><th>Tác động Nhỏ</th><th>Tác động Vừa</th><th>Tác động Lớn</th></tr>
+  <tr><th>Xác suất Cao</th>${cell(3,1)}${cell(3,2)}${cell(3,3)}</tr>
+  <tr><th>Xác suất Trung</th>${cell(2,1)}${cell(2,2)}${cell(2,3)}</tr>
+  <tr><th>Xác suất Thấp</th>${cell(1,1)}${cell(1,2)}${cell(1,3)}</tr>
+  </table></div>`;
+}
+
+function scenarioHTML(sc){
+  function col(key,cls,title){
+    const s = sc[key];
+    return `<div class="scen-card scen-${cls}"><div class="scen-title">${title}</div><div style="font-size:12.5px">${s.text}</div>
+      <ul>${s.drivers.map(d=>`<li>${d}</li>`).join('')}</ul></div>`;
+  }
+  return `<div class="card"><div class="card-title">🎯 Kịch bản Bull / Base / Bear</div><div class="scen-grid">
+    ${col('bull','bull','🟢 BULL')}${col('base','base','🟡 BASE')}${col('bear','bear','🔴 BEAR')}
+  </div></div>`;
+}
+
+function watchlistHTML(tickers,pe){
+  return `<div class="card"><div class="card-title">👁️ Stock Watchlist</div><div class="watch-grid">` +
+    tickers.map(t=>`<div class="watch-card"><div class="watch-tk">${t}</div><div class="watch-pe">PE tham chiếu ngành: ${pe}</div></div>`).join('') +
+    `</div></div>`;
+}
+
+function weeklyHTML(list){
+  return `<div class="card"><div class="card-title">📅 Key Metrics theo dõi hàng tuần — bấm để mở nguồn trực tiếp</div><ul class="weekly-list">${list.map(x=>
+    `<li><span class="weekly-go">↗</span><a class="weekly-link" href="${x.u}" target="_blank" rel="noopener">${x.t}</a><span class="weekly-domain">(${domainOf(x.u)})</span></li>`
+  ).join('')}</ul></div>`;
+}
+
+function sourcesHTML(list){
+  return `<div class="card"><div class="card-title">🔗 Nguồn tham khảo</div><ul class="src-list">${list.map(s=>`<li><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a></li>`).join('')}</ul></div>`;
+}
+
+function industryName(id){ const f = IND.find(i=>i.id===id); return f? (f.icon+' '+f.name) : id; }
+
+function networkSVG(){
+  const ids = IND.map(i=>i.id);
+  const n = ids.length, cx=320, cy=320, r=250;
+  const pos = {};
+  ids.forEach((id,i)=>{
+    const angle = (i/n)*2*Math.PI - Math.PI/2;
+    pos[id] = { x: +(cx + r*Math.cos(angle)).toFixed(1), y: +(cy + r*Math.sin(angle)).toFixed(1) };
+  });
+  let svg = `<svg viewBox="0 0 640 640" class="network-svg" xmlns="http://www.w3.org/2000/svg">`;
+  svg += `<defs>
+    <marker id="arrow-nvl" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#C9931E"/></marker>
+    <marker id="arrow-von" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0C5C74"/></marker>
+    <marker id="arrow-hatang" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1B7F4A"/></marker>
+    <marker id="arrow-tieudung" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#C63B52"/></marker>
+  </defs>`;
+  const colorMap = {nvl:'#C9931E', von:'#0C5C74', hatang:'#1B7F4A', tieudung:'#C63B52'};
+  LINKS.forEach(l=>{
+    const a = pos[l.from], b = pos[l.to];
+    if(!a||!b) return;
+    const mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+    const cxp = +(mx + (cx-mx)*0.3).toFixed(1), cyp = +(my + (cy-my)*0.3).toFixed(1);
+    svg += `<path d="M${a.x},${a.y} Q${cxp},${cyp} ${b.x},${b.y}" class="net-link" fill="none" stroke="${colorMap[l.type]}" stroke-width="1.6" marker-end="url(#arrow-${l.type})"><title>${industryName(l.from)} → ${industryName(l.to)}: ${l.label}</title></path>`;
+  });
+  ids.forEach(id=>{
+    const p = pos[id], ind = IND.find(i=>i.id===id);
+    svg += `<g class="net-node" onclick="switchTab('${id}')">
+      <circle cx="${p.x}" cy="${p.y}" r="29" class="net-node-circle"/>
+      <text x="${p.x}" y="${p.y+7}" text-anchor="middle" font-size="22">${ind.icon}</text>
+      <text x="${p.x}" y="${p.y+44}" text-anchor="middle" class="net-node-label">${ind.name}</text>
+      <title>Mở tab ${ind.name}</title>
+    </g>`;
+  });
+  svg += `</svg>`;
+  return svg;
+}
+
+function linkLegendHTML(){
+  const cats = [
+    {key:'nvl', label:'🟡 Nguyên liệu &amp; Hàng hóa', color:'#C9931E'},
+    {key:'von', label:'🔵 Vốn &amp; Tài chính', color:'#0C5C74'},
+    {key:'hatang', label:'🟢 Hạ tầng &amp; Mặt bằng', color:'#1B7F4A'},
+    {key:'tieudung', label:'🔴 Tiêu dùng &amp; Phân phối', color:'#C63B52'}
+  ];
+  return cats.map(c=>{
+    const items = LINKS.filter(l=>l.type===c.key);
+    return `<div class="legend-cat" style="color:${c.color}">${c.label} (${items.length})</div>` +
+      items.map(l=>`<div class="legend-item" style="border-color:${c.color}"><b>${industryName(l.from)} → ${industryName(l.to)}</b><br>${l.label}</div>`).join('');
+  }).join('');
+}
+
+function linksTabHTML(){
+  return `<div class="section" id="sec-lienket">
+    <div class="tab-head">
+      <div class="ic">🔗</div>
+      <div><h2>Bản đồ Liên kết Liên ngành</h2><div class="pos-tag">Đầu ra ngành này = Đầu vào ngành khác — dòng chảy nguyên liệu, vốn, hạ tầng &amp; tiêu dùng xuyên suốt 12 ngành</div></div>
+    </div>
+    <div class="thesis-banner" style="background:var(--accent-bg);border-color:#F0C8D0;">
+      <div class="thesis-label" style="color:var(--accent);">📌 TẠI SAO QUAN TRỌNG</div>
+      <div class="thesis-text" style="color:var(--text);">Không ngành nào đứng một mình. Giá khí tự nhiên (Dầu khí) quyết định biên LN Phân bón; quỹ đất cao su (GVR) trở thành nguồn cung Khu công nghiệp; tín dụng Ngân hàng là "oxy" cho cả Bất động sản lẫn Chăn nuôi. Hiểu đúng các mắt xích này giúp nhận diện ngành nào "đi trước", ngành nào "đi sau" trong một chu kỳ vĩ mô — đây chính là tư duy MACRO → SECTOR → COMPANY của LIEMPT.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🕸️ Sơ đồ mạng lưới 12 ngành — bấm vào node để mở ngành, di chuột vào đường nối để xem chi tiết liên kết</div>
+      <div class="network-wrap">
+        <div class="network-svg-wrap">${networkSVG()}</div>
+        <div class="legend-wrap">${linkLegendHTML()}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function relatedHTML(id){
+  const incoming = LINKS.filter(l=>l.to===id);
+  const outgoing = LINKS.filter(l=>l.from===id);
+  if(!incoming.length && !outgoing.length) return '';
+  function pills(list, key){
+    return list.map(l=>{
+      const other = IND.find(i=>i.id===l[key]);
+      if(!other) return '';
+      return `<span class="pill-link" onclick="switchTab('${other.id}')" title="${l.label}">${other.icon} ${other.name}</span>`;
+    }).join('') || '<span class="related-empty">Không có liên kết trực tiếp trong 12 ngành</span>';
+  }
+  return `<div class="card">
+    <div class="card-title">🔗 Liên kết chuỗi cung ứng với ngành khác</div>
+    <div class="related-grid">
+      <div class="related-col"><h4>⬅️ Nhận đầu vào từ</h4>${pills(incoming,'from')}</div>
+      <div class="related-col"><h4>➡️ Cung cấp đầu ra cho</h4>${pills(outgoing,'to')}</div>
+    </div>
+    <div style="margin-top:.7rem;"><span class="jump-link" onclick="switchTab('lienket')">🕸️ Xem toàn bộ bản đồ liên ngành →</span></div>
+  </div>`;
+}
+
+function renderTab(ind){
+  return `
+  <div class="section" id="sec-${ind.id}">
+    <div class="tab-head">
+      <div class="ic">${ind.icon}</div>
+      <div><h2>${ind.name}</h2><div class="pos-tag">${ind.pos}</div></div>
+      <div class="pe-badge">Định giá tham chiếu: PE ${ind.pe}</div>
+    </div>
+    <div class="ticker-row">${ind.tickers.map(t=>`<span class="ticker-pill">${t}</span>`).join('')}</div>
+    <div class="thesis-banner" style="background:var(--accent-bg);border-color:#F0C8D0;">
+      <div class="thesis-label" style="color:var(--accent);">📌 LUẬN ĐIỂM NGÀNH</div>
+      <div class="thesis-text" style="color:var(--text);">${ind.thesis}</div>
+    </div>
+    <div class="card"><div class="card-title">🔗 Chuỗi giá trị ${ind.name}</div>${chainHTML(ind.chain)}</div>
+    ${relatedHTML(ind.id)}
+    ${baHTML(ind.ba)}
+    ${macroCardsHTML(ind.macro)}
+    ${timelineHTML(ind.timeline)}
+    ${riskHTML(ind.risks)}
+    ${scenarioHTML(ind.scenarios)}
+    ${watchlistHTML(ind.tickers, ind.pe)}
+    ${weeklyHTML(ind.weekly)}
+    ${sourcesHTML(ind.sources)}
+  </div>`;
+}
+
+function switchTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelector(`.nav button[data-id="${id}"]`).classList.add('active');
+  animateStatValues(id);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function animateStatValues(id){
+  document.querySelectorAll('#sec-'+id+' .stat-value').forEach(el=>{
+    const txt = el.dataset.text;
+    if(txt){ el.textContent = txt; el.classList.add('show'); return; }
+    const target = parseFloat(el.dataset.target);
+    const suf = el.dataset.suffix||'';
+    const start = performance.now(), dur=900;
+    function tick(now){
+      const t=Math.min((now-start)/dur,1); const eased=1-Math.pow(1-t,3);
+      el.textContent = (target*eased).toFixed(target<10?2:1) + suf;
+      el.classList.add('show');
+      if(t<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+function init(){
+  renderMacroRibbon();
+  document.getElementById('navInner').innerHTML =
+    `<button data-id="lienket" onclick="switchTab('lienket')">🔗 Liên kết liên ngành</button>` +
+    IND.map(i=>`<button data-id="${i.id}" onclick="switchTab('${i.id}')">${i.icon} ${i.name}</button>`).join('');
+  document.getElementById('tabsRoot').innerHTML = linksTabHTML() + IND.map(renderTab).join('');
+  switchTab('lienket');
+  requestAnimationFrame(animateMacroCounters);
+}
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

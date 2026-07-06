@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chỉ số giá nhà Trung Quốc quay về mức 2005 — Tác động chuỗi giá trị thép Việt Nam | LIEMPT</title>
+<style>
+:root {
+  --accent:    #C63B52;
+  --accent-bg: #FDF0F2;
+  --gold:      #E8BA48;
+  --gold-bg:   #FEFBF0;
+  --bg:        #FDFAF5;
+  --surface:   #FFFFFF;
+  --border:    #EDE8DF;
+  --border-md: #DDD8CF;
+  --text:      #1A1208;
+  --text2:     #4A3F2F;
+  --text3:     #8A7F6F;
+  --pro:       #1B7F4A;
+  --pro-bg:    #F0FAF4;
+  --con:       #C63B52;
+  --con-bg:    #FEF0F2;
+  --info:      #0C5C74;
+  --info-bg:   #EBF6FA;
+  --warn:      #B8730A;
+  --warn-bg:   #FEF8EC;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text2);
+  line-height: 1.6;
+}
+h1,h2,h3,h4 { color: var(--text); margin: 0 0 .5rem; }
+p { margin: 0 0 .8rem; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0A3D5C, #0C5C74, #0D7A82);
+  border-bottom: 4px solid var(--gold);
+  padding: 2.2rem 1.5rem 1.6rem;
+  color: #fff;
+}
+.hero-inner { max-width: 980px; margin: 0 auto; }
+.hero-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(232,186,72,0.95); margin-bottom: .6rem;
+}
+.hero h1 { font-size: 24px; font-weight: 700; color: #fff; line-height: 1.35; max-width: 820px; }
+.hero-sub { font-size: 13px; color: rgba(255,255,255,.75); margin-top: .3rem; }
+.thesis-banner {
+  background: rgba(0,0,0,.22);
+  border: 1px solid rgba(232,186,72,.45);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  padding: .9rem 1.2rem;
+  margin-top: 1rem;
+}
+.thesis-label { font-size:10px; font-weight:700; letter-spacing:1.5px; color: var(--gold); margin-bottom:4px; }
+.thesis-text  { font-size:14px; font-weight:600; color:#fff; line-height:1.55; }
+.meta-bar { display:flex; align-items:center; justify-content:space-between; margin-top: 1.1rem; flex-wrap: wrap; gap: .6rem; }
+.meta-left { font-size: 11px; color: rgba(255,255,255,.65); }
+.progress-ring-wrap { display:flex; align-items:center; gap:6px; }
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: #fff; border-bottom: 1px solid var(--border);
+  padding: .6rem 1.5rem; display: flex; gap: .4rem; overflow-x: auto;
+}
+.nav-inner { display:flex; gap:.4rem; max-width: 980px; margin: 0 auto; width:100%; }
+.nav button {
+  border: 1px solid var(--border-md); background: #fff; color: var(--text2);
+  border-radius: 20px; padding: 7px 15px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.nav button:hover { background: var(--accent-bg); }
+.nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+main { max-width: 980px; margin: 0 auto; padding: 0 1.5rem; }
+.section { display: none; padding: 1.8rem 0 3rem; animation: fadeIn .25s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+
+.section-title { font-size: 19px; font-weight: 700; margin-bottom: .3rem; }
+.section-lead { font-size: 13.5px; color: var(--text3); margin-bottom: 1.4rem; }
+
+/* STAT CARDS */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin: 1rem 0 1.6rem; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: .9rem 1rem; text-align:center;
+}
+.stat-value { font-size: 21px; font-weight: 800; color: var(--accent); }
+.stat-label { font-size: 10.5px; color: var(--text3); margin-top: 3px; letter-spacing: .3px; }
+
+/* SVG MAP */
+.map-wrap { background:#fff; border:1px solid var(--border); border-radius:12px; padding:1rem; margin-bottom:1.4rem; }
+.legend { display:flex; gap: 1rem; flex-wrap:wrap; font-size: 11px; color: var(--text3); margin-top:.6rem; }
+.legend span { display:inline-flex; align-items:center; gap:5px; }
+.legend i { width:10px; height:10px; border-radius:3px; display:inline-block; }
+
+/* CONCEPT CARDS */
+.algo-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1rem 1.1rem; margin-bottom: .8rem; cursor: pointer; transition: box-shadow .15s, border-color .15s;
+}
+.algo-card:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+.algo-header { display:flex; align-items:center; gap:.7rem; margin-bottom:.5rem; }
+.algo-icon { width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+.algo-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
+.algo-tag { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: .5px; }
+.algo-desc { font-size: 13px; color: var(--text2); }
+.algo-detail { display:none; margin-top: .7rem; padding-top:.7rem; border-top: 1px dashed var(--border-md); }
+.algo-card.expanded .algo-detail { display: block; }
+.detail-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing:.5px; color: var(--text3); margin: .5rem 0 .25rem; }
+.detail-text { font-size: 13px; }
+.use-cases { display:flex; flex-wrap:wrap; gap:.35rem; }
+.uc-pill { background: var(--info-bg); color: var(--info); font-size: 11.5px; padding: 3px 10px; border-radius: 12px; }
+.pro { color: var(--pro); font-size: 12.5px; margin-top:.3rem; }
+.con { color: var(--con); font-size: 12.5px; margin-top:.2rem; }
+.hint { font-size: 11px; color: var(--text3); margin-top: .5rem; }
+
+/* TABLE */
+.table-wrap { overflow-x:auto; margin: 1rem 0 1.6rem; border:1px solid var(--border); border-radius: 12px; }
+table { width:100%; border-collapse: collapse; font-size: 12.5px; min-width: 640px; }
+th { background: #F7F3EC; text-align:left; padding: 9px 12px; font-weight:700; color: var(--text); border-bottom: 1px solid var(--border-md); white-space: nowrap;}
+td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+.tag-pos { color: var(--pro); font-weight:700; }
+.tag-neg { color: var(--con); font-weight:700; }
+
+/* CHART */
+.chart-box { background:#fff; border:1px solid var(--border); border-radius:12px; padding:1rem 1.1rem 0.6rem; margin-bottom: 1.4rem; }
+.chart-title { font-size: 13.5px; font-weight:700; color: var(--text); margin-bottom: 2px;}
+.chart-note { font-size: 11px; color: var(--text3); margin-bottom: .6rem; }
+.chart-legend { display:flex; gap:1rem; font-size:11.5px; margin-top:.3rem; flex-wrap:wrap;}
+.chart-legend span { display:inline-flex; align-items:center; gap:5px;}
+.chart-legend i { width:14px; height:3px; display:inline-block; border-radius:2px;}
+
+/* RISK MATRIX */
+.risk-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:.6rem; margin: 1rem 0 1rem; }
+.risk-cell { border-radius: 10px; padding: .7rem .8rem; font-size: 12px; min-height: 76px; }
+.risk-high { background:#FEEDEC; border:1px solid #F5B7B1; }
+.risk-mid  { background:#FEF8EC; border:1px solid #F6D896; }
+.risk-low  { background:#F0FAF4; border:1px solid #AEE3C0; }
+.risk-cell b { display:block; font-size:11px; margin-bottom:2px; }
+
+.risk-list { margin: 1.2rem 0; }
+.risk-item { border:1px solid var(--border); border-radius:10px; padding:.8rem 1rem; margin-bottom:.6rem; font-size:12.5px; display:flex; gap:.8rem; align-items:flex-start;}
+.risk-badge { flex-shrink:0; font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:10px; white-space:nowrap; }
+.badge-red { background:#FEECEB; color:#C0392B; }
+.badge-orange { background:#FEF3E4; color:#B8730A; }
+.badge-yellow { background:#FFFBE8; color:#8A6D00; }
+.badge-green { background:#EEFAF1; color:#1B7F4A; }
+
+/* SCENARIO CARDS */
+.scenario-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:.8rem; margin: 1rem 0 1.6rem; }
+.scenario-card { border-radius: 12px; padding: 1rem; border: 1px solid var(--border); }
+.scenario-bear { background: #FEF3F2; border-color:#F3C6C2; }
+.scenario-base { background: #FEFBF0; border-color:#EFDCA1; }
+.scenario-bull { background: #F0FAF4; border-color:#B7E4C7; }
+.scenario-head { font-size:12.5px; font-weight:800; letter-spacing:.4px; margin-bottom:.4rem; }
+.scenario-prob { font-size:10.5px; color:var(--text3); margin-bottom:.5rem; }
+.scenario-card ul { margin:0; padding-left: 1.1rem; font-size:12px; }
+.scenario-card li { margin-bottom:.3rem; }
+
+/* VALUE CHAIN CARDS */
+.chain-flow { display:flex; align-items:stretch; gap:.5rem; margin: 1rem 0 1.6rem; overflow-x:auto; }
+.chain-step { flex:1; min-width: 150px; background:#fff; border:1px solid var(--border); border-radius:12px; padding:.8rem .9rem; position:relative; }
+.chain-step .step-tag { font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--text3); }
+.chain-step .step-title { font-size:13px; font-weight:700; color:var(--text); margin:.2rem 0 .3rem; }
+.chain-step .step-desc { font-size:11.5px; color:var(--text2); }
+.chain-arrow { display:flex; align-items:center; color: var(--text3); font-size:16px; }
+
+.beneficiary-grid { display:grid; grid-template-columns: 1fr 1fr; gap:.9rem; margin: 1rem 0 1.6rem; }
+.bene-card { border-radius:12px; padding:1rem; border:1px solid var(--border); }
+.bene-pos { background:#F0FAF4; border-color:#B7E4C7; }
+.bene-neg { background:#FEF3F2; border-color:#F3C6C2; }
+.bene-head { font-size:13px; font-weight:800; margin-bottom:.4rem; display:flex; justify-content:space-between; align-items:center;}
+.bene-card ul { padding-left:1.1rem; font-size:12.5px; margin:0; }
+.bene-card li { margin-bottom:.35rem; }
+
+/* GLOSSARY / CITATION */
+.gloss { border-bottom: 1px dashed var(--info); cursor: help; position: relative; display: inline; color: var(--info); }
+.gloss-tip {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  background: #0A3D5C; color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 12px;
+  line-height: 1.5; width: 230px; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 300; white-space: normal;
+}
+.gloss:hover .gloss-tip { opacity: 1; }
+.cite-wrap { position: relative; display: inline-flex; align-items: center; gap: 3px; }
+.cite-btn { background: none; border: none; font-size: 11px; color: var(--info); cursor: help; padding: 0; line-height: 1; }
+.cite-tooltip {
+  position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%);
+  background: #1A1208; color: #fff; border-radius: 6px; padding: 6px 10px; font-size: 11px;
+  line-height: 1.5; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 200;
+}
+.cite-wrap:hover .cite-tooltip { opacity: 1; }
+
+.verdict {
+  background: linear-gradient(135deg, #0A3D5C, #0C5C74);
+  color:#fff; border-radius: 14px; padding: 1.3rem 1.4rem; margin: 1.6rem 0 .5rem;
+  border-left: 4px solid var(--gold);
+}
+.verdict-label { font-size:10.5px; font-weight:700; letter-spacing:1.5px; color: var(--gold); margin-bottom:.4rem;}
+.verdict-text { font-size: 14px; font-weight:600; line-height:1.6; }
+
+.callout { background: var(--info-bg); border-left:3px solid var(--info); border-radius:8px; padding:.8rem 1rem; font-size:12.5px; margin: 1rem 0; }
+.callout.warn { background: var(--warn-bg); border-left-color: var(--warn); }
+
+/* PRINT BTN */
+.print-btn {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--accent); color: #fff;
+  border: none; border-radius: 20px; padding: 9px 17px; font-size: 12px; cursor: pointer;
+  z-index: 100; box-shadow: 0 2px 8px rgba(198,59,82,.35);
+}
+
+footer { background:#0A3D5C; color: rgba(255,255,255,.75); padding: 1.6rem 1.5rem 2.2rem; font-size: 11.5px; margin-top: 1rem;}
+footer .footer-inner { max-width:980px; margin:0 auto; }
+footer .brand { color:#fff; font-weight:800; font-size:13px; margin-bottom:.2rem; }
+footer .sources { margin-top: .8rem; padding-top:.8rem; border-top:1px solid rgba(255,255,255,.15); line-height:1.8; }
+footer .disclaimer { margin-top:.8rem; color: rgba(255,255,255,.55); }
+
+@media (max-width: 720px) {
+  .stat-grid { grid-template-columns: repeat(2,1fr); }
+  .risk-grid { grid-template-columns: 1fr; }
+  .scenario-grid { grid-template-columns: 1fr; }
+  .beneficiary-grid { grid-template-columns: 1fr; }
+  .chain-flow { flex-direction: column; }
+  .chain-arrow { transform: rotate(90deg); justify-content:center; }
+  .hero h1 { font-size: 20px; }
+}
+@media print {
+  .nav, .print-btn, .hint, .gloss-tip { display: none !important; }
+  .section { display: block !important; }
+  .algo-detail { display: block !important; }
+  .hero { background: #0A3D5C !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ Xuất PDF</button>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Báo cáo chuyên sâu · LIEMPT – CỐT LÕI ĐẦU TƯ</div>
+    <h1>Tiêu thụ hơn 50% thép toàn cầu, chỉ số giá nhà Trung Quốc quay về vùng thấp nhất hai thập kỷ: Lĩnh vực nào của Việt Nam sẽ chịu tác động?</h1>
+    <div class="hero-sub">Tương quan 20 năm giá thép Trung Quốc – Việt Nam · Đánh giá chuỗi giá trị · Dự báo kịch bản 6–12 tháng</div>
+    <div class="thesis-banner">
+      <div class="thesis-label">📌 LUẬN ĐIỂM CỐT LÕI</div>
+      <div class="thesis-text">Khủng hoảng bất động sản Trung Quốc bước sang năm thứ 5 đang đẩy quốc gia tiêu thụ hơn một nửa sản lượng thép thế giới vào vòng xoáy dư cung — thép giá rẻ tràn sang Việt Nam buộc HPG được bảo hộ bằng thuế chống bán phá giá, trong khi nhóm tôn mạ xuất khẩu (HSG, NKG) bị kẹp giữa chi phí đầu vào tăng và hàng rào thuế quan EU – Mỹ.</div>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-left">Cập nhật: 02/07/2026 &nbsp;·&nbsp; Nguồn: World Steel Association, NBS Trung Quốc, Bloomberg, Reuters, S&amp;P Global, MOIT, SSI Research</div>
+      <div class="progress-ring-wrap">
+        <svg width="32" height="32" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/>
+          <circle id="progArc" cx="16" cy="16" r="13" fill="none" stroke="#E8BA48" stroke-width="3"
+            stroke-dasharray="81.68" stroke-dashoffset="81.68" stroke-linecap="round" transform="rotate(-90 16 16)"/>
+        </svg>
+        <span id="progText" style="color:#E8BA48;font-size:11px;font-weight:600;">1/5</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button onclick="switchTab('overview')">Tổng quan</button>
+    <button onclick="switchTab('crisis')">Bản chất khủng hoảng 2005</button>
+    <button onclick="switchTab('correlation')">Tương quan 20 năm</button>
+    <button onclick="switchTab('chain')">Chuỗi giá trị VN</button>
+    <button onclick="switchTab('forecast')">Hiện trạng &amp; Dự báo</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- TAB 1: OVERVIEW -->
+<section id="tab-overview" class="section active">
+  <div class="section-title">Bản đồ truyền dẫn khủng hoảng: từ bất động sản Trung Quốc đến chuỗi giá trị thép Việt Nam</div>
+  <div class="section-lead">Sáu mắt xích chính trong cơ chế lan truyền — từ vĩ mô Trung Quốc đến rủi ro chính sách và cơ hội định giá tại Việt Nam.</div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-value" data-target="52" data-suffix="%" data-integer="true">52%</div>
+      <div class="stat-label">Thị phần sản lượng thép TQ/toàn cầu 2025</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" data-target="35" data-suffix=" tháng" data-integer="true">35 tháng</div>
+      <div class="stat-label">Giá nhà TQ giảm liên tiếp (tính đến 5/2026)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" data-target="27.83" data-suffix="%">27.83%</div>
+      <div class="stat-label">Thuế CBPG cao nhất VN áp lên HRC Trung Quốc</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" data-target="88.12" data-suffix="%">88.12%</div>
+      <div class="stat-label">Thuế CBPG Mỹ áp cao nhất lên tôn mạ Việt Nam</div>
+    </div>
+  </div>
+
+  <div class="map-wrap">
+    <svg viewBox="0 0 640 320" width="100%" height="auto" style="max-height:360px;">
+      <!-- center -->
+      <rect x="240" y="130" width="160" height="60" rx="10" fill="#111" />
+      <text x="320" y="155" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">BĐS Trung Quốc</text>
+      <text x="320" y="170" text-anchor="middle" fill="#ccc" font-size="9.5">"Chạm đáy 2005"</text>
+
+      <!-- node 1: macro top-left -->
+      <line x1="245" y1="140" x2="110" y2="60" stroke="#B9D8F5" stroke-width="1.5"/>
+      <rect x="20" y="30" width="180" height="56" rx="9" fill="#EBF5FF" stroke="#90CAF9"/>
+      <text x="110" y="52" text-anchor="middle" fill="#1565C0" font-size="10" font-weight="700">MACRO</text>
+      <text x="110" y="68" text-anchor="middle" fill="#1565C0" font-size="9.5">Giá nhà 70 TP giảm 35 tháng</text>
+      <text x="110" y="80" text-anchor="middle" fill="#1565C0" font-size="9.5">Đầu tư BĐS Q1/26: -11.2% YoY</text>
+
+      <!-- node 2: sector top-right -->
+      <line x1="395" y1="140" x2="530" y2="60" stroke="#B9E3C6" stroke-width="1.5"/>
+      <rect x="440" y="30" width="180" height="56" rx="9" fill="#E8F5E9" stroke="#A5D6A7"/>
+      <text x="530" y="52" text-anchor="middle" fill="#2E7D32" font-size="10" font-weight="700">NGÀNH THÉP TOÀN CẦU</text>
+      <text x="530" y="68" text-anchor="middle" fill="#2E7D32" font-size="9.5">TQ ~50% tiêu thụ thép TG</text>
+      <text x="530" y="80" text-anchor="middle" fill="#2E7D32" font-size="9.5">BĐS ~30-35% cầu thép TQ</text>
+
+      <!-- node 3: catalyst mid-left -->
+      <line x1="235" y1="165" x2="110" y2="230" stroke="#FFD9A8" stroke-width="1.5"/>
+      <rect x="20" y="205" width="180" height="56" rx="9" fill="#FFF3E0" stroke="#FFCC80"/>
+      <text x="110" y="227" text-anchor="middle" fill="#E65100" font-size="10" font-weight="700">CATALYST</text>
+      <text x="110" y="243" text-anchor="middle" fill="#E65100" font-size="9.5">TQ đẩy xuất khẩu thép giá rẻ</text>
+      <text x="110" y="255" text-anchor="middle" fill="#E65100" font-size="9.5">HRC TQ vào VN +25 lần (5/2025)</text>
+
+      <!-- node 4: risk mid-right -->
+      <line x1="405" y1="165" x2="530" y2="230" stroke="#F5B7B1" stroke-width="1.5"/>
+      <rect x="440" y="205" width="180" height="56" rx="9" fill="#FFEBEE" stroke="#EF9A9A"/>
+      <text x="530" y="227" text-anchor="middle" fill="#C62828" font-size="10" font-weight="700">RỦI RO CHÍNH SÁCH</text>
+      <text x="530" y="243" text-anchor="middle" fill="#C62828" font-size="9.5">VN áp thuế CBPG 23.1-27.83%</text>
+      <text x="530" y="255" text-anchor="middle" fill="#C62828" font-size="9.5">EU/Mỹ siết thép xuất khẩu VN</text>
+
+      <!-- node 5: valuation bottom center -->
+      <line x1="320" y1="190" x2="320" y2="270" stroke="#D9B3E0" stroke-width="1.5"/>
+      <rect x="230" y="270" width="180" height="46" rx="9" fill="#F3E5F5" stroke="#CE93D8"/>
+      <text x="320" y="290" text-anchor="middle" fill="#7B1FA2" font-size="10" font-weight="700">TÁC ĐỘNG PHÂN HÓA</text>
+      <text x="320" y="304" text-anchor="middle" fill="#7B1FA2" font-size="9.5">HPG hưởng lợi vs HSG/NKG chịu ép</text>
+    </svg>
+    <div class="legend">
+      <span><i style="background:#90CAF9"></i>Vĩ mô</span>
+      <span><i style="background:#A5D6A7"></i>Ngành/Sector</span>
+      <span><i style="background:#FFCC80"></i>Catalyst</span>
+      <span><i style="background:#EF9A9A"></i>Rủi ro/Chính sách</span>
+      <span><i style="background:#CE93D8"></i>Tác động định giá</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    Framework LIEMPT: <b>MACRO → SECTOR → COMPANY → CATALYST → VALUATION → TIMING.</b> Xuất phát điểm của toàn bộ phân tích là chu kỳ bất động sản Trung Quốc — biến số vĩ mô dẫn dắt gần như toàn bộ cung–cầu thép toàn cầu suốt hai thập kỷ qua.
+  </div>
+</section>
+
+<!-- TAB 2: CRISIS NATURE -->
+<section id="tab-crisis" class="section">
+  <div class="section-title">Bản chất cuộc khủng hoảng "chạm đáy nhiều năm" của bất động sản Trung Quốc</div>
+  <div class="section-lead">Không phải một cú sốc ngắn hạn — đây là quá trình xì hơi có kiểm soát của một thị trường từng chiếm hơn 1/4 GDP Trung Quốc, kéo dài gần 5 năm liên tiếp.</div>
+
+  <div class="chart-box">
+    <div class="chart-title">Chỉ số giá nhà mới xây, 70 thành phố Trung Quốc — tăng trưởng % so với cùng kỳ (YoY)</div>
+    <div class="chart-note">Nguồn: <span class="cite-wrap">Cục Thống kê Quốc gia Trung Quốc (NBS)<button class="cite-btn">ⓘ</button><span class="cite-tooltip">Tổng hợp qua Bloomberg &amp; Reuters, dữ liệu công bố hàng tháng 2021–2026</span></span> — chuỗi giảm hiện đã kéo dài 35 tháng liên tiếp tính đến 5/2026.</div>
+    <svg id="chartCrisis" viewBox="0 0 620 220" width="100%" height="220"></svg>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-value" data-target="11.2" data-suffix="%">-11.2%</div>
+      <div class="stat-label">Vốn đầu tư phát triển BĐS Q1/2026 (YoY)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" data-target="22.3" data-suffix="%">-22.3%</div>
+      <div class="stat-label">Diện tích khởi công nhà ở Q1/2026 (YoY)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" data-target="13.1" data-suffix="%">-13.1%</div>
+      <div class="stat-label">Diện tích sàn nhà ở bán ra Q1/2026 (YoY)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" data-target="8.34" data-suffix="%">-8.34%</div>
+      <div class="stat-label">Giá nhà thứ cấp 100 TP, YoY (4/2026)</div>
+    </div>
+  </div>
+
+  <div class="algo-card" onclick="toggleCard(this)">
+    <div class="algo-header">
+      <div class="algo-icon" style="background:#EBF5FF">🏚️</div>
+      <div><div class="algo-name">Vì sao gọi là "chạm đáy nhiều năm"?</div><div class="algo-tag">Bản chất khủng hoảng</div></div>
+    </div>
+    <div class="algo-desc">Quy mô thị trường (theo diện tích khởi công và doanh số) đã co lại còn chưa đến một nửa so với đỉnh 2019–2021 — đưa các chỉ số hoạt động về vùng thấp chưa từng thấy trong gần hai thập kỷ mở rộng đô thị hóa.</div>
+    <div class="algo-detail">
+      <div class="detail-label">Diễn giải</div>
+      <div class="detail-text">Diện tích khởi công nhà ở toàn Trung Quốc năm 2025 chỉ đạt <span class="gloss">429,84 triệu m²<span class="gloss-tip">Theo NBS, giảm 19,8% so với 2024 — mức thấp kéo dài chuỗi suy giảm từ đỉnh 2019 (khoảng 1.660 triệu m² diện tích khởi công dân dụng, ước tính từ tổng diện tích khởi công 2.217,54 triệu m² mọi loại hình).</span></span>, tiếp tục giảm thêm 22,3% trong quý 1/2026. Đây là hệ quả trực tiếp của chính sách "ba lằn ranh đỏ" (2020) siết đòn bẩy tài chính chủ đầu tư, đỉnh điểm là sự kiện vỡ nợ Evergrande (2021) — mở đầu chu kỳ suy giảm chưa có điểm dừng rõ ràng.</div>
+      <div class="detail-label">Các chỉ báo xác nhận đáy sâu</div>
+      <div class="use-cases">
+        <span class="uc-pill finance">70 TP: 35 tháng giảm liên tiếp</span>
+        <span class="uc-pill finance">Doanh số bán nhà mới: đáy 10 năm (1/2026)</span>
+        <span class="uc-pill finance">Tồn kho bất động sản: hàng trăm triệu m²</span>
+      </div>
+      <div class="pro">✓ Tốc độ giảm giá đang chậm lại dần trong nửa đầu 2026 — tín hiệu ổn định bước đầu.</div>
+      <div class="con">✗ Đầu tư và khởi công mới vẫn giảm hai chữ số — nhu cầu thép xây dựng từ khu vực dân dụng chưa có đáy rõ ràng.</div>
+    </div>
+    <div class="hint">▾ Nhấp để xem chi tiết</div>
+  </div>
+
+  <div class="algo-card" onclick="toggleCard(this)">
+    <div class="algo-header">
+      <div class="algo-icon" style="background:#FFF3E0">⚙️</div>
+      <div><div class="algo-name">Cơ chế truyền dẫn sang ngành thép</div><div class="algo-tag">Catalyst</div></div>
+    </div>
+    <div class="algo-desc">Bất động sản và hạ tầng liên quan chiếm khoảng 30-35% tổng cầu thép nội địa Trung Quốc. Khi khu vực này co lại, các nhà máy thép dư công suất phải đẩy mạnh xuất khẩu để duy trì công suất vận hành.</div>
+    <div class="algo-detail">
+      <div class="detail-label">Diễn giải</div>
+      <div class="detail-text">Trung Quốc sản xuất <span class="gloss">960,8 triệu tấn thép thô năm 2025<span class="gloss-tip">Chiếm 52% sản lượng toàn cầu, vượt tổng sản lượng của 12 quốc gia sản xuất thép lớn tiếp theo cộng lại — theo World Steel Association.</span></span>, trong khi nhu cầu nội địa suy yếu vì bất động sản. Lượng dư cung này không thể hấp thụ trong nước nên buộc phải xả ra thị trường xuất khẩu — trong đó Việt Nam là điểm đến gần, chi phí logistics thấp, thuế nhập khẩu trước đây gần như bằng 0.</div>
+    </div>
+    <div class="hint">▾ Nhấp để xem chi tiết</div>
+  </div>
+</section>
+
+<!-- TAB 3: CORRELATION -->
+<section id="tab-correlation" class="section">
+  <div class="section-title">Mối tương quan lịch sử 20 năm giữa giá thép Trung Quốc và Việt Nam</div>
+  <div class="section-lead">Giá thép Việt Nam gần như luôn đi cùng chiều với chu kỳ giá thép Trung Quốc do Việt Nam vẫn nhập khẩu 30-40% nhu cầu HRC — độ trễ và biên độ dao động phụ thuộc vào chính sách thuế phòng vệ thương mại từng giai đoạn.</div>
+
+  <div class="chart-box">
+    <div class="chart-title">Giá thép cuộn cán nóng (HRC) Trung Quốc và Việt Nam, 2005–2026 (USD/tấn, minh họa xu hướng)</div>
+    <div class="chart-note">Dữ liệu tổng hợp có tính minh họa xu hướng dựa trên <span class="cite-wrap">SteelBenchmarker, World Steel Association, MOIT, SSI Research<button class="cite-btn">ⓘ</button><span class="cite-tooltip">Không phải chỉ số công bố chính thức duy nhất — giá thực tế theo từng nhà cung cấp/hợp đồng có thể chênh lệch</span></span>; giá VN thường cao hơn TQ 8-15% do chi phí logistics, thuế nhập khẩu và biên lợi nhuận phân phối nội địa.</div>
+    <svg id="chartCorrelation" viewBox="0 0 620 260" width="100%" height="260"></svg>
+    <div class="chart-legend">
+      <span><i style="background:#C63B52"></i>Giá thép Trung Quốc (HRC, USD/tấn)</span>
+      <span><i style="background:#0C5C74"></i>Giá thép Việt Nam (HRC quy đổi, USD/tấn)</span>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:15px; margin-top:1.6rem;">Bảng đối chiếu các cột mốc chu kỳ thép (2008 – 2022)</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Giai đoạn</th><th>Sự kiện tại Trung Quốc</th><th>Diễn biến giá thép TQ</th><th>Tác động &amp; phản ứng tại Việt Nam</th></tr></thead>
+      <tbody>
+        <tr><td><b>2008</b><br>Khủng hoảng tài chính toàn cầu</td><td>Nhu cầu xây dựng sụp đổ theo khủng hoảng toàn cầu</td><td>Giá HRC mất ~50% giá trị trong 5 tháng, từ &gt;1.000 USD/tấn xuống ~500 USD/tấn</td><td>Ngành thép non trẻ của VN lỗ nặng, nhập khẩu giá rẻ tăng mạnh</td></tr>
+        <tr><td><b>2009–2010</b><br>Gói kích thích 4.000 tỷ NDT</td><td>Trung Quốc bơm kích thích hạ tầng quy mô lớn</td><td>Giá thép hồi phục mạnh, tăng 30-40%</td><td>Giá thép nội địa VN đi cùng chiều, nhu cầu xây dựng phục hồi</td></tr>
+        <tr><td><b>2011</b><br>Đỉnh đầu tư hạ tầng</td><td>Đầu tư cố định đạt đỉnh chu kỳ</td><td>Giá thép TQ lập đỉnh ngắn hạn</td><td>VN khởi xướng các vụ điều tra tự vệ đầu tiên với phôi thép, thép cuộn nhập khẩu</td></tr>
+        <tr><td><b>2012–2014</b><br>Dư cung tích lũy</td><td>TQ xuất khẩu 60-100 triệu tấn thép/năm ra thế giới</td><td>Giá giảm dần đều theo áp lực dư cung</td><td>Thép giá rẻ TQ tràn vào VN, nhiều vụ điều tra CBPG tôn mạ, phôi thép được khởi xướng</td></tr>
+        <tr><td><b>2015–2016</b><br>Đáy chu kỳ dư cung</td><td>TQ bắt đầu "cải cách nguồn cung" cắt giảm công suất dư thừa</td><td class="tag-neg">Giá thế giới chạm đáy <span class="cite-wrap">272 USD/tấn (8/2/2016)<button class="cite-btn">ⓘ</button><span class="cite-tooltip">SteelBenchmarker World Export Price</span></span></td><td>DN thép VN thua lỗ diện rộng; Hòa Phát quyết định đầu tư Dung Quất để tự chủ nguồn HRC</td></tr>
+        <tr><td><b>2017–2019</b><br>Tái cân bằng cung cầu</td><td>TQ cắt ~150 triệu tấn công suất dư thừa, siết ô nhiễm</td><td>Giá phục hồi ổn định quanh 550-650 USD/tấn</td><td>Nhu cầu xây dựng VN bùng nổ; Dung Quất hoàn thành 2020, VN dần tự chủ một phần HRC</td></tr>
+        <tr><td><b>2020</b><br>COVID-19</td><td>Gián đoạn chuỗi cung ứng, sau đó kích thích mạnh</td><td>Giá giảm sâu đầu năm (~450-480 USD/tấn) rồi bật tăng mạnh cuối năm</td><td>Giá thép VN biến động mạnh theo, nhu cầu xây dựng dân dụng phục hồi nhanh</td></tr>
+        <tr><td><b>2020–2021</b><br>Bùng nổ BĐS hậu COVID</td><td>Kích thích kinh tế + bùng nổ BĐS trước khi "ba lằn ranh đỏ" siết chặt</td><td class="tag-pos">Giá thép thế giới +153% trong 16 tháng liên tiếp, đỉnh <span class="cite-wrap">1.550 USD/tấn (28/3/2022)<button class="cite-btn">ⓘ</button><span class="cite-tooltip">Chỉ số giá thép cuộn, theo dữ liệu tổng hợp US Bureau of Labor Statistics</span></span></td><td>Giá thép VN lập đỉnh lịch sử; Hòa Phát lãi ròng kỷ lục hơn 34.000 tỷ đồng năm 2021</td></tr>
+        <tr><td><b>Cuối 2021</b><br>Evergrande vỡ nợ</td><td>Khởi đầu khủng hoảng thanh khoản chủ đầu tư BĐS TQ</td><td>Đảo chiều xu hướng tăng giá</td><td>Tín hiệu cảnh báo sớm cho chu kỳ giảm giá thép kéo dài sau đó tại VN</td></tr>
+        <tr><td><b>2022</b><br>Siết BĐS lan rộng</td><td>Khủng hoảng BĐS lan rộng toàn ngành, nhu cầu thép sụt giảm</td><td class="tag-neg">Sản lượng thép toàn cầu giảm 3,9% — mạnh nhất kể từ 2009</td><td>Giá thép VN lao dốc, Hòa Phát báo lỗ quý IV/2022 lần đầu sau nhiều năm tăng trưởng</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <b>Đọc vị tương quan:</b> Trong 20 năm qua, hệ số tương quan giữa giá thép Việt Nam và Trung Quốc luôn ở mức cao vì Việt Nam là nước nhập khẩu ròng nguyên liệu/bán thành phẩm thép. Độ trễ và biên độ lệch giá chỉ thay đổi khi Việt Nam áp các hàng rào phòng vệ thương mại (tự vệ, CBPG) — như giai đoạn hiện tại 2025-2026.
+  </div>
+</section>
+
+<!-- TAB 4: VALUE CHAIN VN -->
+<section id="tab-chain" class="section">
+  <div class="section-title">Đánh giá khủng hoảng dây chuyền sang chuỗi giá trị thép Việt Nam</div>
+  <div class="section-lead">Tác động không đồng đều: doanh nghiệp thượng nguồn tích hợp dọc được bảo hộ, trong khi nhóm hạ nguồn phụ thuộc nguyên liệu nhập khẩu và xuất khẩu chịu áp lực kép.</div>
+
+  <div class="chain-flow">
+    <div class="chain-step"><div class="step-tag">Thượng nguồn</div><div class="step-title">Quặng sắt, than cốc, phế liệu</div><div class="step-desc">Nhập khẩu chủ yếu từ Úc, Brazil; giá theo USD, biến động tỷ giá tác động trực tiếp COGS</div></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-step"><div class="step-tag">Trung nguồn</div><div class="step-title">Sản xuất phôi &amp; HRC</div><div class="step-desc">Hòa Phát (Dung Quất, Dung Quất 2), Formosa Hà Tĩnh — đáp ứng ~60% nhu cầu HRC nội địa</div></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-step"><div class="step-tag">Hạ nguồn</div><div class="step-title">Tôn mạ, ống thép, CRC</div><div class="step-desc">Hoa Sen, Nam Kim, Tôn Đông Á — mua HRC làm nguyên liệu đầu vào chính (60-70% giá vốn)</div></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-step"><div class="step-tag">Đầu ra</div><div class="step-title">Nội địa &amp; xuất khẩu (EU, Mỹ)</div><div class="step-desc">Tôn mạ xuất khẩu chiếm tỷ trọng lớn doanh thu HSG, NKG — chịu thuế CBPG nước nhập khẩu</div></div>
+  </div>
+
+  <div class="beneficiary-grid">
+    <div class="bene-card bene-pos">
+      <div class="bene-head">✅ Nhóm hưởng lợi <span style="font-size:11px; font-weight:600;">Thượng/trung nguồn tích hợp dọc</span></div>
+      <ul>
+        <li><b>HPG (Hòa Phát):</b> Nhà sản xuất HRC nội địa lớn nhất, hưởng lợi trực tiếp từ thuế CBPG 23,1-27,83% áp lên HRC Trung Quốc — giá bán và thị phần nội địa được bảo vệ.</li>
+        <li>Được EU miễn hoàn toàn thuế CBPG hot-rolled steel (0%) trong quyết định 16/7/2025, duy trì lợi thế cạnh tranh xuất khẩu sang châu Âu.</li>
+        <li>Việt Nam nằm trong nhóm hiếm hoi có tăng trưởng nhu cầu thép dương giai đoạn 2025-2026 (cùng Ấn Độ, Ai Cập, Ả Rập Xê Út) theo World Steel Association — hỗ trợ sản lượng tiêu thụ nội địa.</li>
+        <li>Mục tiêu sản lượng ~15 triệu tấn thép năm 2026, mở rộng thị phần khi nguồn cung nhập khẩu giá rẻ bị hạn chế.</li>
+      </ul>
+    </div>
+    <div class="bene-card bene-neg">
+      <div class="bene-head">⚠️ Nhóm chịu áp lực <span style="font-size:11px; font-weight:600;">Hạ nguồn phụ thuộc nhập khẩu &amp; xuất khẩu</span></div>
+      <ul>
+        <li><b>HSG (Hoa Sen), NKG (Nam Kim):</b> Phụ thuộc lớn vào HRC nhập khẩu làm nguyên liệu — chi phí đầu vào tăng trực tiếp khi thuế CBPG áp lên HRC Trung Quốc.</li>
+        <li>Đồng thời bị Mỹ áp thuế CBPG tôn mạ 39,84-88,12% (4/2025) và EU giảm hạn ngạch miễn thuế từ 30,5 triệu tấn còn 18,3 triệu tấn kèm thuế 50% vượt hạn ngạch từ 2026 — thị trường xuất khẩu chủ lực bị siết hai đầu.</li>
+        <li>Biên lợi nhuận gộp nhóm tôn mạ xuất khẩu đối diện rủi ro co hẹp do "kẹp giữa hai làn đạn": chi phí đầu vào tăng, giá bán xuất khẩu bị giới hạn bởi hạn ngạch/thuế quan.</li>
+        <li>EU đã yêu cầu đăng ký nhập khẩu thép cán nguội từ Việt Nam (4/12/2025) để phục vụ điều tra CBPG mới — rủi ro chính sách tiếp tục mở rộng sang các dòng sản phẩm khác.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:15px; margin-top:.6rem;">Ma trận rủi ro chuỗi giá trị (Xác suất × Mức độ tác động)</div>
+  <div class="risk-grid">
+    <div class="risk-cell risk-mid"><b>🟡 Theo dõi</b>Xác suất cao / Tác động nhỏ<br>Biến động tỷ giá USD/VND ảnh hưởng chi phí nhập nguyên liệu thô</div>
+    <div class="risk-cell risk-mid"><b>🟠 Cảnh báo</b>Xác suất cao / Tác động vừa<br>DN tôn mạ hạ nguồn bị ép biên lợi nhuận kéo dài do chi phí đầu vào tăng</div>
+    <div class="risk-cell risk-high"><b>🔴 Rủi ro cao</b>Xác suất cao / Tác động lớn<br>TQ tiếp tục xả thép dư cung ra thế giới, gây sức ép cạnh tranh dai dẳng</div>
+    <div class="risk-cell risk-low"><b>🟢 Chấp nhận</b>Xác suất trung bình / Tác động nhỏ<br>Chi phí logistics/vận chuyển biến động theo giá dầu</div>
+    <div class="risk-cell risk-mid"><b>🟡 Theo dõi</b>Xác suất trung bình / Tác động vừa<br>Rủi ro lẩn tránh thuế CBPG qua nước thứ ba hoặc đổi mã HS</div>
+    <div class="risk-cell risk-high"><b>🔴 Rủi ro cao</b>Xác suất trung bình / Tác động lớn<br>Mỹ/EU tiếp tục mở rộng điều tra CBPG sang các dòng sản phẩm thép khác của VN</div>
+    <div class="risk-cell risk-low"><b>🟢 Bỏ qua</b>Xác suất thấp / Tác động nhỏ<br>Gián đoạn logistics ngắn hạn tại cảng biển</div>
+    <div class="risk-cell risk-low"><b>🟢 Chấp nhận</b>Xác suất thấp / Tác động vừa<br>Thay đổi chính sách thuế nội địa VN với ngành thép</div>
+    <div class="risk-cell risk-mid"><b>🟡 Theo dõi</b>Xác suất thấp / Tác động lớn<br>TQ tung gói kích thích BĐS quy mô lớn ngoài dự kiến (kịch bản tích cực)</div>
+  </div>
+</section>
+
+<!-- TAB 5: CURRENT + FORECAST -->
+<section id="tab-forecast" class="section">
+  <div class="section-title">Thực trạng hiện tại: Việt Nam có đang bị ảnh hưởng tiêu cực không?</div>
+  <div class="section-lead">Câu trả lời là <b>có, nhưng phân hóa mạnh theo vị trí trong chuỗi giá trị</b> — không phải toàn ngành thép Việt Nam đều chịu thiệt hại như nhau.</div>
+
+  <div class="algo-card" onclick="toggleCard(this)">
+    <div class="algo-header">
+      <div class="algo-icon" style="background:#FFEBEE">📉</div>
+      <div><div class="algo-name">Tín hiệu tiêu cực đã hiện hữu</div><div class="algo-tag">Thực trạng</div></div>
+    </div>
+    <div class="algo-desc">Lượng HRC Trung Quốc nhập khẩu vào Việt Nam đã tăng đột biến trước khi thuế CBPG chính thức có hiệu lực — dấu hiệu doanh nghiệp tranh thủ "chạy trước" hàng rào thuế quan.</div>
+    <div class="algo-detail">
+      <div class="detail-text">Riêng tháng 5/2025, lượng HRC khổ rộng Trung Quốc nhập khẩu vào Việt Nam đạt 181.000 tấn — gấp 25 lần cùng kỳ năm trước, ngay trước thời điểm thuế CBPG chính thức có hiệu lực (7/2025). Việt Nam hiện đáp ứng khoảng 60% nhu cầu HRC nội địa (~12 triệu tấn/năm) bằng sản xuất trong nước, 40% còn lại vẫn phải nhập khẩu — tạo dư địa cho hàng giá rẻ Trung Quốc tiếp tục thâm nhập dù đã có thuế.</div>
+    </div>
+    <div class="hint">▾ Nhấp để xem chi tiết</div>
+  </div>
+
+  <div class="algo-card" onclick="toggleCard(this)">
+    <div class="algo-header">
+      <div class="algo-icon" style="background:#F0FAF4">🛡️</div>
+      <div><div class="algo-name">Việt Nam đã có "lá chắn" chính sách</div><div class="algo-tag">Thực trạng</div></div>
+    </div>
+    <div class="algo-desc">Khác với giai đoạn 2015-2016, Việt Nam lần này phản ứng chính sách nhanh hơn — thuế CBPG chính thức có hiệu lực chỉ khoảng 12 tháng sau khi điều tra khởi xướng.</div>
+    <div class="algo-detail">
+      <div class="detail-text">Bộ Công Thương khởi xướng điều tra CBPG tháng 7/2024 theo đơn kiện của Hòa Phát Dung Quất và Formosa Hà Tĩnh, áp thuế tạm thời từ 7/3/2025 và thuế chính thức (Quyết định 1959/QĐ-BCT) từ 6/7/2025 với mức 23,1-27,83%, hiệu lực 5 năm. Sản phẩm từ Ấn Độ được loại trừ do tỷ trọng nhập khẩu dưới 3%, không đáp ứng ngưỡng áp dụng biện pháp phòng vệ.</div>
+    </div>
+    <div class="hint">▾ Nhấp để xem chi tiết</div>
+  </div>
+
+  <div class="callout warn">
+    <b>Nghịch lý hiện tại:</b> Việt Nam vừa là "nạn nhân" của thép dư cung Trung Quốc (nhập khẩu giá rẻ đe dọa sản xuất nội địa), vừa bị nghi ngờ là điểm trung chuyển thép Trung Quốc để né thuế — khiến chính Việt Nam trở thành mục tiêu điều tra CBPG của EU và Mỹ đối với hàng xuất khẩu.
+  </div>
+
+  <div class="section-title" style="font-size:17px; margin-top:1.8rem;">Dự báo kịch bản thị trường 6 tháng và 12 tháng tới</div>
+  <div class="section-lead">Tính từ 7/2026 — Kịch bản 6 tháng: đến hết 2026 &nbsp;|&nbsp; Kịch bản 12 tháng: đến giữa 2027</div>
+
+  <div class="scenario-grid">
+    <div class="scenario-card scenario-bear">
+      <div class="scenario-head" style="color:#C0392B;">🔴 BEAR CASE</div>
+      <div class="scenario-prob">Xác suất ước tính: ~25%</div>
+      <ul>
+        <li>Khủng hoảng BĐS TQ kéo dài sang 2027, chưa tạo đáy rõ ràng</li>
+        <li>TQ tiếp tục xả thép dư cung với giá thấp hơn, tìm cách lẩn tránh thuế qua nước thứ ba</li>
+        <li>EU/Mỹ mở rộng điều tra CBPG sang thêm dòng sản phẩm thép Việt Nam</li>
+        <li>Biên LN nhóm tôn mạ xuất khẩu (HSG, NKG) tiếp tục thu hẹp</li>
+      </ul>
+    </div>
+    <div class="scenario-card scenario-base">
+      <div class="scenario-head" style="color:#8A6D00;">🟡 BASE CASE</div>
+      <div class="scenario-prob">Xác suất ước tính: ~50%</div>
+      <ul>
+        <li>TQ giảm tốc suy giảm nhu cầu thép, không sụp đổ thêm nhưng chưa phục hồi rõ rệt</li>
+        <li>Giá thép thế giới đi ngang, nhích nhẹ theo dự báo phục hồi +1,3% nhu cầu toàn cầu 2026 (World Steel Association)</li>
+        <li>Thuế CBPG tiếp tục bảo vệ HPG, biên LN nhóm thượng nguồn cải thiện dần</li>
+        <li>Nhóm hạ nguồn xuất khẩu chịu áp lực nhưng từng bước thích nghi hạn ngạch mới</li>
+      </ul>
+    </div>
+    <div class="scenario-card scenario-bull">
+      <div class="scenario-head" style="color:#1B7F4A;">🟢 BULL CASE</div>
+      <div class="scenario-prob">Xác suất ước tính: ~25%</div>
+      <ul>
+        <li>TQ tung gói kích thích BĐS mạnh hơn kỳ vọng, giá nhà tạo đáy nửa cuối 2026</li>
+        <li>Nhu cầu thép TQ phục hồi, giảm áp lực xuất khẩu giá rẻ ra khu vực</li>
+        <li>Giá thép toàn cầu bật tăng, có lợi cho biên LN toàn ngành thép Việt Nam kể cả nhóm hạ nguồn</li>
+        <li>Đầu tư công, hạ tầng, BĐS KCN Việt Nam tiếp tục hỗ trợ cầu nội địa</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Chỉ báo cần theo dõi</th><th>Tần suất</th><th>Nguồn theo dõi</th></tr></thead>
+      <tbody>
+        <tr><td>Chỉ số giá nhà mới 70 thành phố Trung Quốc (YoY)</td><td>Hàng tháng</td><td>NBS, Bloomberg, Reuters</td></tr>
+        <tr><td>Sản lượng &amp; xuất khẩu thép thô Trung Quốc</td><td>Hàng tháng</td><td>World Steel Association, Hải quan Trung Quốc</td></tr>
+        <tr><td>Khối lượng HRC Trung Quốc nhập khẩu vào Việt Nam</td><td>Hàng tháng</td><td>Tổng cục Hải quan Việt Nam</td></tr>
+        <tr><td>Tỷ lệ sử dụng hạn ngạch miễn thuế thép VN xuất sang EU</td><td>Hàng quý</td><td>Ủy ban châu Âu (EC)</td></tr>
+        <tr><td>Giá bán &amp; biên lợi nhuận gộp HPG, HSG, NKG</td><td>Hàng quý</td><td>BCTC, SSI/VCSC Research</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="verdict">
+    <div class="verdict-label">📌 KẾT LUẬN LIEMPT</div>
+    <div class="verdict-text">Khủng hoảng bất động sản Trung Quốc không tạo ra một cú sốc đồng nhất cho ngành thép Việt Nam — mà là một phép thử phân hóa. Doanh nghiệp thượng nguồn tích hợp dọc và được bảo hộ thuế quan (HPG) có cơ hội mở rộng thị phần nội địa, trong khi nhóm hạ nguồn phụ thuộc nhập khẩu và xuất khẩu (HSG, NKG) đối diện rủi ro biên lợi nhuận kéo dài đến hết 2026. Nhà đầu tư nên theo dõi sát tốc độ giảm giá nhà Trung Quốc và diễn biến hạn ngạch EU để xác định thời điểm đảo chiều của kịch bản Base Case.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="brand">LIEMPT – CỐT LÕI ĐẦU TƯ</div>
+    <div>LIEMPT – Chuyên viên Tư vấn Đầu tư – SSI Nguyễn Huệ</div>
+    <div class="sources">
+      <b>Nguồn tham khảo chính:</b><br>
+      World Steel Association — World Steel in Figures 2025 &amp; Short Range Outlook (worldsteel.org)<br>
+      Cục Thống kê Quốc gia Trung Quốc (NBS) — Chỉ số giá nhà 70 thành phố<br>
+      Bloomberg, Reuters — China Home Prices coverage 2026<br>
+      S&amp;P Global Ratings — China property price forecast 2026<br>
+      SteelBenchmarker — World Export Steel Price History<br>
+      U.S. Bureau of Labor Statistics — Steel price index 2020-2022<br>
+      Bộ Công Thương Việt Nam (MOIT) — Quyết định 1959/QĐ-BCT về thuế CBPG HRC Trung Quốc<br>
+      Ủy ban châu Âu (EC) — Quyết định CBPG &amp; hạn ngạch thép nhập khẩu 2025-2026<br>
+      U.S. Department of Commerce — Sơ bộ thuế CBPG tôn mạ Việt Nam (4/2025)
+    </div>
+    <div class="disclaimer">Báo cáo mang tính chất tổng hợp thông tin và phân tích vĩ mô, không phải khuyến nghị đầu tư đối với bất kỳ mã cổ phiếu cụ thể nào. Dữ liệu biểu đồ giá thép lịch sử mang tính minh họa xu hướng, tổng hợp từ nhiều nguồn quốc tế, không thay thế cho chỉ số giá chính thức. Nhà đầu tư cần thẩm định độc lập trước khi ra quyết định.</div>
+  </div>
+</footer>
+
+<script>
+const order = ['overview','crisis','correlation','chain','forecast'];
+const TOTAL_TABS = order.length;
+const visited = new Set([1]);
+
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.querySelectorAll('.nav button')[order.indexOf(tab)].classList.add('active');
+  visited.add(order.indexOf(tab) + 1);
+  updateProgressRing();
+  animateCounters();
+  if (tab === 'crisis') drawCrisisChart();
+  if (tab === 'correlation') drawCorrelationChart();
+}
+
+function toggleCard(card) {
+  const expanded = card.classList.toggle('expanded');
+  const hint = card.querySelector('.hint');
+  if (hint) hint.textContent = expanded ? '▴ Thu gọn' : '▾ Nhấp để xem chi tiết';
+}
+
+function updateProgressRing() {
+  const pct = visited.size / TOTAL_TABS;
+  const circ = 2 * Math.PI * 13;
+  document.getElementById('progArc').setAttribute('stroke-dashoffset', circ * (1 - pct));
+  document.getElementById('progText').textContent = visited.size + '/' + TOTAL_TABS;
+}
+
+function animateCounters() {
+  document.querySelectorAll('.stat-value[data-target]').forEach(el => {
+    if (el.dataset.animated) return;
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const isInt = el.dataset.integer === 'true';
+    const isNeg = el.textContent.trim().startsWith('-');
+    const duration = 900;
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = Math.min(now - start, duration);
+      const eased = 1 - Math.pow(1 - elapsed/duration, 3);
+      const val = isInt ? Math.round(target * eased).toLocaleString() : (target * eased).toFixed(target < 10 ? 2 : 1);
+      el.textContent = (isNeg ? '-' : '') + val + suffix;
+      if (elapsed < duration) requestAnimationFrame(tick);
+      else el.dataset.animated = "1";
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+/* ---- Chart: China 70-city home price YoY ---- */
+function drawCrisisChart() {
+  const svg = document.getElementById('chartCrisis');
+  if (svg.dataset.drawn) return;
+  svg.dataset.drawn = "1";
+  const labels = ['Q3-21','Q1-22','Q3-22','Q1-23','Q3-23','Q1-24','Q3-24','Q1-25','Q3-25','Q1-26','5/26'];
+  const data =   [ 1.6,   -1.5,   -2.3,   -2.2,   -3.6,   -2.9,   -5.6,   -4.7,   -3.7,   -3.4,   -3.5 ];
+  const w = 620, h = 220, padL = 40, padR = 15, padT = 15, padB = 30;
+  const minV = -6.5, maxV = 2.5;
+  const x = i => padL + (i/(data.length-1)) * (w-padL-padR);
+  const y = v => padT + (1 - (v-minV)/(maxV-minV)) * (h-padT-padB);
+  let ns = "http://www.w3.org/2000/svg";
+  // zero line
+  const zeroY = y(0);
+  svg.appendChild(lineEl(padL, zeroY, w-padR, zeroY, "#DDD8CF", 1));
+  const path = data.map((v,i) => (i===0?"M":"L") + x(i) + " " + y(v)).join(" ");
+  const p = document.createElementNS(ns,"path");
+  p.setAttribute("d", path);
+  p.setAttribute("fill","none");
+  p.setAttribute("stroke","#C63B52");
+  p.setAttribute("stroke-width","2.5");
+  svg.appendChild(p);
+  data.forEach((v,i) => {
+    const c = document.createElementNS(ns,"circle");
+    c.setAttribute("cx", x(i)); c.setAttribute("cy", y(v)); c.setAttribute("r", 3.2);
+    c.setAttribute("fill", v<0 ? "#C63B52" : "#1B7F4A");
+    svg.appendChild(c);
+    const t = document.createElementNS(ns,"text");
+    t.setAttribute("x", x(i)); t.setAttribute("y", y(v) - 8);
+    t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","9"); t.setAttribute("fill","#4A3F2F");
+    t.textContent = v.toFixed(1)+"%";
+    svg.appendChild(t);
+    const lbl = document.createElementNS(ns,"text");
+    lbl.setAttribute("x", x(i)); lbl.setAttribute("y", h-10);
+    lbl.setAttribute("text-anchor","middle"); lbl.setAttribute("font-size","9"); lbl.setAttribute("fill","#8A7F6F");
+    lbl.textContent = labels[i];
+    svg.appendChild(lbl);
+  });
+  // y-axis labels
+  [2,0,-2,-4,-6].forEach(v=>{
+    const t = document.createElementNS(ns,"text");
+    t.setAttribute("x", 8); t.setAttribute("y", y(v)+3);
+    t.setAttribute("font-size","9"); t.setAttribute("fill","#8A7F6F");
+    t.textContent = v+"%";
+    svg.appendChild(t);
+  });
+}
+
+function lineEl(x1,y1,x2,y2,color,width) {
+  const ns = "http://www.w3.org/2000/svg";
+  const l = document.createElementNS(ns,"line");
+  l.setAttribute("x1",x1); l.setAttribute("y1",y1); l.setAttribute("x2",x2); l.setAttribute("y2",y2);
+  l.setAttribute("stroke",color); l.setAttribute("stroke-width",width);
+  return l;
+}
+
+/* ---- Chart: China vs Vietnam steel price 2005-2026 ---- */
+function drawCorrelationChart() {
+  const svg = document.getElementById('chartCorrelation');
+  if (svg.dataset.drawn) return;
+  svg.dataset.drawn = "1";
+  const years = ['05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26'];
+  const cn =   [480,520,650,500,520,650,780,640,590,560,380,320,560,640,580,560,950,780,580,520,460,430];
+  const vn = cn.map((v,i)=> {
+    // VN premium 8-18%, wider premium during anti-dumping era (2025-26)
+    let premium = 1.10;
+    if (i >= 20) premium = 1.16; // 2025-2026 anti-dumping period
+    return Math.round(v*premium);
+  });
+  const w=620, h=260, padL=42, padR=15, padT=20, padB=32;
+  const minV=250, maxV=1650;
+  const x = i => padL + (i/(cn.length-1)) * (w-padL-padR);
+  const y = v => padT + (1 - (v-minV)/(maxV-minV)) * (h-padT-padB);
+  const ns = "http://www.w3.org/2000/svg";
+  // gridlines
+  [250,600,950,1300,1650].forEach(v=>{
+    svg.appendChild(lineEl(padL, y(v), w-padR, y(v), "#F1EEE7", 1));
+    const t = document.createElementNS(ns,"text");
+    t.setAttribute("x", 4); t.setAttribute("y", y(v)+3);
+    t.setAttribute("font-size","9"); t.setAttribute("fill","#8A7F6F");
+    t.textContent = v;
+    svg.appendChild(t);
+  });
+  function drawSeries(data, color) {
+    const path = data.map((v,i)=>(i===0?"M":"L")+x(i)+" "+y(v)).join(" ");
+    const p = document.createElementNS(ns,"path");
+    p.setAttribute("d",path); p.setAttribute("fill","none"); p.setAttribute("stroke",color); p.setAttribute("stroke-width","2.3");
+    svg.appendChild(p);
+  }
+  drawSeries(cn, "#C63B52");
+  drawSeries(vn, "#0C5C74");
+  years.forEach((yr,i)=>{
+    if (i % 2 === 0) {
+      const t = document.createElementNS(ns,"text");
+      t.setAttribute("x", x(i)); t.setAttribute("y", h-10);
+      t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","9"); t.setAttribute("fill","#8A7F6F");
+      t.textContent = "'"+yr;
+      svg.appendChild(t);
+    }
+  });
+  // annotate key milestones
+  function annotate(i, label, dy) {
+    const t = document.createElementNS(ns,"text");
+    t.setAttribute("x", x(i)); t.setAttribute("y", y(cn[i]) + dy);
+    t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","8.5"); t.setAttribute("fill","#B8730A"); t.setAttribute("font-weight","700");
+    t.textContent = label;
+    svg.appendChild(t);
+  }
+  annotate(11, "Đáy $272 (2/2016)", 16);
+  annotate(17, "Đỉnh $1.550 (3/2022)", -10);
+  annotate(3, "GFC 2008", 16);
+}
+
+updateProgressRing();
+animateCounters();
+</script>
+
+</body>
+</html>

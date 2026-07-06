@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIEMPT – HPG Margin & Valuation Simulator (T6/2026)</title>
+<style>
+  :root {
+    --red: #E30613;
+    --navy: #1A1A2E;
+    --green: #00B388;
+    --yellow: #F5A623;
+    --bg: #F0F2F5;
+    --card: #FFFFFF;
+    --border: #E0E0E0;
+    --text: #2C2C2C;
+    --muted: #888888;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .header { background: linear-gradient(135deg, var(--navy) 0%, #16213E 100%); color: white; padding: 20px 30px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .header-logo { display: flex; align-items: center; gap: 12px; }
+  .logo-badge { background: var(--red); color: white; font-weight: 900; font-size: 18px; padding: 8px 14px; border-radius: 6px; letter-spacing: 1px; }
+  .header-title { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+  .company-name { font-size: 22px; font-weight: 700; }
+  .industry-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; font-size: 13px; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px; }
+  .grid-2 { display: grid; grid-template-columns: 380px 1fr; gap: 20px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
+  .card { background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .card-title::before { content: ''; display: inline-block; width: 3px; height: 14px; background: var(--red); border-radius: 2px; }
+  .kpi-card { background: var(--card); border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); border-left: 4px solid var(--border); transition: all 0.3s ease; }
+  .kpi-card.positive { border-left-color: var(--green); }
+  .kpi-card.negative { border-left-color: var(--red); }
+  .kpi-card.neutral { border-left-color: var(--yellow); }
+  .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 8px; }
+  .kpi-value { font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 6px; }
+  .kpi-unit { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .kpi-delta { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+  .kpi-delta.up { color: var(--green); }
+  .kpi-delta.down { color: var(--red); }
+  .kpi-delta.flat { color: var(--muted); }
+  .slider-group { margin-bottom: 18px; }
+  .slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .slider-label { font-size: 13px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .slider-icon { font-size: 16px; }
+  .slider-value { font-size: 14px; font-weight: 700; padding: 2px 10px; border-radius: 20px; min-width: 60px; text-align: center; }
+  .slider-value.positive { background: #E8F5E9; color: #2E7D32; }
+  .slider-value.negative { background: #FFEBEE; color: #C62828; }
+  .slider-value.neutral { background: #FFF8E1; color: #F57F17; }
+  input[type="range"] { width: 100%; -webkit-appearance: none; height: 6px; border-radius: 3px; outline: none; cursor: pointer; margin: 6px 0; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--navy); cursor: pointer; border: 3px solid white; box-shadow: 0 0 0 2px var(--navy); transition: all 0.2s; }
+  input[type="range"]::-webkit-slider-thumb:hover { background: var(--red); box-shadow: 0 0 0 2px var(--red); transform: scale(1.15); }
+  .slider-range-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: -2px; }
+  .scenario-btns { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .btn-scenario { padding: 8px 16px; border: none; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; flex: 1; min-width: 90px; }
+  .btn-bear { background: #FFEBEE; color: #C62828; border: 1px solid #FFCDD2; }
+  .btn-bear:hover, .btn-bear.active { background: var(--red); color: white; }
+  .btn-base { background: #FFF8E1; color: #F57F17; border: 1px solid #FFE082; }
+  .btn-base:hover, .btn-base.active { background: var(--yellow); color: white; }
+  .btn-bull { background: #E8F5E9; color: #2E7D32; border: 1px solid #C8E6C9; }
+  .btn-bull:hover, .btn-bull.active { background: var(--green); color: white; }
+  .btn-today { background: #E3F2FD; color: #1565C0; border: 1px solid #BBDEFB; }
+  .btn-today:hover, .btn-today.active { background: #1565C0; color: white; }
+  .chart-container { position: relative; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 180px; padding: 0 4px; }
+  .bar-group { flex: 1; display: flex; gap: 4px; align-items: flex-end; }
+  .bar { flex: 1; border-radius: 4px 4px 0 0; transition: height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; min-height: 4px; }
+  .bar-base { background: linear-gradient(180deg, #90A4AE, #607D8B); }
+  .bar-scenario { background: linear-gradient(180deg, #EF5350, #E30613); transition: all 0.4s; }
+  .bar-scenario.positive { background: linear-gradient(180deg, #66BB6A, #00B388); }
+  .bar-label { font-size: 10px; color: var(--muted); text-align: center; margin-top: 6px; font-weight: 600; }
+  .bar-value { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 700; white-space: nowrap; color: var(--navy); }
+  .chart-axis { display: flex; justify-content: space-around; margin-top: 4px; border-top: 1px solid var(--border); }
+  .gauge-wrap { display: flex; flex-direction: column; align-items: center; padding: 16px 0; }
+  .gauge-svg { width: 200px; height: 110px; }
+  .gauge-text { text-anchor: middle; font-weight: 800; font-size: 22px; fill: var(--navy); }
+  .gauge-subtext { text-anchor: middle; font-size: 11px; fill: var(--muted); }
+  .gauge-delta-text { text-anchor: middle; font-size: 13px; font-weight: 700; }
+  .waterfall { padding: 8px 0; }
+  .waterfall-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #eee; }
+  .waterfall-row:last-child { border-bottom: none; }
+  .wf-label { font-size: 12px; flex: 1; color: var(--text); }
+  .wf-bar-wrap { flex: 2; height: 16px; background: #f5f5f5; border-radius: 8px; position: relative; overflow: hidden; }
+  .wf-bar-fill { height: 100%; border-radius: 8px; transition: width 0.4s ease; position: absolute; left: 0; }
+  .wf-bar-fill.positive-bar { background: var(--green); }
+  .wf-bar-fill.negative-bar { background: var(--red); }
+  .wf-val { font-size: 12px; font-weight: 700; min-width: 60px; text-align: right; }
+  .legend { display: flex; gap: 16px; font-size: 11px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+  .section-divider { height: 1px; background: linear-gradient(90deg, var(--red), transparent); margin: 20px 0; opacity: 0.3; }
+  .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 20px; padding: 12px; background: white; border-radius: 8px; }
+  .footer-note strong { color: var(--red); }
+  /* Sensitivity table */
+  .sens-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .sens-table th, .sens-table td { border: 1px solid #e0e0e0; padding: 8px 6px; text-align: center; }
+  .sens-table th { background: var(--navy); color: white; font-size: 11px; }
+  .sens-table td.rowhead { background: #F0F2F5; font-weight: 700; text-align: left; padding-left: 10px; }
+  .sens-base { background: var(--yellow) !important; color: white; font-weight: 800; }
+  /* Valuation calculator */
+  .calc-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee; font-size: 13px; }
+  .calc-row:last-child { border-bottom: none; }
+  .calc-input { width: 90px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; text-align: right; font-weight: 700; font-size: 13px; }
+  .calc-result { font-size: 26px; font-weight: 800; color: var(--navy); text-align: center; padding: 14px; background: #FFF8E1; border-radius: 10px; margin-top: 10px; }
+  .calc-upside { text-align: center; font-size: 15px; font-weight: 700; margin-top: 6px; }
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-5 { grid-template-columns: repeat(2, 1fr); }
+    .sens-table { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">
+    <div class="logo-badge">LiemPT</div>
+    <div>
+      <div style="font-size:16px;font-weight:700;">CỐT LÕI ĐẦU TƯ</div>
+      <div class="header-title">HPG Margin & Valuation Simulator — Báo cáo T6/2026</div>
+    </div>
+  </div>
+  <div style="text-align:right;">
+    <div class="company-name">HPG – Hòa Phát Group</div>
+    <div class="industry-tag">🏭 Ngành Thép | Giá hiện tại: 23.300đ (01/07/2026)</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- KPI CARDS -->
+  <div class="grid-5">
+    <div class="kpi-card neutral" id="card-revenue">
+      <div class="kpi-label">Doanh Thu 2026F</div>
+      <div class="kpi-value" id="kpi-revenue">208.000</div>
+      <div class="kpi-unit">tỷ VND</div>
+      <div class="kpi-delta flat" id="delta-revenue">━ Base Case</div>
+    </div>
+    <div class="kpi-card neutral" id="card-gross">
+      <div class="kpi-label">Lợi Nhuận Gộp</div>
+      <div class="kpi-value" id="kpi-gross">38.064</div>
+      <div class="kpi-unit">tỷ VND</div>
+      <div class="kpi-delta flat" id="delta-gross">━ Base Case</div>
+    </div>
+    <div class="kpi-card neutral" id="card-npat">
+      <div class="kpi-label">LNST</div>
+      <div class="kpi-value" id="kpi-npat">22.131</div>
+      <div class="kpi-unit">tỷ VND</div>
+      <div class="kpi-delta flat" id="delta-npat">━ Base Case</div>
+    </div>
+    <div class="kpi-card neutral" id="card-gm">
+      <div class="kpi-label">Biên LN Gộp</div>
+      <div class="kpi-value" id="kpi-gm">18.3</div>
+      <div class="kpi-unit">%</div>
+      <div class="kpi-delta flat" id="delta-gm">━ Base Case</div>
+    </div>
+    <div class="kpi-card neutral" id="card-eps">
+      <div class="kpi-label">EPS Dự Phóng</div>
+      <div class="kpi-value" id="kpi-eps">2.622</div>
+      <div class="kpi-unit">đồng/cp</div>
+      <div class="kpi-delta flat" id="delta-eps">━ Base Case</div>
+    </div>
+  </div>
+
+  <!-- SCENARIO BUTTONS -->
+  <div class="scenario-btns">
+    <button class="btn-scenario btn-bear" onclick="applyScenario('bear')">🐻 Bear Case</button>
+    <button class="btn-scenario btn-base active" onclick="applyScenario('base')">━ Base Case</button>
+    <button class="btn-scenario btn-bull" onclick="applyScenario('bull')">🐂 Bull Case</button>
+    <button class="btn-scenario btn-today" onclick="applyScenario('today')">📍 Hôm Nay (Q1/2026 run-rate)</button>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="grid-2">
+
+    <!-- LEFT: CONTROLS -->
+    <div class="card">
+      <div class="card-title">Điều Chỉnh Biến Số</div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <div class="slider-label"><span class="slider-icon">⛏️</span><span>Giá Quặng Sắt / Than Cốc</span></div>
+          <div class="slider-value" id="sv-input1">0%</div>
+        </div>
+        <input type="range" id="sl-input1" min="-30" max="30" value="0" step="1" oninput="updateSlider('input1', this.value)" />
+        <div class="slider-range-labels"><span>-30%</span><span>0</span><span>+30%</span></div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <div class="slider-label"><span class="slider-icon">💰</span><span>Giá Bán Thép Bình Quân</span></div>
+          <div class="slider-value" id="sv-input2">0%</div>
+        </div>
+        <input type="range" id="sl-input2" min="-20" max="20" value="0" step="1" oninput="updateSlider('input2', this.value)" />
+        <div class="slider-range-labels"><span>-20%</span><span>0</span><span>+20%</span></div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <div class="slider-label"><span class="slider-icon">📦</span><span>Sản Lượng Tiêu Thụ (Dung Quất 2)</span></div>
+          <div class="slider-value" id="sv-input3">0%</div>
+        </div>
+        <input type="range" id="sl-input3" min="-20" max="30" value="0" step="1" oninput="updateSlider('input3', this.value)" />
+        <div class="slider-range-labels"><span>-20%</span><span>0</span><span>+30%</span></div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <div class="slider-label"><span class="slider-icon">💱</span><span>Tỷ Giá USD/VND</span></div>
+          <div class="slider-value" id="sv-input4">0%</div>
+        </div>
+        <input type="range" id="sl-input4" min="-10" max="15" value="0" step="0.5" oninput="updateSlider('input4', this.value)" />
+        <div class="slider-range-labels"><span>-10%</span><span>0</span><span>+15%</span></div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="card-title">Phân Tích Nguồn Tác Động (LN Gộp)</div>
+      <div class="waterfall" id="waterfall-chart"></div>
+
+      <div class="section-divider"></div>
+
+      <div class="card-title">Valuation Calculator</div>
+      <div class="calc-row">
+        <span>EPS dự phóng (từ scenario hiện tại)</span>
+        <strong id="calc-eps">2.622 đ</strong>
+      </div>
+      <div class="calc-row">
+        <span>PE Target</span>
+        <input type="number" class="calc-input" id="calc-pe" value="13" step="0.5" oninput="updateCalc()" />
+      </div>
+      <div class="calc-row">
+        <span>Giá hiện tại (VND)</span>
+        <input type="number" class="calc-input" id="calc-price" value="23300" step="100" oninput="updateCalc()" />
+      </div>
+      <div class="calc-result" id="calc-target">34.086 đ</div>
+      <div class="calc-upside" id="calc-upside">Upside: +46,3%</div>
+    </div>
+
+    <!-- RIGHT: CHARTS & GAUGE -->
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">So Sánh Base Case vs Scenario</div>
+        <div class="chart-container">
+          <div class="chart-bars" id="bar-chart"></div>
+          <div class="chart-axis" id="chart-axis"></div>
+          <div class="legend" style="margin-top:10px;">
+            <div class="legend-item"><div class="legend-dot" style="background:#607D8B;"></div>Base Case</div>
+            <div class="legend-item"><div class="legend-dot" id="legend-scenario-dot" style="background:var(--yellow);"></div><span id="legend-scenario-label">Scenario</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title">Biên Lợi Nhuận Gộp – Gauge</div>
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 200 110" id="gauge-svg">
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#E0E0E0" stroke-width="16" stroke-linecap="round"/>
+            <path id="gauge-arc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#F5A623" stroke-width="16" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="125"/>
+            <text x="18" y="108" font-size="9" fill="#999">0%</text>
+            <text x="90" y="22" font-size="9" fill="#999" text-anchor="middle">15%</text>
+            <text x="178" y="108" font-size="9" fill="#999" text-anchor="end">30%+</text>
+            <text class="gauge-text" x="100" y="82" id="gauge-value">18.3%</text>
+            <text class="gauge-subtext" x="100" y="96" id="gauge-label">Biên LN Gộp</text>
+            <text class="gauge-delta-text" x="100" y="110" id="gauge-delta" fill="#888">= Base</text>
+          </svg>
+          <div style="display:flex;gap:16px;font-size:11px;color:var(--muted);margin-top:4px;flex-wrap:wrap;justify-content:center;">
+            <span>🔴 &lt;10%: Cảnh báo</span>
+            <span>🟡 10-18%: Trung bình</span>
+            <span>🟢 &gt;18%: Tốt</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SENSITIVITY TABLE 2D -->
+      <div class="card">
+        <div class="card-title">Sensitivity Table 2D — LNST 2026F (tỷ VND)</div>
+        <table class="sens-table">
+          <tr><th>Giá quặng/than cốc ↓ \ Giá bán →</th><th>-20%</th><th>-10%</th><th>Base</th><th>+10%</th><th>+20%</th></tr>
+          <tr><td class="rowhead">NVL +20%</td><td>-31.500</td><td>-14.900</td><td>1.700</td><td>18.400</td><td>35.000</td></tr>
+          <tr><td class="rowhead">NVL +10%</td><td>-21.300</td><td>-4.700</td><td>11.900</td><td>28.600</td><td>45.200</td></tr>
+          <tr><td class="rowhead">Base (NVL 0%)</td><td>-11.100</td><td>5.500</td><td class="sens-base">22.000</td><td>38.800</td><td>55.400</td></tr>
+          <tr><td class="rowhead">NVL -10%</td><td>-1.000</td><td>15.700</td><td>32.300</td><td>49.000</td><td>65.600</td></tr>
+          <tr><td class="rowhead">NVL -20%</td><td>9.200</td><td>25.900</td><td>42.500</td><td>59.200</td><td>75.800</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Phân tích bởi <strong>LiemPT – CỐT LÕI ĐẦU TƯ</strong> | Cơ sở: BCTC Q1/2026, kế hoạch ĐHĐCĐ HPG, báo cáo SSI/Kafi/Mirae Asset/VDSC/MBS |
+    Công cụ này chỉ mang tính tham khảo minh họa, không phải khuyến nghị đầu tư
+  </div>
+
+</div>
+
+<script>
+const BASE = {
+  revenue: 208000,
+  grossMargin: 18.3,
+  cogs: 169936,
+  grossProfit: 38064,
+  opexRatio: 0.035,
+  finCostRatio: 0.015,
+  taxRate: 0.20,
+  shares: 8.44, // tỷ cổ phiếu (diluted, sau chia cổ tức cổ phiếu 10%)
+  inputCostRatio: 0.75,   // NVL as % of COGS
+  exportRatio: 0.20,      // Revenue from exports (FX exposed)
+  importInputRatio: 0.65, // Imported inputs (FX exposed)
+};
+
+let state = { input1: 0, input2: 0, input3: 0, input4: 0 };
+
+function compute(s) {
+  const inputCostChange = s.input1 / 100;
+  const priceChange = s.input2 / 100;
+  const volumeChange = s.input3 / 100;
+  const fxChange = s.input4 / 100;
+
+  const revMultiplier = (1 + priceChange) * (1 + volumeChange);
+  const fxRevenueImpact = BASE.exportRatio * fxChange;
+  const revenue = BASE.revenue * (revMultiplier + fxRevenueImpact);
+
+  const cogsInputImpact = BASE.inputCostRatio * inputCostChange;
+  const fxCogsImpact = BASE.importInputRatio * fxChange;
+  const cogsMultiplier = (1 + cogsInputImpact + fxCogsImpact);
+  const cogs = BASE.cogs * cogsMultiplier * (1 + volumeChange);
+
+  const grossProfit = revenue - cogs;
+  const grossMargin = grossProfit / revenue * 100;
+
+  const opex = BASE.revenue * BASE.opexRatio * (1 + volumeChange * 0.3);
+  const finCost = BASE.revenue * BASE.finCostRatio;
+  const ebt = grossProfit - opex - finCost;
+  const npat = ebt * (1 - BASE.taxRate);
+  const netMargin = npat / revenue * 100;
+  const eps = (npat * 1000000000) / (BASE.shares * 1000000000);
+
+  return { revenue, grossProfit, npat, grossMargin, netMargin, eps };
+}
+
+function fmt(n) { return Math.round(n).toLocaleString('vi-VN'); }
+
+function updateUI() {
+  const r = compute(state);
+  const b = compute({ input1: 0, input2: 0, input3: 0, input4: 0 });
+
+  const revDelta = (r.revenue - b.revenue) / b.revenue * 100;
+  const grossDelta = (r.grossProfit - b.grossProfit) / b.grossProfit * 100;
+  const npatDelta = (r.npat - b.npat) / b.npat * 100;
+  const gmDelta = r.grossMargin - b.grossMargin;
+  const epsDelta = (r.eps - b.eps) / b.eps * 100;
+
+  setKPI('revenue', r.revenue, revDelta, 'tỷ VND');
+  setKPI('gross', r.grossProfit, grossDelta, 'tỷ VND');
+  setKPI('npat', Math.max(0, r.npat), npatDelta, 'tỷ VND');
+  setKPIPercent('gm', r.grossMargin.toFixed(1), gmDelta);
+  setKPI('eps', r.eps, epsDelta, 'đồng/cp');
+
+  updateBarChart(r, b);
+  updateGauge(r.grossMargin, b.grossMargin);
+  updateWaterfall(r, b);
+
+  document.getElementById('calc-eps').textContent = fmt(r.eps) + ' đ';
+  updateCalc();
+}
+
+function setKPI(id, val, delta, unit) {
+  document.getElementById('kpi-' + id).textContent = fmt(val);
+  const deltaEl = document.getElementById('delta-' + id);
+  const cardEl = document.getElementById('card-' + id);
+  const pct = delta.toFixed(1);
+  if (Math.abs(delta) < 0.1) {
+    deltaEl.textContent = '━ Base Case'; deltaEl.className = 'kpi-delta flat'; cardEl.className = 'kpi-card neutral';
+  } else if (delta > 0) {
+    deltaEl.innerHTML = `▲ +${pct}% vs Base`; deltaEl.className = 'kpi-delta up'; cardEl.className = 'kpi-card positive';
+  } else {
+    deltaEl.innerHTML = `▼ ${pct}% vs Base`; deltaEl.className = 'kpi-delta down'; cardEl.className = 'kpi-card negative';
+  }
+}
+
+function setKPIPercent(id, val, delta) {
+  document.getElementById('kpi-' + id).textContent = val;
+  const deltaEl = document.getElementById('delta-' + id);
+  const cardEl = document.getElementById('card-' + id);
+  if (Math.abs(delta) < 0.05) {
+    deltaEl.textContent = '━ Base Case'; deltaEl.className = 'kpi-delta flat'; cardEl.className = 'kpi-card neutral';
+  } else if (delta > 0) {
+    deltaEl.innerHTML = `▲ +${delta.toFixed(1)}pp vs Base`; deltaEl.className = 'kpi-delta up'; cardEl.className = 'kpi-card positive';
+  } else {
+    deltaEl.innerHTML = `▼ ${delta.toFixed(1)}pp vs Base`; deltaEl.className = 'kpi-delta down'; cardEl.className = 'kpi-card negative';
+  }
+}
+
+function updateBarChart(r, b) {
+  const metrics = [
+    { label: 'Doanh Thu', base: b.revenue, scenario: r.revenue },
+    { label: 'LN Gộp', base: b.grossProfit, scenario: r.grossProfit },
+    { label: 'LNST', base: b.npat, scenario: r.npat },
+  ];
+  const maxVal = Math.max(...metrics.map(m => Math.max(m.base, m.scenario)));
+  const chartEl = document.getElementById('bar-chart');
+  const axisEl = document.getElementById('chart-axis');
+  chartEl.innerHTML = ''; axisEl.innerHTML = '';
+  const isPositive = r.npat >= b.npat;
+  const scenColor = isPositive ? 'positive' : '';
+  document.getElementById('legend-scenario-dot').style.background = isPositive ? 'var(--green)' : 'var(--red)';
+
+  metrics.forEach(m => {
+    const baseH = Math.max(4, (m.base / maxVal) * 160);
+    const scenH = Math.max(4, (m.scenario / maxVal) * 160);
+    const scenVal = fmt(m.scenario);
+    const baseVal = fmt(m.base);
+    chartEl.innerHTML += `
+      <div class="bar-group">
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+          <div class="bar bar-base" style="height:${baseH}px;width:100%;"><div class="bar-value">${baseVal}</div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+          <div class="bar bar-scenario ${scenColor}" style="height:${scenH}px;width:100%;"><div class="bar-value" style="${isPositive?'color:var(--green)':'color:var(--red)'};">${scenVal}</div></div>
+        </div>
+      </div>`;
+    axisEl.innerHTML += `<div class="bar-label" style="flex:1;text-align:center;">${m.label}</div>`;
+  });
+}
+
+function updateGauge(gm, baseGm) {
+  const gaugeArc = document.getElementById('gauge-arc');
+  const maxGM = 30;
+  const ratio = Math.min(1, Math.max(0, gm / maxGM));
+  const totalArc = 251;
+  const dashOffset = totalArc - (ratio * totalArc);
+  let color = '#E30613';
+  if (gm >= 18) color = '#00B388'; else if (gm >= 10) color = '#F5A623';
+  gaugeArc.setAttribute('stroke', color);
+  gaugeArc.setAttribute('stroke-dashoffset', dashOffset.toFixed(1));
+  document.getElementById('gauge-value').textContent = gm.toFixed(1) + '%';
+  document.getElementById('gauge-value').setAttribute('fill', color);
+  const delta = gm - baseGm;
+  const deltaEl = document.getElementById('gauge-delta');
+  if (Math.abs(delta) < 0.05) { deltaEl.textContent = '= Base'; deltaEl.setAttribute('fill', '#888'); }
+  else if (delta > 0) { deltaEl.textContent = `▲ +${delta.toFixed(1)}pp`; deltaEl.setAttribute('fill', '#00B388'); }
+  else { deltaEl.textContent = `▼ ${delta.toFixed(1)}pp`; deltaEl.setAttribute('fill', '#E30613'); }
+}
+
+function updateWaterfall(r, b) {
+  const s = state;
+  const inputImpact = -BASE.cogs * BASE.inputCostRatio * (s.input1/100);
+  const priceImpact = BASE.revenue * (s.input2/100);
+  const volumeImpact = BASE.revenue * 0.183 * (s.input3/100);
+  const fxImpact = BASE.revenue * (BASE.exportRatio - BASE.importInputRatio * BASE.inputCostRatio) * (s.input4/100);
+  const total = r.grossProfit - b.grossProfit;
+
+  const items = [
+    { label: '⛏️ Thay đổi giá NVL', val: inputImpact },
+    { label: '💰 Thay đổi giá bán', val: priceImpact },
+    { label: '📦 Thay đổi sản lượng', val: volumeImpact },
+    { label: '💱 Tác động tỷ giá', val: fxImpact },
+    { label: '= Tổng tác động LN Gộp', val: total, isTot: true },
+  ];
+  const maxAbs = Math.max(1, ...items.map(i => Math.abs(i.val)));
+  const wf = document.getElementById('waterfall-chart');
+  wf.innerHTML = '';
+  items.forEach(item => {
+    const pct = (Math.abs(item.val) / maxAbs * 100).toFixed(1);
+    const isPos = item.val >= 0;
+    const valStr = (item.val >= 0 ? '+' : '') + fmt(item.val) + ' tỷ';
+    wf.innerHTML += `
+      <div class="waterfall-row" style="${item.isTot ? 'font-weight:700;background:#f9f9f9;border-radius:6px;padding:8px;' : ''}">
+        <div class="wf-label">${item.label}</div>
+        <div class="wf-bar-wrap"><div class="wf-bar-fill ${isPos ? 'positive-bar' : 'negative-bar'}" style="width:${pct}%;"></div></div>
+        <div class="wf-val" style="color:${isPos ? 'var(--green)' : 'var(--red)'};">${valStr}</div>
+      </div>`;
+  });
+}
+
+function updateSlider(key, val) {
+  state[key] = parseFloat(val);
+  const pct = parseFloat(val);
+  const svEl = document.getElementById('sv-' + key);
+  svEl.textContent = (pct >= 0 ? '+' : '') + pct + '%';
+  svEl.className = 'slider-value ' + (pct > 0 ? 'positive' : pct < 0 ? 'negative' : 'neutral');
+  const slEl = document.getElementById('sl-' + key);
+  const min = parseFloat(slEl.min), max = parseFloat(slEl.max);
+  const pctPos = ((pct - min) / (max - min)) * 100;
+  const color = pct > 0 ? '#00B388' : pct < 0 ? '#E30613' : '#607D8B';
+  slEl.style.background = `linear-gradient(to right, ${color} ${pctPos}%, #e0e0e0 ${pctPos}%)`;
+  updateUI();
+}
+
+function applyScenario(type) {
+  document.querySelectorAll('.btn-scenario').forEach(b => b.classList.remove('active'));
+  let scenarios;
+  if (type === 'bear') {
+    scenarios = { input1: 12, input2: -6, input3: -12, input4: 6 };
+    document.querySelector('.btn-bear').classList.add('active');
+    document.getElementById('legend-scenario-label').textContent = '🐻 Bear Case';
+  } else if (type === 'bull') {
+    scenarios = { input1: -8, input2: 7, input3: 15, input4: -2 };
+    document.querySelector('.btn-bull').classList.add('active');
+    document.getElementById('legend-scenario-label').textContent = '🐂 Bull Case';
+  } else if (type === 'today') {
+    scenarios = { input1: 2, input2: 1, input3: 5, input4: 1 };
+    document.querySelector('.btn-today').classList.add('active');
+    document.getElementById('legend-scenario-label').textContent = '📍 Hôm Nay';
+  } else {
+    scenarios = { input1: 0, input2: 0, input3: 0, input4: 0 };
+    document.querySelector('.btn-base').classList.add('active');
+    document.getElementById('legend-scenario-label').textContent = '━ Base Case';
+  }
+  Object.entries(scenarios).forEach(([key, val]) => {
+    state[key] = val;
+    document.getElementById('sl-' + key).value = val;
+    updateSlider(key, val);
+  });
+}
+
+function updateCalc() {
+  const r = compute(state);
+  const pe = parseFloat(document.getElementById('calc-pe').value) || 0;
+  const price = parseFloat(document.getElementById('calc-price').value) || 0;
+  const target = r.eps * pe;
+  document.getElementById('calc-target').textContent = fmt(target) + ' đ';
+  const upside = price > 0 ? (target - price) / price * 100 : 0;
+  const upEl = document.getElementById('calc-upside');
+  upEl.textContent = `Upside: ${upside >= 0 ? '+' : ''}${upside.toFixed(1)}%`;
+  upEl.style.color = upside >= 0 ? '#00B388' : '#E30613';
+}
+
+updateUI();
+['input1','input2','input3','input4'].forEach(k => updateSlider(k, 0));
+</script>
+</body>
+</html>

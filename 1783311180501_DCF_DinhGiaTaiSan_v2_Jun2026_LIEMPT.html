@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chiết Khấu Dòng Tiền & Định Giá Tài Sản — Cập nhật 26/6/2026 · LIEMPT</title>
+<style>
+/* ============================================================
+   LIEMPT SILK & CORAL v3
+   ============================================================ */
+:root {
+  --accent:    #C63B52;
+  --accent-bg: #FDF0F2;
+  --gold:      #E8BA48;
+  --gold-bg:   #FEFBF0;
+  --bg:        #FDFAF5;
+  --surface:   #FFFFFF;
+  --border:    #EDE8DF;
+  --border-md: #DDD8CF;
+  --text:      #1A1208;
+  --text2:     #4A3F2F;
+  --text3:     #8A7F6F;
+  --pro:       #1B7F4A;
+  --pro-bg:    #F0FAF4;
+  --con:       #C63B52;
+  --con-bg:    #FEF0F2;
+  --info:      #0C5C74;
+  --info-bg:   #EBF6FA;
+  --warn:      #B8730A;
+  --warn-bg:   #FEF8EC;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--text2);
+  font-size: 14px; line-height: 1.6;
+}
+
+/* ── LIVE BADGE ── */
+.live-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(232,186,72,.4);
+  border-radius: 20px; padding: 3px 10px;
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  color: var(--gold); margin-bottom: .6rem;
+}
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #4CAF50;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0A3D5C 0%, #0C5C74 50%, #0D7A82 100%);
+  border-bottom: 4px solid var(--gold);
+  padding: 2.2rem 2rem 1.8rem;
+  color: #fff;
+}
+.hero-inner { max-width: 980px; margin: auto; }
+.hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.hero-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(232,186,72,.9); margin-bottom: .4rem;
+}
+.hero h1 { font-size: 22px; font-weight: 700; line-height: 1.3; color: #fff; }
+.hero-sub { font-size: 12px; color: rgba(255,255,255,.6); margin-top: .3rem; }
+
+.progress-ring-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  flex-shrink: 0;
+}
+
+/* ── TICKER BAR ── */
+.ticker-bar {
+  background: rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px; padding: .55rem 1rem;
+  margin-top: .9rem;
+  display: flex; flex-wrap: wrap; gap: .4rem 1.2rem;
+}
+.ticker-item { display: flex; align-items: center; gap: .35rem; }
+.ticker-label { font-size: 10px; font-weight: 600; letter-spacing: .5px; color: rgba(255,255,255,.55); text-transform: uppercase; }
+.ticker-val   { font-size: 13px; font-weight: 700; color: #fff; }
+.ticker-chg.up   { font-size: 10px; color: #4CAF50; font-weight: 600; }
+.ticker-chg.down { font-size: 10px; color: #FF6B6B; font-weight: 600; }
+
+/* ── THESIS BANNER ── */
+.thesis-banner {
+  background: rgba(0,0,0,.22);
+  border: 1px solid rgba(232,186,72,.45);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px; padding: .9rem 1.2rem; margin-top: .9rem;
+}
+.thesis-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 4px; }
+.thesis-text  { font-size: 13px; font-weight: 600; color: #fff; line-height: 1.55; }
+
+/* ── ALERT BOX ── */
+.alert-iran {
+  background: rgba(198,59,82,.18);
+  border: 1px solid rgba(198,59,82,.45);
+  border-left: 3px solid #FF6B6B;
+  border-radius: 8px; padding: .75rem 1rem; margin-top: .8rem;
+  font-size: 12px; color: rgba(255,255,255,.9); line-height: 1.55;
+}
+
+/* ── NAV ── */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: .6rem 1rem;
+  display: flex; gap: .4rem; flex-wrap: wrap;
+}
+.nav button {
+  background: none; border: 1px solid var(--border-md);
+  border-radius: 20px; padding: 5px 14px;
+  font-size: 12px; font-weight: 500; color: var(--text3);
+  cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.nav button:hover  { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+.nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+
+/* ── SECTIONS ── */
+.section { display: none; padding: 1.8rem 1.2rem 3rem; max-width: 980px; margin: auto; }
+.section.active { display: block; }
+.sec-title { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: .3rem; }
+.sec-desc  { font-size: 13px; color: var(--text3); margin-bottom: 1.4rem; }
+
+/* ── STAT CARDS ── */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .7rem; margin-bottom: 1.4rem; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: .9rem; text-align: center;
+}
+.stat-card.alert { border-color: #FF6B6B; background: #FFF5F5; }
+.stat-card.up    { border-color: #A5D6A7; background: var(--pro-bg); }
+.stat-value { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1; }
+.stat-value.red   { color: var(--con); }
+.stat-value.green { color: var(--pro); }
+.stat-value.gold  { color: var(--warn); }
+.stat-label { font-size: 10px; color: var(--text3); margin-top: .3rem; line-height: 1.3; }
+.stat-date  { font-size: 9px; color: var(--text3); margin-top: .15rem; opacity: .7; }
+
+/* ── CONCEPT CARDS ── */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
+.algo-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.1rem; cursor: pointer;
+  transition: box-shadow .15s, border-color .15s;
+}
+.algo-card:hover   { box-shadow: 0 4px 16px rgba(0,0,0,.06); border-color: var(--border-md); }
+.algo-card.expanded { border-color: var(--accent); }
+.algo-header { display: flex; align-items: center; gap: .8rem; margin-bottom: .6rem; }
+.algo-icon   { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.algo-name   { font-size: 13px; font-weight: 700; color: var(--text); }
+.algo-tag    { font-size: 10px; font-weight: 600; letter-spacing: 1px; color: var(--text3); text-transform: uppercase; margin-top: 2px; }
+.algo-desc   { font-size: 12.5px; color: var(--text2); line-height: 1.55; margin-bottom: .5rem; }
+.algo-detail { display: none; margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--border); }
+.algo-card.expanded .algo-detail { display: block; }
+.detail-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text3); margin: .7rem 0 .3rem; }
+.detail-text  { font-size: 12.5px; color: var(--text2); line-height: 1.55; }
+.use-cases { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+.uc-pill { font-size: 11px; padding: 2px 9px; border-radius: 10px; font-weight: 500; }
+.uc-pill.finance { background: var(--info-bg); color: var(--info); }
+.uc-pill.risk    { background: var(--con-bg);  color: var(--con); }
+.uc-pill.opp     { background: var(--pro-bg);  color: var(--pro); }
+.pro  { font-size: 12.5px; color: var(--pro); background: var(--pro-bg); border-radius: 6px; padding: .4rem .7rem; margin-top: .5rem; }
+.con  { font-size: 12.5px; color: var(--con); background: var(--con-bg); border-radius: 6px; padding: .4rem .7rem; margin-top: .4rem; }
+.hint { font-size: 11px; color: var(--text3); margin-top: .5rem; text-align: right; }
+
+/* ── FORMULA ── */
+.formula-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.4rem 1.6rem; margin: 1rem 0; text-align: center;
+}
+.formula-math { font-size: 17px; font-weight: 700; color: var(--text); font-family: 'Georgia', serif; line-height: 2.2; }
+.formula-sub  { font-size: 12px; color: var(--text3); margin-top: .4rem; }
+
+/* ── GLOSSARY ── */
+.gloss { border-bottom: 1px dashed var(--info); cursor: help; position: relative; display: inline; color: var(--info); }
+.gloss-tip {
+  position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%);
+  background: #0A3D5C; color: #fff; border-radius: 8px;
+  padding: 8px 12px; font-size: 12px; line-height: 1.5;
+  width: 240px; pointer-events: none; opacity: 0;
+  transition: opacity .15s; z-index: 300; white-space: normal;
+}
+.gloss:hover .gloss-tip { opacity: 1; }
+
+/* ── CITATIONS ── */
+.cite-wrap  { position: relative; display: inline-flex; align-items: center; gap: 3px; }
+.cite-btn   { background: none; border: none; font-size: 11px; color: var(--info); cursor: help; padding: 0; }
+.cite-tooltip {
+  position: absolute; bottom: calc(100% + 5px); left: 50%;
+  transform: translateX(-50%);
+  background: #1A1208; color: #fff; border-radius: 6px;
+  padding: 6px 10px; font-size: 11px; line-height: 1.5;
+  white-space: nowrap; pointer-events: none; opacity: 0;
+  transition: opacity .15s; z-index: 200;
+}
+.cite-wrap:hover .cite-tooltip { opacity: 1; }
+
+/* ── VERDICT ── */
+.verdict {
+  background: linear-gradient(135deg, #0A3D5C, #0C5C74);
+  color: #fff; border-radius: 12px; padding: 1.4rem 1.6rem; margin-top: 1.5rem;
+}
+.verdict-title { font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: .5rem; letter-spacing: .5px; }
+.verdict-text  { font-size: 13px; line-height: 1.65; }
+
+/* ── IMPACT TABLE ── */
+.impact-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 1rem 0; }
+.impact-table th { background: #0A3D5C; color: #fff; padding: .6rem .8rem; text-align: left; font-weight: 600; }
+.impact-table td { padding: .6rem .8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.impact-table tr:hover td { background: var(--accent-bg); }
+.tag-up   { color: #1B7F4A; font-weight: 700; }
+.tag-down { color: var(--con); font-weight: 700; }
+.tag-warn { color: var(--warn); font-weight: 700; }
+
+/* ── FLOW ARROWS ── */
+.flow-row { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; margin: .7rem 0; }
+.flow-node { padding: .4rem .85rem; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.flow-arrow { font-size: 15px; color: var(--text3); }
+
+/* ── BANK CARDS ── */
+.bank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+.bank-card {
+  border-radius: 12px; padding: 1.2rem; border: 1px solid var(--border);
+  background: var(--surface);
+}
+.bank-flag  { font-size: 28px; margin-bottom: .4rem; }
+.bank-name  { font-size: 15px; font-weight: 700; color: var(--text); }
+.bank-rate  { font-size: 28px; font-weight: 800; margin: .4rem 0; line-height: 1; }
+.bank-change { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-bottom: .5rem; }
+.bank-change.hike { background: var(--con-bg); color: var(--con); }
+.bank-change.hold { background: var(--warn-bg); color: var(--warn); }
+.bank-change.cut  { background: var(--pro-bg);  color: var(--pro); }
+.bank-bar-wrap { background: var(--border); border-radius: 4px; height: 6px; margin: .5rem 0; }
+.bank-bar      { height: 6px; border-radius: 4px; transition: width 1.2s ease; width: 0; }
+.bank-meta     { font-size: 11px; color: var(--text3); margin-bottom: .5rem; }
+.bank-policy   { font-size: 12px; color: var(--text2); line-height: 1.55; }
+
+/* ── SIMULATOR ── */
+.sim-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.4rem; margin: 1rem 0;
+}
+.sim-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 1rem; }
+.sim-row   { display: flex; align-items: center; gap: .8rem; margin: .55rem 0; flex-wrap: wrap; }
+.sim-label { font-size: 12px; color: var(--text3); width: 190px; flex-shrink: 0; }
+.sim-slider { flex: 1; min-width: 100px; accent-color: var(--accent); }
+.sim-val   { font-size: 13px; font-weight: 700; color: var(--text); width: 60px; text-align: right; }
+.sim-result {
+  margin-top: 1rem; padding: 1rem;
+  background: linear-gradient(135deg, #0A3D5C, #0D7A82);
+  border-radius: 10px; color: #fff; text-align: center;
+}
+.sim-p0   { font-size: 28px; font-weight: 800; color: var(--gold); }
+.sim-desc { font-size: 12px; opacity: .75; margin-top: .3rem; }
+.sim-sens { font-size: 12px; color: var(--text3); margin-top: .7rem; }
+
+/* ── CARRY BOX ── */
+.carry-box {
+  background: var(--gold-bg); border: 1px solid rgba(232,186,72,.4);
+  border-radius: 10px; padding: 1rem 1.2rem; margin: .8rem 0;
+}
+.carry-title { font-size: 12px; font-weight: 700; color: var(--warn); letter-spacing: .5px; margin-bottom: .4rem; }
+
+/* ── TIMELINE ── */
+.timeline { position: relative; margin: 1rem 0; }
+.timeline::before { content: ''; position: absolute; left: 16px; top: 8px; bottom: 8px; width: 2px; background: var(--border-md); }
+.tl-item  { display: flex; gap: 1rem; margin-bottom: 1rem; position: relative; }
+.tl-dot   { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; z-index: 1; border: 2px solid var(--border); }
+.tl-body  { padding-top: .2rem; }
+.tl-time  { font-size: 10px; font-weight: 700; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; }
+.tl-title { font-size: 13px; font-weight: 700; color: var(--text); margin: .1rem 0; }
+.tl-text  { font-size: 12.5px; color: var(--text2); line-height: 1.55; }
+
+/* ── SCENARIO MATRIX ── */
+.scenario-grid { display: grid; gap: .8rem; }
+.scenario-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1rem 1.1rem;
+  display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start;
+}
+.sc-icon  { font-size: 22px; }
+.sc-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: .3rem; }
+.sc-text  { font-size: 12.5px; color: var(--text2); line-height: 1.55; }
+.sc-tags  { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+
+/* ── INFO/WARN BOXES ── */
+.info-box { background: var(--info-bg); border-left: 3px solid var(--info); border-radius: 0 8px 8px 0; padding: .8rem 1rem; font-size: 12.5px; color: var(--text2); margin: .8rem 0; line-height: 1.6; }
+.warn-box { background: var(--warn-bg); border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; padding: .8rem 1rem; font-size: 12.5px; color: var(--text2); margin: .8rem 0; line-height: 1.6; }
+.danger-box { background: var(--con-bg); border-left: 3px solid var(--con); border-radius: 0 8px 8px 0; padding: .8rem 1rem; font-size: 12.5px; color: var(--text2); margin: .8rem 0; line-height: 1.6; }
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 1.4rem 0; }
+
+/* ── REAL TIME LABEL ── */
+.data-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--pro-bg); border: 1px solid var(--pro);
+  border-radius: 10px; padding: 1px 7px; font-size: 10px;
+  font-weight: 600; color: var(--pro); margin-left: 6px;
+}
+
+/* ── PRINT ── */
+.print-btn {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  background: var(--accent); color: #fff; border: none;
+  border-radius: 20px; padding: 8px 16px; font-size: 12px;
+  cursor: pointer; z-index: 100; box-shadow: 0 2px 8px rgba(198,59,82,.35);
+}
+@media print {
+  .nav,.print-btn,.gloss-tip,.cite-tooltip { display: none !important; }
+  .section    { display: block !important; }
+  .algo-detail { display: block !important; }
+  .hero { background: #0A3D5C !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: 17px; }
+  .cards-grid, .bank-grid { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .sim-label { width: 100%; }
+  .ticker-bar { gap: .3rem .7rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div style="flex:1">
+        <div class="live-badge"><div class="live-dot"></div> DỮ LIỆU THỰC TẾ · 26/06/2026</div>
+        <div class="hero-tag">Bài giảng nền tảng · LIEMPT – Cốt lõi đầu tư</div>
+        <h1>Chiết Khấu Dòng Tiền &amp; Định Giá Tài Sản Toàn Cầu</h1>
+        <div class="hero-sub">FED · ECB · BOJ · Dòng tiền thông minh · Vàng · Trái phiếu · Cổ phiếu · BĐS</div>
+      </div>
+      <div class="progress-ring-wrap">
+        <svg width="38" height="38" viewBox="0 0 38 38">
+          <circle cx="19" cy="19" r="15" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/>
+          <circle id="progArc" cx="19" cy="19" r="15" fill="none"
+            stroke="#E8BA48" stroke-width="3"
+            stroke-dasharray="94.25" stroke-dashoffset="94.25"
+            stroke-linecap="round" transform="rotate(-90 19 19)"/>
+        </svg>
+        <span id="progText" style="color:#E8BA48;font-size:11px;font-weight:700;">0/5</span>
+      </div>
+    </div>
+
+    <!-- Live Ticker -->
+    <div class="ticker-bar">
+      <div class="ticker-item">
+        <div class="ticker-label">FED</div>
+        <div class="ticker-val">3.50–3.75%</div>
+        <div class="ticker-chg down">HOLD ×4</div>
+      </div>
+      <div class="ticker-item">
+        <div class="ticker-label">ECB</div>
+        <div class="ticker-val">2.25%</div>
+        <div class="ticker-chg down">+25bps</div>
+      </div>
+      <div class="ticker-item">
+        <div class="ticker-label">BOJ</div>
+        <div class="ticker-val">1.00%</div>
+        <div class="ticker-chg down">+25bps</div>
+      </div>
+      <div class="ticker-item">
+        <div class="ticker-label">US 10Y</div>
+        <div class="ticker-val">4.38%</div>
+        <div class="ticker-chg up">Real Yield 2.16%</div>
+      </div>
+      <div class="ticker-item">
+        <div class="ticker-label">Gold</div>
+        <div class="ticker-val">$4,036</div>
+        <div class="ticker-chg up">+23.5% YoY</div>
+      </div>
+      <div class="ticker-item">
+        <div class="ticker-label">DXY</div>
+        <div class="ticker-val">&gt;100</div>
+        <div class="ticker-chg down">1yr high</div>
+      </div>
+      <div class="ticker-item">
+        <div class="ticker-label">CPI</div>
+        <div class="ticker-val">4.2%</div>
+        <div class="ticker-chg down">Energy +23.5%</div>
+      </div>
+    </div>
+
+    <div class="thesis-banner">
+      <div class="thesis-label">📌 LUẬN ĐIỂM CỐT LÕI</div>
+      <div class="thesis-text">Mọi tài sản đều định giá qua một công thức duy nhất: <em>P₀ = Σ CF/(1+k)ᵗ</em>. Tháng 6/2026, cuộc chiến Iran đảo lộn kịch bản cắt lãi suất: lạm phát tái bùng phát (CPI 4.2%), buộc FED giữ lãi suất cao — thậm chí đe doạ tăng thêm. Khi <em>k</em> không giảm như kỳ vọng, mọi tài sản phải định giá lại.</div>
+    </div>
+    <div class="alert-iran">
+      ⚠️ <strong>Ngữ cảnh địa chính trị:</strong> Xung đột Iran–US–Israel từ Q1/2026 → Eo biển Hormuz gián đoạn → Giá dầu Brent vượt $100/thùng → CPI vọt lên mức cao nhất 3 năm → FED phải "higher for longer" lần 2, ECB bất ngờ tăng lãi suất trở lại.
+    </div>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav class="nav" id="mainNav">
+  <button onclick="switchTab('overview')" class="active">🗺 Tổng quan</button>
+  <button onclick="switchTab('dcf')">📐 Cơ chế DCF</button>
+  <button onclick="switchTab('banks')">🏦 FED · ECB · BOJ</button>
+  <button onclick="switchTab('flow')">💸 Dòng tiền thông minh</button>
+  <button onclick="switchTab('apply')">🎯 Ứng dụng 2026</button>
+</nav>
+
+<!-- ══════════════════════ TAB 1 — TỔNG QUAN ══════════════════════ -->
+<section class="section active" id="tab-overview">
+  <div class="sec-title">🗺 Bản đồ tư duy: Lãi suất → Giá tài sản</div>
+  <div class="sec-desc">Cơ chế truyền dẫn từ quyết định NHTW đến từng loại tài sản — minh hoạ bằng số liệu thực tế tháng 6/2026.</div>
+
+  <!-- SVG Map -->
+  <div style="overflow-x:auto; margin-bottom:1.4rem;">
+    <svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;margin:auto;font-family:Segoe UI,system-ui,sans-serif;">
+      <!-- connector lines from CB to k -->
+      <line x1="165" y1="84"  x2="325" y2="205" stroke="#90CAF9" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="380" y1="84"  x2="380" y2="183" stroke="#90CAF9" stroke-width="2"/>
+      <line x1="598" y1="84"  x2="436" y2="205" stroke="#FFB74D" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <!-- k to assets -->
+      <line x1="322" y1="228" x2="82"  y2="325" stroke="#CE93D8" stroke-width="1.5"/>
+      <line x1="352" y1="228" x2="215" y2="325" stroke="#CE93D8" stroke-width="1.5"/>
+      <line x1="380" y1="228" x2="380" y2="325" stroke="#CE93D8" stroke-width="1.5"/>
+      <line x1="408" y1="228" x2="548" y2="325" stroke="#CE93D8" stroke-width="1.5"/>
+      <line x1="437" y1="228" x2="680" y2="325" stroke="#CE93D8" stroke-width="1.5"/>
+
+      <!-- FED Box -->
+      <rect x="70" y="46" width="190" height="58" rx="10" fill="#EBF5FF" stroke="#90CAF9" stroke-width="1.5"/>
+      <text x="165" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#1565C0">🇺🇸 FED</text>
+      <text x="165" y="84" text-anchor="middle" font-size="11" fill="#1565C0">3.50–3.75% · HOLD</text>
+      <text x="165" y="98" text-anchor="middle" font-size="9" fill="#4A3F2F">Kevin Warsh · Hawkish pivot</text>
+
+      <!-- ECB Box -->
+      <rect x="285" y="46" width="190" height="58" rx="10" fill="#E8F5E9" stroke="#A5D6A7" stroke-width="1.5"/>
+      <text x="380" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#2E7D32">🇪🇺 ECB</text>
+      <text x="380" y="84" text-anchor="middle" font-size="11" fill="#2E7D32">2.25% · +25bps Jun</text>
+      <text x="380" y="98" text-anchor="middle" font-size="9" fill="#4A3F2F">HICP 3.2% · Iran energy shock</text>
+
+      <!-- BOJ Box -->
+      <rect x="503" y="46" width="190" height="58" rx="10" fill="#FFF3E0" stroke="#FFCC80" stroke-width="1.5"/>
+      <text x="598" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#E65100">🇯🇵 BOJ</text>
+      <text x="598" y="84" text-anchor="middle" font-size="11" fill="#E65100">1.00% · +25bps Jun</text>
+      <text x="598" y="98" text-anchor="middle" font-size="9" fill="#4A3F2F">Highest since 1995 · Yen carry unwind</text>
+
+      <!-- k Center -->
+      <ellipse cx="380" cy="210" rx="80" ry="26" fill="#0A3D5C"/>
+      <text x="380" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="#E8BA48">k = Lãi suất chiết khấu</text>
+      <text x="380" y="222" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.8)">US 10Y 4.38% · Real 2.16%</text>
+
+      <!-- Asset nodes -->
+      <rect x="6"   y="322" width="152" height="56" rx="10" fill="#F3E5F5" stroke="#CE93D8"/>
+      <text x="82"  y="344" text-anchor="middle" font-size="14">🏛️</text>
+      <text x="82"  y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#7B1FA2">Trái phiếu</text>
+      <text x="82"  y="371" text-anchor="middle" font-size="9" fill="#7B1FA2">k↑ → giá ↓ (Duration)</text>
+
+      <rect x="140" y="322" width="152" height="56" rx="10" fill="#FFEBEE" stroke="#EF9A9A"/>
+      <text x="216" y="344" text-anchor="middle" font-size="14">🏢</text>
+      <text x="216" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#C62828">Bất động sản</text>
+      <text x="216" y="371" text-anchor="middle" font-size="9" fill="#C62828">Cap rate↑ → giá ↓</text>
+
+      <rect x="305" y="322" width="150" height="56" rx="10" fill="#EBF5FF" stroke="#90CAF9"/>
+      <text x="380" y="344" text-anchor="middle" font-size="14">📈</text>
+      <text x="380" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#1565C0">Cổ phiếu</text>
+      <text x="380" y="371" text-anchor="middle" font-size="9" fill="#1565C0">S&amp;P 7,473 · P/E nén lại</text>
+
+      <rect x="472" y="322" width="152" height="56" rx="10" fill="#FEFBF0" stroke="#FFCC80"/>
+      <text x="548" y="344" text-anchor="middle" font-size="14">🥇</text>
+      <text x="548" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#B8730A">Vàng $4,036</text>
+      <text x="548" y="371" text-anchor="middle" font-size="9" fill="#B8730A">Real 2.16%↑ → áp lực giảm</text>
+
+      <rect x="607" y="322" width="147" height="56" rx="10" fill="#E8F5E9" stroke="#A5D6A7"/>
+      <text x="681" y="344" text-anchor="middle" font-size="14">💵</text>
+      <text x="681" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#2E7D32">USD · DXY&gt;100</text>
+      <text x="681" y="371" text-anchor="middle" font-size="9" fill="#2E7D32">Warsh hawkish → USD mạnh</text>
+
+      <!-- Footnote -->
+      <text x="380" y="415" text-anchor="middle" font-size="10" fill="#8A7F6F">P₀ = Σ E(CFₜ)/(1+k)ᵗ + E(Pₙ)/(1+k)ⁿ  ·  Dữ liệu: 26/06/2026</text>
+    </svg>
+  </div>
+
+  <!-- Live Stats -->
+  <div class="stat-row">
+    <div class="stat-card hold">
+      <div class="stat-value" data-target="3.625" data-suffix="%" style="color:#1565C0">3.63%</div>
+      <div class="stat-label">FED Funds Rate</div>
+      <div class="stat-date">17/6/2026 · HOLD lần 4</div>
+    </div>
+    <div class="stat-card alert">
+      <div class="stat-value red" data-target="4.2" data-suffix="%">4.2%</div>
+      <div class="stat-label">CPI Mỹ (May 2026)</div>
+      <div class="stat-date">Cao nhất 3 năm · Iran war</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" data-target="4.38" data-suffix="%">4.38%</div>
+      <div class="stat-label">US 10Y Treasury</div>
+      <div class="stat-date">25/6/2026</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" data-target="2.16" data-suffix="%">2.16%</div>
+      <div class="stat-label">Real Yield (TIPS 10Y)</div>
+      <div class="stat-date">25/6/2026 · Dương cao</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value gold" data-target="4036" data-suffix="" data-integer="true">4,036</div>
+      <div class="stat-label">Vàng (USD/oz)</div>
+      <div class="stat-date">26/6/2026</div>
+    </div>
+    <div class="stat-card up">
+      <div class="stat-value green" data-target="1856" data-suffix="" data-integer="true">1,856</div>
+      <div class="stat-label">VNIndex</div>
+      <div class="stat-date">Tháng 6/2026</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <strong>🔄 Đảo chiều kịch bản 2026:</strong> Cuối 2025, thị trường kỳ vọng FED cắt lãi suất về 2.5–3% trong 2026 → tài sản tăng trưởng và vàng hưởng lợi. Nhưng Iran war + Hormuz disruption + CPI 4.2% buộc FED "higher for longer" lần 2, Dot Plot tháng 6 median 3.8% cuối 2026. <strong>Đây là minh chứng sống động nhất cho nguyên tắc DCF: kỳ vọng k thay đổi → giá tài sản thay đổi trước khi k thực sự di chuyển.</strong>
+  </div>
+</section>
+
+<!-- ══════════════════════ TAB 2 — CƠ CHẾ DCF ══════════════════════ -->
+<section class="section" id="tab-dcf">
+  <div class="sec-title">📐 Cơ chế DCF — Nền tảng định giá mọi tài sản</div>
+  <div class="sec-desc">Hiểu một công thức, đọc vị được cả thị trường.</div>
+
+  <div class="formula-box">
+    <div class="formula-math">
+      P₀ = &Sigma;<sup style="font-size:13px">n</sup><sub style="font-size:10px">t=1</sub>
+      &nbsp;<sup>E(CF<sub>t</sub>)</sup>&frasl;<sub>(1+k)<sup>t</sup></sub>
+      &nbsp;+&nbsp;
+      <sup>E(P<sub>n</sub>)</sup>&frasl;<sub>(1+k)<sup>n</sup></sub>
+    </div>
+    <div style="margin: .8rem auto; max-width: 560px; text-align: left; background: var(--bg); border-radius: 8px; padding: .8rem 1rem; border: 1px solid var(--border);">
+      <div style="display:grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; font-size: 12.5px;">
+        <span style="font-weight:700; color: var(--text);">P₀</span><span>Giá trị hợp lý <em>hôm nay</em> — thứ chúng ta cần tìm</span>
+        <span style="font-weight:700; color: var(--text);">CF<sub>t</sub></span><span>Dòng tiền kỳ vọng tại thời điểm t (cổ tức, lãi coupon, tiền thuê…)</span>
+        <span style="font-weight:700; color: var(--text);">P<sub>n</sub></span><span>Giá bán / giá trị còn lại cuối kỳ</span>
+        <span style="font-weight:700; color: var(--accent);">k</span><span><strong>Lãi suất chiết khấu = lãi suất phi rủi ro + phần bù rủi ro.</strong> Đây là biến số FED/ECB/BOJ kiểm soát.</span>
+        <span style="font-weight:700; color: var(--text);">t, n</span><span>Thời gian (năm/quý/tháng)</span>
+      </div>
+    </div>
+    <div class="formula-sub">Mọi loại tài sản đều dùng biến thể của công thức này. Biến số duy nhất NHTW kiểm soát: <strong>k</strong></div>
+  </div>
+
+  <!-- Interactive DCF Simulator -->
+  <div class="sim-wrap">
+    <div class="sim-title">🔢 Simulator: Kéo thanh k và xem P₀ thay đổi như thế nào</div>
+    <div class="sim-row">
+      <div class="sim-label">Dòng tiền hàng năm (CF, tỷ đồng)</div>
+      <input type="range" class="sim-slider" id="sl-cf" min="50" max="1000" value="200" step="10" oninput="calcDCF()"/>
+      <div class="sim-val" id="vl-cf">200</div>
+    </div>
+    <div class="sim-row">
+      <div class="sim-label">
+        <span class="gloss">Lãi suất chiết khấu k<span class="gloss-tip">k = US 10Y (4.38%) + phần bù rủi ro tài sản. Ví dụ: cổ phiếu VN có risk premium ~5–8% → k ≈ 9–12%. Bond dài hạn k ≈ 5–6%.</span></span>
+      </div>
+      <input type="range" class="sim-slider" id="sl-k" min="2" max="20" value="10" step="0.25" oninput="calcDCF()"/>
+      <div class="sim-val" id="vl-k">10%</div>
+    </div>
+    <div class="sim-row">
+      <div class="sim-label">Số năm nắm giữ (n)</div>
+      <input type="range" class="sim-slider" id="sl-n" min="3" max="20" value="10" step="1" oninput="calcDCF()"/>
+      <div class="sim-val" id="vl-n">10 năm</div>
+    </div>
+    <div class="sim-row">
+      <div class="sim-label">Giá bán cuối kỳ (Pₙ, tỷ đồng)</div>
+      <input type="range" class="sim-slider" id="sl-pn" min="200" max="5000" value="2000" step="100" oninput="calcDCF()"/>
+      <div class="sim-val" id="vl-pn">2,000</div>
+    </div>
+    <div class="sim-result">
+      <div style="font-size:11px;opacity:.7;margin-bottom:.2rem">GIÁ TRỊ HỢP LÝ HÔM NAY (P₀)</div>
+      <div class="sim-p0" id="sim-p0-val">—</div>
+      <div class="sim-desc" id="sim-p0-desc">—</div>
+    </div>
+    <div class="sim-sens" id="sim-sensitivity"></div>
+  </div>
+
+  <div class="info-box">
+    <strong>💡 Bài học từ simulator:</strong> Thử kéo k từ 8% → 12% trong khi giữ nguyên CF và Pₙ — bạn sẽ thấy P₀ giảm 25–40%. Đây chính xác là điều xảy ra với cổ phiếu tăng trưởng Mỹ năm 2022 khi FED tăng 425bps, và là rủi ro tiềm tàng hiện tại (6/2026) nếu FED thực sự tăng lãi suất trở lại từ tháng 10.
+  </div>
+
+  <hr class="divider"/>
+  <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:.8rem">Cơ chế từng loại tài sản <span class="data-tag">✓ Số liệu 2026</span></div>
+  <div class="cards-grid" id="dcf-cards"></div>
+</section>
+
+<!-- ══════════════════════ TAB 3 — FED / ECB / BOJ ══════════════════════ -->
+<section class="section" id="tab-banks">
+  <div class="sec-title">🏦 Ba trụ cột: FED · ECB · BOJ</div>
+  <div class="sec-desc">Chính sách 3 NHTW lớn nhất — và bức tranh phân kỳ đặc biệt của năm 2026.</div>
+
+  <div class="bank-grid" id="bank-cards"></div>
+
+  <hr class="divider"/>
+
+  <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:.5rem">🔄 Nghịch lý 2026: Ba NHTW — Ba kịch bản</div>
+  <div class="info-box">
+    Đây là tình huống hiếm gặp: <strong>FED giữ nguyên</strong> dù áp lực hike; <strong>ECB tăng lãi suất</strong> lần đầu từ 2023 vì Iran energy shock đẩy HICP lên 3.2%; <strong>BOJ tiếp tục bình thường hoá</strong> lên 1%, lần đầu kể từ 1995. Sự phân kỳ chính sách này tạo ra cơ hội và rủi ro lớn cho giao dịch FX và carry trade.
+  </div>
+
+  <hr class="divider"/>
+  <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:1rem">📊 Tác động lên từng tài sản — Bối cảnh 6/2026</div>
+  <table class="impact-table">
+    <thead>
+      <tr>
+        <th>Tài sản</th>
+        <th>Trạng thái 6/2026</th>
+        <th>Lý do DCF</th>
+        <th>Rủi ro chính</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>🏛️ Trái phiếu Mỹ dài</td>
+        <td class="tag-warn">Áp lực ↓</td>
+        <td>10Y yield 4.38%, FED signal hike → duration risk cao</td>
+        <td class="tag-down">Hike tháng 10 → bond giảm tiếp</td>
+      </tr>
+      <tr>
+        <td>📈 Cổ phiếu (S&amp;P)</td>
+        <td class="tag-warn">Biến động ↕</td>
+        <td>S&amp;P 7,473 (+10% YTD) nhưng Dot Plot hawkish đe doạ P/E nén</td>
+        <td class="tag-down">Hike → P/E compression, lợi nhuận căng thẳng</td>
+      </tr>
+      <tr>
+        <td>🥇 Vàng</td>
+        <td class="tag-warn">$4,036 — áp lực kép</td>
+        <td>Real yield 2.16% (dương cao) → chi phí cơ hội lớn; nhưng geopolitics/Iran giữ premium</td>
+        <td class="tag-down">USD tiếp tục mạnh → vàng chịu thêm áp lực</td>
+      </tr>
+      <tr>
+        <td>🏢 Bất động sản</td>
+        <td class="tag-down">Khó khăn ↓</td>
+        <td>Lãi suất thế chấp cao, cap rate giãn → giá chịu áp lực trên toàn cầu</td>
+        <td class="tag-down">Higher for longer → không có hồi phục ngắn hạn</td>
+      </tr>
+      <tr>
+        <td>💵 USD / DXY</td>
+        <td class="tag-up">Mạnh ↑ &gt;100</td>
+        <td>Warsh hawkish + FED có thể hike → dòng tiền vào USD tài sản</td>
+        <td class="tag-warn">Rủi ro nếu FED pivot đột ngột</td>
+      </tr>
+      <tr>
+        <td>🌏 VNIndex / EM</td>
+        <td class="tag-warn">1,856 · Thận trọng</td>
+        <td>DXY &gt;100 → ngoại tệ rút, USD/VND chịu áp lực; cần theo dõi foreign flow</td>
+        <td class="tag-down">FED hike → USD mạnh tiếp → vốn tiếp tục rút EM</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="divider"/>
+  <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:.8rem">📅 Chu kỳ lãi suất Mỹ — Từ 2022 đến nay</div>
+  <div class="timeline" id="rate-timeline"></div>
+</section>
+
+<!-- ══════════════════════ TAB 4 — DÒNG TIỀN THÔNG MINH ══════════════════════ -->
+<section class="section" id="tab-flow">
+  <div class="sec-title">💸 Dòng tiền thông minh vận hành toàn cầu</div>
+  <div class="sec-desc">Tiền chảy về nơi lợi suất thực cao nhất và rủi ro thấp nhất. Hiểu cơ chế này là hiểu được hành vi smart money.</div>
+
+  <div class="info-box">
+    <strong>📌 Quy tắc bất biến:</strong> Nhà đầu tư tổ chức — hedge fund, pension fund, sovereign wealth fund — liên tục so sánh <span class="gloss">lợi suất thực<span class="gloss-tip">Lợi suất thực = Lợi suất danh nghĩa − Kỳ vọng lạm phát. Hiện tại: US 10Y 4.38% − breakeven 2.18% = Real Yield +2.20%. Đây là "chi phí cơ hội thực sự" cho mọi khoản đầu tư.</span></span> giữa các tài sản và thị trường. NHTW là người "chỉnh van" dòng chảy đó.
+  </div>
+
+  <div style="font-size:14px;font-weight:700;color:var(--text);margin:.8rem 0 .5rem">Kịch bản hiện tại (6/2026): FED HOLD + Hawkish signal</div>
+  <div class="flow-row">
+    <div class="flow-node" style="background:#FFEBEE;color:#C62828;">Warsh hawkish + Iran CPI 4.2%</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="background:#EBF5FF;color:#1565C0;">Thị trường price hike Oct 2026</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="background:#E8F5E9;color:#2E7D32;">DXY &gt;100 · USD mạnh</div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-node" style="background:#E8F5E9;color:#2E7D32;">USD mạnh</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="background:#FFEBEE;color:#C62828;">EM chịu áp lực · VND yếu</div>
+    <div class="flow-arrow">+</div>
+    <div class="flow-node" style="background:#FFEBEE;color:#C62828;">Vàng áp lực giảm (mặc dù Iran premium)</div>
+  </div>
+
+  <div style="font-size:14px;font-weight:700;color:var(--text);margin:1.2rem 0 .5rem">Real Yield — La bàn thực sự của smart money</div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin:.8rem 0;">
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:.7rem;">📊 Real Yield 10Y Mỹ và hàm ý tài sản</div>
+    <div style="display:grid;grid-template-columns:auto 1fr 1fr;gap:.5rem .8rem;font-size:12.5px;align-items:center;">
+      <div style="font-weight:700;color:var(--text3);font-size:10px;text-transform:uppercase">Real Yield</div>
+      <div style="font-weight:700;color:var(--text3);font-size:10px;text-transform:uppercase">Hàm ý</div>
+      <div style="font-weight:700;color:var(--text3);font-size:10px;text-transform:uppercase">Ví dụ thực tế</div>
+
+      <div style="font-weight:700;color:var(--con);">&lt; 0%</div>
+      <div>Vàng, BTC, growth stocks hưởng lợi mạnh. Cash "thua lạm phát".</div>
+      <div style="color:var(--text3);">2020–2021: TIPS -1.1% → Vàng +28%, BTC ×10</div>
+
+      <div style="font-weight:700;color:var(--warn);">0–1%</div>
+      <div>Trung tính. Bond trung hạn, value stocks ổn định. Cân bằng danh mục.</div>
+      <div style="color:var(--text3);">2019: TIPS ~0.3% → thị trường sideways</div>
+
+      <div style="font-weight:700;color:var(--pro);">1–2%</div>
+      <div>Bond ngắn-trung hạn hấp dẫn. Growth stocks chịu áp lực nhẹ.</div>
+      <div style="color:var(--text3);">Q1/2024: TIPS ~2% → Tech bắt đầu yếu</div>
+
+      <div style="font-weight:700;color:var(--pro);font-size:14px;padding:3px 0;">&gt; 2% <span style="font-size:10px;color:var(--info);background:var(--info-bg);padding:2px 6px;border-radius:8px;margin-left:4px;">HIỆN TẠI</span></div>
+      <div><strong>USD và T-Bills ngắn "là vua". Vàng chịu áp lực cost of carry cao. EM bị rút vốn.</strong></div>
+      <div style="color:var(--text3);">Jun 2026: TIPS 2.16% → DXY &gt;100, Gold -9% từ đỉnh</div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+  <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:.8rem">⚡ BOJ Carry Trade Yen — Rủi ro toàn cầu đang tích luỹ</div>
+
+  <div class="carry-box">
+    <div class="carry-title">📖 CARRY TRADE YEN 2026 — TÁI CƠ CẤU</div>
+    <p style="font-size:13px;color:var(--text2);line-height:1.65;">BOJ đã tăng lãi suất lên 1% (tháng 6/2026), cao nhất từ 1995. Trước đây: vay JPY 0.1%, mua USD 5.25% → carry spread 5.15%. Nay: spread thu hẹp còn ~2.5–3%. Dòng carry trade Yen (ước tính 4–6 nghìn tỷ USD) đang dần tháo gỡ. <strong>Bài học tháng 8/2024:</strong> BOJ tăng 25bps → Nikkei -12% trong 1 ngày, USD/JPY từ 160 về 142.</p>
+  </div>
+
+  <div class="cards-grid" id="carry-cards"></div>
+
+  <hr class="divider"/>
+  <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:.8rem">🧭 5 chỉ số smart money cần theo dõi hàng tuần</div>
+  <div class="cards-grid" id="smart-cards"></div>
+</section>
+
+<!-- ══════════════════════ TAB 5 — ỨNG DỤNG 2026 ══════════════════════ -->
+<section class="section" id="tab-apply">
+  <div class="sec-title">🎯 Ứng dụng vào quyết định đầu tư — Bối cảnh 6/2026</div>
+  <div class="sec-desc">Từ lý thuyết DCF đến hành động thực tế trong bối cảnh Iran war + hawkish FED + BOJ bình thường hoá.</div>
+
+  <div class="danger-box">
+    <strong>🚨 Môi trường hiện tại (26/6/2026):</strong> CPI 4.2%, FED signal hike Oct 2026, ECB hike +25bps, BOJ hike lên 1%. Real yield 2.16% — đây là môi trường mà <strong>mọi mô hình DCF phải được rerun với k cao hơn kỳ vọng ban đầu</strong>. Tài sản nào dựa vào "k giảm" để justify định giá cao đang đối mặt với rủi ro thực sự.
+  </div>
+
+  <div class="cards-grid" id="apply-cards"></div>
+
+  <hr class="divider"/>
+  <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:.8rem">📋 Ma trận quyết định theo kịch bản — Cập nhật 6/2026</div>
+  <table class="impact-table">
+    <thead>
+      <tr>
+        <th>Kịch bản</th>
+        <th>Xác suất ước tính</th>
+        <th>Nên nắm</th>
+        <th>Nên giảm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>🔺 FED hike Oct 2026 (Dot Plot ủng hộ)</td>
+        <td class="tag-warn">~35%</td>
+        <td class="tag-up">USD · T-Bills 3M · Value stocks · Short bond</td>
+        <td class="tag-down">Gold · Growth tech · Bond dài · EM</td>
+      </tr>
+      <tr>
+        <td>⏸ FED giữ thêm 2–3 cuộc họp</td>
+        <td class="tag-up">~45%</td>
+        <td class="tag-up">Bond trung hạn · Dividend stocks · Gold (geo premium)</td>
+        <td class="tag-warn">Giảm duration risk</td>
+      </tr>
+      <tr>
+        <td>🔻 Iran de-escalation → CPI cools → FED pivot</td>
+        <td class="tag-warn">~20%</td>
+        <td class="tag-up">Gold · Bond dài · EM equities · Growth stocks</td>
+        <td class="tag-down">Reduce USD/Cash</td>
+      </tr>
+      <tr>
+        <td>⚡ BOJ tăng tiếp lên 1.5% (H2/2026)</td>
+        <td class="tag-warn">~40%</td>
+        <td class="tag-up">JPY · JGB · Giảm Yen carry trade exposure</td>
+        <td class="tag-down">Tài sản phụ thuộc Yen carry</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="divider"/>
+  <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:.8rem">📅 Lịch sự kiện macro tháng 7–9/2026 cần theo dõi</div>
+  <div class="timeline" id="macro-calendar"></div>
+
+  <!-- Verdict -->
+  <div class="verdict">
+    <div class="verdict-title">💡 4 NGUYÊN TẮC CỐT LÕI — CẬP NHẬT THÁNG 6/2026</div>
+    <div class="verdict-text">
+      <strong>(1) k là biến số, không phải hằng số</strong> — Cuối 2025 thị trường kỳ vọng k giảm về 2.5–3% năm 2026. Iran war đảo ngược kỳ vọng đó. Mọi tài sản bạn định giá đều cần rerun với k = 4.38% + risk premium thực tế.<br><br>
+      <strong>(2) Real yield 2.16% = "Cash is King" (phiên bản 2026)</strong> — Khi <span class="gloss">real yield<span class="gloss-tip">Real Yield = 10Y Treasury (4.38%) − Breakeven Inflation (2.18%) = 2.20%. Đây là mức real yield cao nhất từ 2007–2008.</span></span> dương cao như vậy, chi phí cơ hội của tài sản rủi ro rất cao. T-Bills ngắn hạn trả 5%+ với zero risk — tại sao phải chịu biến động cao hơn?<br><br>
+      <strong>(3) Đọc BOJ như đọc time bomb</strong> — BOJ ở 1%, Tamura target 2%. Mỗi lần hike tiếp = carry trade Yen tháo gỡ thêm. Khi USD/JPY về dưới 135, sẽ có cú shockwave toàn cầu — mọi thị trường kể cả VNIndex đều sẽ cảm nhận được.<br><br>
+      <strong>(4) Geopolitics chỉ là "shock" — cơ chế DCF là "trend"</strong> — Iran war là catalyst tạm thời. Nhưng khi nó kết thúc và dầu giảm trở lại, CPI hạ nhiệt, FED sẽ có cớ để pivot. Đó là lúc kịch bản bull cho vàng, EM, và bond dài sẽ mở ra mạnh mẽ nhất.
+    </div>
+  </div>
+</section>
+
+<button class="print-btn" onclick="window.print()">🖨️ Xuất PDF</button>
+
+<script>
+/* ══ PROGRESS RING ══ */
+const TOTAL_TABS = 5;
+const visited = new Set();
+const CIRC = 2 * Math.PI * 15; // r=15
+
+function updateProgressRing() {
+  const pct = visited.size / TOTAL_TABS;
+  document.getElementById('progArc').setAttribute('stroke-dashoffset', CIRC * (1 - pct));
+  document.getElementById('progText').textContent = visited.size + '/' + TOTAL_TABS;
+}
+
+/* ══ TAB SWITCH ══ */
+const TAB_ORDER = ['overview','dcf','banks','flow','apply'];
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.querySelectorAll('.nav button')[TAB_ORDER.indexOf(tab)].classList.add('active');
+  visited.add(tab);
+  updateProgressRing();
+  if (tab === 'overview' || tab === 'dcf') animateCounters();
+  if (tab === 'banks') animateBankBars();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ══ ANIMATED COUNTERS ══ */
+function animateCounters() {
+  document.querySelectorAll('.stat-value[data-target]').forEach(el => {
+    if (el.dataset.animated) return;
+    el.dataset.animated = '1';
+    const target   = parseFloat(el.dataset.target);
+    const suffix   = el.dataset.suffix || '';
+    const isInt    = el.dataset.integer === 'true';
+    const duration = 950;
+    const start    = performance.now();
+    function tick(now) {
+      const elapsed = Math.min(now - start, duration);
+      const eased   = 1 - Math.pow(1 - elapsed / duration, 3);
+      const val = isInt
+        ? Math.round(target * eased).toLocaleString()
+        : (target * eased).toFixed(target < 10 ? 2 : 1);
+      el.textContent = val + suffix;
+      if (elapsed < duration) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+/* ══ DCF SIMULATOR ══ */
+function calcDCF() {
+  const cf = parseFloat(document.getElementById('sl-cf').value);
+  const k  = parseFloat(document.getElementById('sl-k').value) / 100;
+  const n  = parseInt(document.getElementById('sl-n').value);
+  const pn = parseFloat(document.getElementById('sl-pn').value);
+
+  document.getElementById('vl-cf').textContent = cf.toLocaleString();
+  document.getElementById('vl-k').textContent  = (k * 100).toFixed(2) + '%';
+  document.getElementById('vl-n').textContent  = n + ' năm';
+  document.getElementById('vl-pn').textContent = pn.toLocaleString();
+
+  let p0 = 0;
+  for (let t = 1; t <= n; t++) p0 += cf / Math.pow(1 + k, t);
+  p0 += pn / Math.pow(1 + k, n);
+
+  document.getElementById('sim-p0-val').textContent = p0.toFixed(1) + ' tỷ';
+  document.getElementById('sim-p0-desc').textContent =
+    `CF ${cf.toLocaleString()}tỷ/năm × ${n}năm + bán ${pn.toLocaleString()}tỷ, chiết khấu k=${(k*100).toFixed(2)}%`;
+
+  // Sensitivity ±2%
+  let p0up = 0, p0dn = 0;
+  const kUp = k + 0.02, kDn = Math.max(k - 0.02, 0.005);
+  for (let t = 1; t <= n; t++) { p0up += cf / Math.pow(1+kUp,t); p0dn += cf / Math.pow(1+kDn,t); }
+  p0up += pn / Math.pow(1+kUp,n); p0dn += pn / Math.pow(1+kDn,n);
+
+  const chgUp = ((p0up - p0) / p0 * 100).toFixed(1);
+  const chgDn = ((p0dn - p0) / p0 * 100).toFixed(1);
+  document.getElementById('sim-sensitivity').innerHTML =
+    `<strong>Độ nhạy:</strong>&nbsp; k +2% → P₀ <span style="color:var(--con)">${chgUp}%</span>&nbsp;|&nbsp; k −2% → P₀ <span style="color:var(--pro)">+${Math.abs(parseFloat(chgDn)).toFixed(1)}%</span>&nbsp;&nbsp;<span style="color:var(--text3)">· Đây là lý do FED tăng/cắt 25bps cũng tạo sóng lớn trên thị trường</span>`;
+}
+
+/* ══ BANK CARDS DATA ══ */
+const BANKS = [
+  {
+    flag:'🇺🇸', name:'FED', full:'Federal Reserve',
+    rate:'3.50–3.75%', rateNum: 3.625, maxRate: 5.5,
+    color:'#1565C0', barColor:'#1565C0',
+    change:'HOLD × 4 cuộc họp', changeType:'hold',
+    meta:'17/6/2026 · Chủ tịch Kevin Warsh · Có thể hike Oct 2026',
+    policy:'Đã cắt 75bps trong H2/2025, nhưng Iran war + CPI 4.2% buộc dừng lại. Dot Plot tháng 6 cho thấy median 3.8% cuối 2026 — tức thị trường đang price một lần hike nữa. Warsh được biết đến là hawkish hơn Powell. PCE May 2026: 4.1% — cao hơn target 2% gần gấp đôi.'
+  },
+  {
+    flag:'🇪🇺', name:'ECB', full:'European Central Bank',
+    rate:'2.25%', rateNum: 2.25, maxRate: 5.5,
+    color:'#2E7D32', barColor:'#2E7D32',
+    change:'+25bps ngày 11/6/2026', changeType:'hike',
+    meta:'11/6/2026 · Chủ tịch Christine Lagarde · Bước ngoặt chính sách',
+    policy:'Lần đầu tăng lãi suất trở lại kể từ 2023, phản ứng với Eurozone HICP 3.2% (tháng 5/2026 — cao nhất từ 9/2023). Chính là Iran war → Hormuz → giá năng lượng tăng vọt → châu Âu (phụ thuộc nhập khẩu năng lượng) bị ảnh hưởng nặng. Main Refi Rate: 2.40%. Rủi ro stagflation cho Đức, Italy nếu xung đột kéo dài.'
+  },
+  {
+    flag:'🇯🇵', name:'BOJ', full:'Bank of Japan',
+    rate:'1.00%', rateNum: 1.0, maxRate: 5.5,
+    color:'#E65100', barColor:'#E65100',
+    change:'+25bps ngày 16/6/2026', changeType:'hike',
+    meta:'16/6/2026 · Thống đốc Kazuo Ueda · Vote 7-1',
+    policy:'Cao nhất từ 1995. Bắt đầu bình thường hoá từ 2024, nay lên 1%. Board member Tamura đặt mục tiêu ~2% trung lập. Kết hợp với yên yếu + lạm phát Nhật dai dẳng. Carry trade Yen (~4–6 nghìn tỷ USD) tiếp tục tháo gỡ. USD/JPY từ đỉnh 160 (2024) về vùng 145–150 hiện tại; mỗi lần BOJ hike tiếp → risk-off toàn cầu.'
+  }
+];
+
+function renderBanks() {
+  const container = document.getElementById('bank-cards');
+  BANKS.forEach(b => {
+    const pct = (b.rateNum / b.maxRate * 100).toFixed(1);
+    const div = document.createElement('div');
+    div.className = 'bank-card';
+    div.innerHTML = `
+      <div class="bank-flag">${b.flag}</div>
+      <div class="bank-name">${b.name} — ${b.full}</div>
+      <div class="bank-rate" style="color:${b.color}">${b.rate}</div>
+      <div class="bank-change ${b.changeType}">${b.change}</div>
+      <div class="bank-bar-wrap"><div class="bank-bar" data-pct="${pct}" style="background:${b.barColor}"></div></div>
+      <div class="bank-meta">${b.meta}</div>
+      <div class="bank-policy">${b.policy}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function animateBankBars() {
+  document.querySelectorAll('.bank-bar[data-pct]').forEach(bar => {
+    if (bar.dataset.animated) return;
+    bar.dataset.animated = '1';
+    const pct = bar.dataset.pct;
+    bar.style.width = '0';
+    setTimeout(() => { bar.style.width = pct + '%'; }, 100);
+  });
+}
+
+/* ══ CONCEPT CARDS DATA ══ */
+const DCF_CONCEPTS = [
+  {
+    icon:'🏛️', bg:'#F3E5F5', name:'Trái phiếu — Duration risk hiện hữu',
+    tag:'Định giá · Duration · Jun 2026',
+    desc:'US 10Y yield 4.38%. Nếu FED hike thêm 25bps vào tháng 10, bond dài hạn sẽ chịu thêm áp lực. Duration 10Y ≈ giảm 10% khi yield tăng 1%. Đây là rủi ro thực tế.',
+    detail:{
+      explain:'P_bond = Σ Coupon/(1+y)ᵗ + Par/(1+y)ⁿ. Modified Duration = độ nhạy: TLT (ETF bond dài Mỹ, duration ~17) sẽ giảm ~4.25% nếu FED hike thêm 25bps. Ngược lại, nếu Iran de-escalation → oil xuống → CPI hạ nhiệt → FED pivot → TLT tăng mạnh. Bond trung hạn (5Y) an toàn hơn trong bối cảnh bất định.',
+      finance:['US 10Y: 4.38%','TLT duration 17','SHY duration 1.8','VGB Vietnam bond','Yield curve 2s10s'],
+      pro:'Nếu FED pivot trong H2/2026: bond dài là thắng kép (giá + coupon)',
+      con:'Nếu FED hike Oct 2026: bond dài -4% thêm. Higher for longer = kẻ thù của duration dài.'
+    }
+  },
+  {
+    icon:'📈', bg:'#EBF5FF', name:'Cổ phiếu — S&P 7,473 với PE có justified?',
+    tag:'P/E Compression · WACC · Jun 2026',
+    desc:'S&P 500 phục hồi lên 7,473 (+10% YTD 2026) sau khi crash về 4,982 tháng 4. Nhưng Dot Plot hawkish đe doạ P/E compression. Growth stocks (NASDAQ) nhạy cảm hơn value stocks.',
+    detail:{
+      explain:'Theo Gordon Growth: P = D₁/(k-g). k = WACC ~9–11% hiện tại. Khi FED signal hike → k market expectation tăng → P/E phải nén lại. Cổ phiếu value (dòng tiền gần) chịu ít hơn growth (dòng tiền xa). Quan sát: khi 10Y Treasury yield = earnings yield S&P → tức là risk premium bằng 0 → cổ phiếu không hấp dẫn hơn bond.',
+      finance:['S&P 500: 7,473','NASDAQ vs Value','WACC = Rf + Beta×ERP','Earnings yield vs 10Y'],
+      pro:'Nếu lợi nhuận doanh nghiệp tiếp tục tốt (AI, energy, defense): EPS bù được P/E nén.',
+      con:'Risk: stagflation (lạm phát cao + tăng trưởng chậm) = cả k tăng lẫn CF giảm. Double hit.'
+    }
+  },
+  {
+    icon:'🥇', bg:'#FEFBF0', name:'Vàng $4,036 — Nghịch lý của năm 2026',
+    tag:'Real Yield · Geopolitics · Cost of Carry',
+    desc:'Vàng đang $4,036/oz nhưng real yield 2.16% (dương cao). Theo lý thuyết, real yield này nên ép vàng xuống mạnh hơn. Tại sao vàng vẫn ở $4,036?',
+    detail:{
+      explain:'Năm 2026 tạo ra nghịch lý: Real yield 2.16% → về lý thuyết vàng phải về $3,000-3,200. Nhưng có 3 yếu tố giữ vàng cao: (1) Iran war geopolitical premium; (2) Central bank buying kỷ lục (China, India, Middle East tăng mua); (3) De-dollarization trend dài hạn. Khi 1 trong 3 yếu tố này thay đổi (Iran de-escalation) → vàng sẽ điều chỉnh mạnh về phản ánh real yield. Từ đỉnh gần nhất vàng đã giảm 9.42%.',
+      finance:['Real Yield 2.16%','Central Bank buying','Iran premium','DXY >100','Gold/Silver ratio'],
+      pro:'Nếu FED pivot (kịch bản Iran de-escalation) → real yield giảm → vàng sẽ nổ mạnh từ mức $4,036.',
+      con:'Nếu FED hike + USD tiếp tục mạnh: cost of carry vàng rất cao, vàng có thể về $3,400–3,600.'
+    }
+  },
+  {
+    icon:'🏢', bg:'#FFEBEE', name:'Bất động sản — Khó khăn toàn cầu',
+    tag:'Cap Rate · NOI · Mortgage Rate',
+    desc:'Lãi suất thế chấp Mỹ vẫn >7%. Cap rate giãn → giá BĐS thương mại chịu áp lực. "Higher for longer" không có tin vui cho BĐS trong 2026.',
+    detail:{
+      explain:'Price = NOI / Cap Rate. NOI giả sử ổn định, nhưng cap rate tăng từ 4.5% → 6.5% = giá giảm 30%. Lãi suất mortgage 30Y Mỹ >7% (liên quan trực tiếp đến 10Y Treasury + spread). Tại Việt Nam: lãi suất cho vay đã hạ về 8–9% nhưng BĐS cao cấp vẫn khó tiêu thụ do thu nhập chưa theo kịp. REIT toàn cầu (VNQ, RWR) underperform market 2026.',
+      finance:['US Mortgage 30Y: >7%','Cap Rate spread','REIT vs S&P','VNM real estate','Mortgage to Income'],
+      pro:'Khi FED pivot: lãi vay giảm → nhu cầu BĐS hồi phục. Người mua chờ đợi đúng thời điểm.',
+      con:'Office và commercial real estate vẫn structural headwind: WFH + oversupply tại nhiều thành phố lớn.'
+    }
+  }
+];
+
+const CARRY_CARDS = [
+  {
+    icon:'🇯🇵', bg:'#FFF3E0', name:'JPY Carry Trade — Tháo gỡ dần',
+    tag:'BOJ 1% · Yen Unwind · Global Risk',
+    desc:'BOJ lên 1% (tháng 6/2026). Carry spread JPY→USD thu hẹp từ 5.15% → ~2.5%. Carry trade Yen ước tính 4–6 nghìn tỷ USD đang dần tháo gỡ. Mỗi lần BOJ tăng tiếp là một cú risk-off toàn cầu.',
+    detail:{
+      explain:'Bài học tháng 8/2024: BOJ tăng 0.25% → trong 3 tuần: USD/JPY từ 160 về 142 (-11%), Nikkei -12% trong 1 ngày, VIX từ 14 lên 38, VNIndex -5%. 2026: BOJ ở 1%, target neutral 2% → còn 3–4 lần hike nữa. Mỗi lần là tiềm năng rung lắc thị trường. Cần theo dõi USD/JPY: nếu về dưới 140 → dấu hiệu unwind nghiêm trọng.',
+      finance:['USD/JPY: ~145-150','BOJ target: 2%','Nikkei 225','VIX spike indicator','Yen positioning COT'],
+      pro:'Khi carry unwind xảy ra: Yen tài sản (JGB, JPY cash) là nơi trú ẩn tốt.',
+      con:'Rủi ro bất đối xứng: unwind xảy ra nhanh và bạo lực, khó thoát kịp.'
+    }
+  },
+  {
+    icon:'🌏', bg:'#EBF5FF', name:'USD strong + EM bị áp lực',
+    tag:'DXY >100 · VNIndex · Foreign Flow',
+    desc:'DXY vượt 100 lần đầu trong hơn 1 năm (23/6/2026). Vốn ngoại có xu hướng rút khỏi EM khi USD mạnh. VNIndex 1,856 — theo dõi foreign net sell là chỉ báo quan trọng.',
+    detail:{
+      explain:'Cơ chế: FED hawkish → USD mạnh → (1) Ngoại tệ EM yếu đi → nhà đầu tư nước ngoài lo mất giá tỷ giá → rút vốn; (2) Bond EM định giá lại vì risk premium tăng; (3) Doanh nghiệp EM vay USD chịu áp lực trả nợ. Với Việt Nam: USD/VND cần theo dõi, nếu VND mất giá >3% → NHNN có thể phải can thiệp → tác động thanh khoản thị trường. Tuy nhiên nếu FDI Việt Nam tiếp tục mạnh (chuyển dịch chuỗi cung ứng) → đây là lực bù đắp.',
+      finance:['DXY >100','USD/VND','VNIndex foreign flow','MSCI EM ETF','FDI Việt Nam'],
+      pro:'Khi USD yếu trở lại (FED pivot): EM và VNIndex sẽ hưởng lợi kép — tỷ giá + dòng vốn.',
+      con:'Short-term: DXY tiếp tục mạnh = áp lực liên tục lên ngoại tệ EM.'
+    }
+  }
+];
+
+const SMART_CARDS = [
+  {
+    icon:'📊', bg:'#EBF5FF', name:'US 10Y Real Yield (TIPS)',
+    tag:'FRED · DFII10 · La bàn tài sản',
+    desc:'Hiện tại: 2.16% (25/6/2026) — mức cao nhất từ 2007. Đây là chỉ báo số 1 phân biệt tài sản nào hưởng lợi hay chịu áp lực trong môi trường lãi suất hiện tại.',
+    detail:{
+      explain:'Theo dõi: FRED series DFII10, cập nhật hàng ngày. Rule of thumb: Real yield < 0% → overweight vàng/growth/EM. 0–1.5% → balance portfolio. >1.5% (HIỆN TẠI 2.16%) → underweight vàng, overweight USD/T-Bills, thận trọng với growth stocks. Breakeven inflation 2.18% → thị trường kỳ vọng lạm phát dài hạn vẫn gần 2% dù CPI tức thời 4.2% (short-term spike do oil).',
+      finance:['FRED DFII10','TIP ETF','TIPS vs Nominal spread','Gold correlation'],
+      pro:'Cập nhật hàng ngày, là tín hiệu "thực sự" của thị trường về lạm phát và lãi suất.',
+      con:'Lag ~2 tuần so với sự kiện thực tế; cần kết hợp với Fed Funds Futures.'
+    }
+  },
+  {
+    icon:'🎯', bg:'#E8F5E9', name:'CME FedWatch — Xác suất thị trường',
+    tag:'FOMC · Probability Pricing',
+    desc:'Tool quan trọng nhất để đọc vị kỳ vọng thị trường về FED. Hiện tại (6/2026): xác suất ~35% FED hike 25bps vào tháng 10, ~45% giữ nguyên. Thị trường đang bất định.',
+    detail:{
+      explain:'CME FedWatch dùng Fed Funds Futures để tính xác suất. Khi xác suất hike tăng → bond giảm, USD mạnh. Khi xác suất cắt tăng → ngược lại. Quan trọng: tài sản thường phản ứng với sự thay đổi kỳ vọng, không phải với chính sách thực tế (đã được price in). "Buy the rumor, sell the news" — khi FED thực sự hike mà market đã price 90% rồi → ít biến động hơn lúc xác suất tăng từ 10% lên 70%.',
+      finance:['CME FedWatch Tool','SOFR Futures','2Y Treasury yield','Eurodollar futures'],
+      pro:'Cập nhật real-time, phản chiếu ngay kỳ vọng thị trường.',
+      con:'Có thể sai xa so với thực tế FED: năm 2022, thị trường đánh giá thấp mức độ hike.'
+    }
+  },
+  {
+    icon:'🛢️', bg:'#FFEBEE', name:'Giá dầu Brent — Biến số địa chính trị 2026',
+    tag:'Iran · Hormuz · CPI Driver',
+    desc:'Dầu Brent >$100/thùng là nguồn gốc của lạm phát tái bùng phát năm 2026. Theo dõi diễn biến Iran war = theo dõi biến số k quan trọng nhất năm nay.',
+    detail:{
+      explain:'Cơ chế truyền dẫn: Hormuz disruption → Oil >$100 → Energy CPI +23.5% → Headline CPI 4.2% → FED không thể cắt lãi suất → k stays high → asset prices under pressure. Nếu xung đột de-escalate: Oil xuống $70–80 → CPI drops rapidly → FED pivot narrative quay lại → pivot trade nổ (vàng, bond dài, EM, BTC). Theo dõi: Brent crude (ICE), Iran news, US inventory data mỗi thứ 4.',
+      finance:['Brent Crude ICE','WTI Cushing','Iran news', 'Energy CPI component','Oil vs Gold spread'],
+      pro:'Nếu Iran deal → oil giảm → disinflation nhanh → FED pivot cực nhanh → cơ hội hiếm có.',
+      con:'Xung đột Trung Đông khó dự đoán; tail risk: oil >$130 nếu escalate thêm.'
+    }
+  },
+  {
+    icon:'💰', bg:'#FEFBF0', name:'COT Report + Central Bank Gold Buying',
+    tag:'CFTC · Positioning · Gold Demand',
+    desc:'CFTC COT Report (thứ 6 hàng tuần) cho thấy positioning của hedge fund. Đặc biệt năm 2026: central bank gold buying kỷ lục (China, India, EM NHTW) là lý do vàng chống chịu real yield cao.',
+    detail:{
+      explain:'Hai driver giữ vàng $4,036 dù real yield 2.16%: (1) CFTC: speculative net long vàng vẫn cao, dù giảm từ đỉnh; (2) Central bank buying: NHTW toàn cầu mua ròng >1,000 tấn/năm từ 2022–2026, đặc biệt China (de-dollarization). Đây là demand "structural" không nhạy cảm với real yield. Khi Iran de-escalate: hedge fund positions tháo gỡ nhanh → vàng giảm sharp trong ngắn hạn; nhưng CB buying sẽ "đỡ" ở vùng $3,400–3,600.',
+      finance:['CFTC Gold COT','PBOC gold reserves','WGC demand data','Gold ETF holdings'],
+      pro:'Hiểu ai đang mua và lý do gì → dự đoán được floor support của vàng.',
+      con:'CB buying không minh bạch, thường công bố chậm 1–2 tháng sau thực tế.'
+    }
+  }
+];
+
+const APPLY_CARDS = [
+  {
+    icon:'🔍', bg:'#EBF5FF', name:'Đọc vị FED Warsh — Không phải Powell',
+    tag:'FOMC · Kevin Warsh · Hawkish',
+    desc:'Kevin Warsh thay thế Powell từ đầu 2026. Warsh nổi tiếng là hawkish hơn, ưu tiên kiểm soát lạm phát hơn tăng trưởng. Dot Plot tháng 6 median 3.8% = có thể hike thêm. Không được nhầm lẫn phong cách communication của Warsh với Powell.',
+    detail:{
+      explain:'Warsh từng là thành viên FOMC 2006–2011, phản đối QE2 của Bernanke năm 2010. Tiếp cận: "rules-based" với inflation target rất nghiêm túc. Khi PCE 4.1% > 2× target, áp lực hike là rất thực. Theo dõi: Fed speeches, Warsh interviews, FOMC minutes. Dấu hiệu pivot: PCE < 3%, NFP yếu đi, hoặc Iran de-escalation.',
+      finance:['FOMC Dot Plot Jun 2026','PCE: 4.1%','NFP monthly','Core PCE: 3.4%'],
+      pro:'Biết được "trigger" của Warsh → dự đoán được khi nào FED sẽ thực sự pivot.',
+      con:'Hawkish FED + Iran war = môi trường unpredictable; có thể pivot overnight nếu kinh tế suy yếu nhanh.'
+    }
+  },
+  {
+    icon:'⚖️', bg:'#F3E5F5', name:'Duration Strategy — Barbell trong 2026',
+    tag:'Bond · Duration · Barbell',
+    desc:'Chiến lược barbell: short duration (T-Bills 3M yield ~5%) + small allocation long duration (nếu kỳ vọng pivot). Tránh trung hạn (5–7Y) — đây là "valley" của yield curve hiện tại.',
+    detail:{
+      explain:'Barbell: 70% T-Bills ngắn (3–6M) thu lợi suất thực, 30% TLT (bond dài 20Y+) đặt cược pivot. Logic: T-Bills cho cash flow ổn định + không duration risk; TLT sẽ nổ mạnh khi FED pivot (giống 2019, 2020). Với lãi suất Fed Funds 3.5–3.75%: T-Bill yield ~5.2–5.5% với virtually zero risk. "Why take risk when cash pays 5.3%?" là câu hỏi của mọi institutional investor.',
+      finance:['T-Bills 3M: ~5.3%','TLT duration 17','SHY duration 1.8','BIL ETF (T-Bill)'],
+      pro:'T-Bills trả ~5%+ với zero credit risk. Tốt nhất từ 2007 đến nay.',
+      con:'Nếu inflation tái bùng phát mạnh hơn, T-Bills vẫn có real yield dương nhưng không protect purchasing power đủ.'
+    }
+  },
+  {
+    icon:'🌏', bg:'#E8F5E9', name:'VNIndex — Chờ cửa sổ cơ hội',
+    tag:'VNIndex 1,856 · FDI · Pivot Watch',
+    desc:'VNIndex 1,856. Trong môi trường DXY >100, foreign net sell là áp lực. Nhưng FDI vào Việt Nam (chuyển dịch chuỗi cung ứng khỏi Trung Quốc) là lực hỗ trợ cấu trúc. Chiến lược: duy trì, không mở rộng mạnh trước khi FED tín hiệu rõ ràng hơn.',
+    detail:{
+      explain:'Short-term headwind: DXY >100 → USD/VND áp lực → foreign flow tháo ra. Medium-term catalyst: (1) FED pivot → USD yếu → vốn quay lại EM, VNIndex có thể về 2,100–2,300; (2) FTSE upgrade (nếu đủ điều kiện) → passive inflow kỷ lục; (3) FDI manufacturing tiếp tục → tăng trưởng GDP Việt Nam vẫn dương trong bối cảnh toàn cầu suy yếu. Cổ phiếu cyclical hưởng lợi từ Iran deal (năng lượng, hóa chất, BĐS KCN).',
+      finance:['VNIndex: 1,856','Foreign net flow','USD/VND','FTSE upgrade','FDI inflow','Hose 30 P/B'],
+      pro:'Mức định giá VNIndex hợp lý (P/B ~1.5x, P/E ~12–14x) so với lịch sử và EM peers.',
+      con:'Phụ thuộc nhiều vào FED pivot narrative; nếu higher for longer kéo dài → áp lực tiếp.'
+    }
+  },
+  {
+    icon:'🥇', bg:'#FEFBF0', name:'Vàng — Hai kịch bản rất khác nhau',
+    tag:'$4,036 · Iran premium · Real Yield',
+    desc:'Vàng đang trong "tug of war" giữa real yield cao (bearish) vs Iran premium + CB buying (bullish). Hai kịch bản sẽ phân kỳ mạnh tuỳ vào diễn biến địa chính trị trong Q3/2026.',
+    detail:{
+      explain:'Kịch bản 1 — Iran de-escalate (xác suất ~20%): dầu về $70 → CPI hạ nhanh → FED pivot → real yield giảm → vàng nổ từ $4,036 lên $4,500–5,000. Đây là kịch bản "perfect storm" cho vàng. Kịch bản 2 — Higher for longer + USD mạnh (xác suất ~40%): vàng về $3,400–3,600, geo premium phai dần. Hiện tại: nắm giữ vàng như hedge cho kịch bản 1, không phải core holding khi real yield 2.16% dương cao.',
+      finance:['Gold $4,036','TIPS Real Yield: 2.16%','Brent crude','DXY >100','CB gold buying'],
+      pro:'Nếu đúng cả 3 yếu tố (Iran pivot + FED pivot + USD yếu): vàng $5,000 không phải chuyện xa vời.',
+      con:'Risk-reward hiện tại không tối ưu khi hold large gold position ở real yield 2.16%.'
+    }
+  }
+];
+
+const RATE_TIMELINE = [
+  { dot:'🔥', bg:'#FFEBEE', time:'Tháng 3–12/2022',  title:'FED tăng mạnh nhất 40 năm', text:'525bps trong 11 tháng. Bond dài -30%, NASDAQ -33%, Vàng -20% từ đỉnh. USD (DXY) từ 96 lên 114. Đây là minh chứng sống động nhất của DCF: k tăng mạnh → toàn bộ tài sản phải định giá lại.' },
+  { dot:'⏸', bg:'#EBF5FF', time:'2023–H1/2024',      title:'Peak rate & soft landing kỳ vọng', text:'FED dừng ở 5.25–5.50%, thị trường kỳ vọng cắt giảm nhanh. Bond ngắn yield cao kỷ lục. Vàng hồi phục khi real yield bắt đầu giảm.' },
+  { dot:'🔻', bg:'#F0FAF4', time:'H2/2024–2025',      title:'FED cắt giảm 75bps', text:'FED cắt về 3.50–3.75%. Thị trường kỳ vọng về 2.5% cuối 2026. Vàng lên $4,500+, EM rally, VNIndex tăng. Growth stocks tái định giá với k thấp hơn.' },
+  { dot:'💥', bg:'#FFEBEE', time:'Q1/2026',            title:'Iran war — "Plot twist" của năm', text:'US-Israel tấn công Iran → Hormuz disruption → dầu vọt >$100 → CPI từ 2.5% lên 4.2%. Kịch bản pivot bị đảo ngược hoàn toàn. Thị trường phải reprice toàn bộ.' },
+  { dot:'⚠️', bg:'#FEF8EC', time:'6/2026 — Hiện tại', title:'Higher for longer 2.0 — FED, ECB, BOJ đều hawkish', text:'FED hold 4 cuộc, ECB hike +25bps, BOJ hike lên 1%. Real yield 2.16%. DXY >100. Vàng $4,036. VNIndex 1,856. Thị trường chờ tin tức từ Iran và NFP để xác định hướng tiếp theo.' },
+];
+
+const MACRO_CALENDAR = [
+  { dot:'💼', bg:'#EBF5FF', time:'Đầu tháng 7/2026',  title:'NFP tháng 6 (BLS)', text:'Nếu NFP yếu (<100k jobs) → FED có lý do dovish. Nếu mạnh (>200k) → áp lực hike October tăng. Đây là số liệu quyết định nhất cho kỳ họp FED tháng 7.' },
+  { dot:'🌡️', bg:'#FFEBEE', time:'10/7/2026',         title:'CPI tháng 6 Mỹ (BLS)', text:'Số liệu quan trọng nhất. Nếu CPI giảm về <3.5% (dầu hạ nhiệt) → pivot narrative quay lại mạnh → vàng, bond, EM đều hưởng lợi. Đây là tín hiệu phát súng.' },
+  { dot:'🏦', bg:'#F0FAF4', time:'29–30/7/2026',       title:'FOMC Meeting #5/2026', text:'Kỳ vọng hold, nhưng statement và Q&A Warsh rất quan trọng. Nếu thêm "open to hiking in October" → bond và vàng sẽ phản ứng ngay.' },
+  { dot:'🛢️', bg:'#FEFBF0', time:'Liên tục',           title:'Tin tức Iran / Hormuz', text:'Biến số địa chính trị không theo lịch. Theo dõi Reuters Middle East, Bloomberg Energy. Bất kỳ tín hiệu ceasefire/diplomacy → oil -10% trong ngày → CPI de-escalation narrative bắt đầu.' },
+  { dot:'🇯🇵', bg:'#FFF3E0', time:'Q3/2026',            title:'BOJ Meeting tiếp theo', text:'Nếu BOJ hike tiếp lên 1.25% → carry trade unwind tiếp → risk-off toàn cầu. USD/JPY dưới 140 = dấu hiệu cảnh báo mạnh. Theo dõi BOJ summary of opinions mỗi cuộc họp.' },
+];
+
+/* ══ HELPERS ══ */
+function buildCard(item, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const card = document.createElement('div');
+  card.className = 'algo-card';
+  card.innerHTML = `
+    <div class="algo-header">
+      <div class="algo-icon" style="background:${item.bg}">${item.icon}</div>
+      <div>
+        <div class="algo-name">${item.name}</div>
+        <div class="algo-tag">${item.tag}</div>
+      </div>
+    </div>
+    <div class="algo-desc">${item.desc}</div>
+    <div class="algo-detail">
+      <div class="detail-label">Cơ chế chi tiết</div>
+      <div class="detail-text">${item.detail.explain}</div>
+      ${item.detail.finance ? `
+        <div class="detail-label">Chỉ số / Công cụ theo dõi</div>
+        <div class="use-cases">${item.detail.finance.map(f=>`<span class="uc-pill finance">${f}</span>`).join('')}</div>` : ''}
+      ${item.detail.pro ? `<div class="pro">✓ ${item.detail.pro}</div>` : ''}
+      ${item.detail.con ? `<div class="con">✗ ${item.detail.con}</div>` : ''}
+    </div>
+    <div class="hint">▾ Nhấp để xem chi tiết</div>
+  `;
+  card.onclick = () => {
+    const exp = card.classList.toggle('expanded');
+    card.querySelector('.hint').textContent = exp ? '▴ Thu gọn' : '▾ Nhấp để xem chi tiết';
+  };
+  container.appendChild(card);
+}
+
+function buildTimeline(data, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  data.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'tl-item';
+    div.innerHTML = `
+      <div class="tl-dot" style="background:${item.bg}">${item.dot}</div>
+      <div class="tl-body">
+        <div class="tl-time">${item.time}</div>
+        <div class="tl-title">${item.title}</div>
+        <div class="tl-text">${item.text}</div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+/* ══ INIT ══ */
+window.onload = () => {
+  DCF_CONCEPTS.forEach(c => buildCard(c, 'dcf-cards'));
+  CARRY_CARDS.forEach(c => buildCard(c, 'carry-cards'));
+  SMART_CARDS.forEach(c => buildCard(c, 'smart-cards'));
+  APPLY_CARDS.forEach(c => buildCard(c, 'apply-cards'));
+  buildTimeline(RATE_TIMELINE, 'rate-timeline');
+  buildTimeline(MACRO_CALENDAR, 'macro-calendar');
+  renderBanks();
+  calcDCF();
+  visited.add('overview');
+  updateProgressRing();
+  animateCounters();
+};
+</script>
+</body>
+</html>
